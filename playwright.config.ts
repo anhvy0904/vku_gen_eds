@@ -9,9 +9,11 @@ export default defineConfig({
     launchOptions: { executablePath: process.env.CHROMIUM },
   },
   webServer: {
-    command: process.env.PACKAGED_TEST
-      ? "npx vite preview --outDir private/preview-all --host 127.0.0.1 --port 4173 --strictPort"
-      : "npm run dev -- --host 127.0.0.1 --port 4173 --strictPort",
+    command: process.env.SLIDES_TEST
+      ? "npx vite preview --host 127.0.0.1 --port 4173 --strictPort"
+      : process.env.PACKAGED_TEST
+        ? "npx vite preview --outDir private/preview-all --host 127.0.0.1 --port 4173 --strictPort"
+        : "npm run dev -- --host 127.0.0.1 --port 4173 --strictPort",
     port: 4173,
     reuseExistingServer: false,
   },

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 private/
+slide-seed/
 .vercel/
 .env*
 *.docx

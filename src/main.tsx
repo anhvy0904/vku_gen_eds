@@ -121,6 +121,17 @@ function download(value: unknown, file: string) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 500);
 }
+function slideFromLink(): Source | undefined {
+  const [chapter, page] =
+    new URLSearchParams(location.search).get("slide")?.split("-").map(Number) ??
+    [];
+  const entry = chapters.find(([n]) => n === chapter);
+  if (!entry || !Number.isInteger(page) || page < 1 || page > entry[3]) return;
+  const topic = skills.find(
+    (s) => s.chapter === chapter && s.pages.includes(page),
+  );
+  return { chapter, page, summary: topic?.tip ?? entry[1] };
+}
 function App({ initial }: { initial: Original[] }) {
   const [raw, load] = useState(initial),
     originals = wordBank(raw),
@@ -133,16 +144,19 @@ function App({ initial }: { initial: Original[] }) {
     r = p.run,
     exam = r?.mode === "Thi thử",
     locked = exam && !r?.done;
+  const [initialPage] = useState(() => (locked ? undefined : slideFromLink()));
   const [view, show] = useState(() =>
-    r && (!r.done || sessionStorage.getItem("vku-result-" + name) === r.id)
-      ? "quiz"
-      : p.reading
-        ? "lesson"
-        : "Hôm nay",
+    initialPage
+      ? "Theo chương"
+      : r && (!r.done || sessionStorage.getItem("vku-result-" + name) === r.id)
+        ? "quiz"
+        : p.reading
+          ? "lesson"
+          : "Hôm nay",
   );
   const [modal, open] = useState(""),
-    [source, preview] = useState<Source>(),
-    [chapter, chapterTo] = useState(2),
+    [source, preview] = useState<Source | undefined>(initialPage),
+    [chapter, chapterTo] = useState(initialPage?.chapter ?? 2),
     [search, find] = useState(""),
     [filter, filterBy] = useState(filters[0]);
   const [current, select] = useState(p.reading || "2.01"),
@@ -293,19 +307,13 @@ function App({ initial }: { initial: Original[] }) {
         .map((k) => k.slice(key("").length)),
     ]),
   ];
-  const pdf = (
-    s: string,
-    pages = skill(s).pages,
-    summary = skill(s).tip,
-    before?: () => void,
-  ) => (
-    <div className="row wrap">
+  const pdf = (s: string, pages = skill(s).pages, summary = skill(s).tip) => (
+    <div className="row wrap page-links">
       {pages.map((n) => (
         <button
           key={n}
           className="link tiny"
           onClick={() => {
-            before?.();
             preview({ chapter: skill(s).chapter, page: n, summary });
           }}
         >
@@ -594,27 +602,36 @@ function App({ initial }: { initial: Original[] }) {
       />
       <h3>Slide chương 2–6</h3>
       {sharedSlides && (
-        <small>Chọn Xem để mở slide ngay. Bản PDF trên máy là tùy chọn.</small>
+        <small>
+          Chọn chương để mở slide ngay tại đây. Bạn có thể nhập số trang trong
+          khung xem.
+        </small>
       )}
-      {chapters.map(([n, , file, count, hash]) => (
+      {chapters.map(([n, title, file, count, hash]) => (
         <div key={n} className="item">
-          <b>{file}</b>
+          <b>
+            Chương {n} · {title}
+          </b>
           <div className="row wrap">
-            <Upload
-              hash={hash}
-              label={sharedSlides ? "PDF cá nhân" : "Chọn PDF"}
-              onLoad={async (data) => {
-                await set(hash, data);
-                preview({ chapter: n, page: 1, summary: chapters[n - 2][1] });
-              }}
-            />
+            {!sharedSlides && (
+              <Upload
+                hash={hash}
+                label="Chọn PDF"
+                onLoad={async (data) => {
+                  await set(hash, data);
+                  preview({ chapter: n, page: 1, summary: chapters[n - 2][1] });
+                }}
+              />
+            )}
             <button
+              title={file}
               className="link"
               onClick={() =>
                 preview({ chapter: n, page: 1, summary: chapters[n - 2][1] })
               }
             >
-              Xem · {count} trang
+              <FileText />
+              Xem slide · {count} trang
             </button>
           </div>
         </div>
@@ -710,35 +727,33 @@ function App({ initial }: { initial: Original[] }) {
                 </small>
                 <h3>{t.title}</h3>
                 {gaps[t.id] && <small>{gaps[t.id]}</small>}
-                <div className="row wrap">
-                  {parts.map((s) => (
-                    <button
-                      className="link tiny"
-                      key={s.id}
-                      onClick={() => study(s.id)}
-                    >
-                      {parts.length > 1 ? s.title + " · " : ""}
-                      {s.pages.length
-                        ? "C" + s.chapter + " tr. " + s.pages.join(", ")
-                        : "Tự kiểm tra"}
-                    </button>
-                  ))}
-                  {t.pages.length > 0 && (
-                    <button
-                      className="tiny"
-                      onClick={() =>
-                        preview({
-                          chapter: t.chapter,
-                          page: t.pages[0],
-                          summary: t.tip,
-                        })
-                      }
-                    >
-                      <FileText />
-                      Xem slide
-                    </button>
-                  )}
-                </div>
+                {parts.length > 1 && (
+                  <div className="row wrap">
+                    {parts.slice(1).map((part) => (
+                      <button
+                        key={part.id}
+                        className="link tiny"
+                        onClick={() => study(part.id)}
+                      >
+                        {part.title}
+                        <ChevronRight />
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {t.pages.length > 0 && pdf(t.id, t.pages.slice(0, 4))}
+                {(t.pages.length > 4 || parts.length > 1) && (
+                  <details className="more-pages">
+                    <summary>Thêm trang liên quan</summary>
+                    {t.pages.length > 4 && pdf(t.id, t.pages.slice(4))}
+                    {parts.slice(1).map((part) => (
+                      <div key={part.id}>
+                        <small>{part.title}</small>
+                        {pdf(part.id)}
+                      </div>
+                    ))}
+                  </details>
+                )}
               </div>
               <button className="outline" onClick={() => study(t.id)}>
                 Học <ArrowRight />
@@ -1913,7 +1928,19 @@ function App({ initial }: { initial: Original[] }) {
           )}
         </Dialog>
       )}
-      {source && <Reader source={source} close={() => preview(undefined)} />}
+      {source && (
+        <Reader
+          source={source}
+          close={() => {
+            preview(undefined);
+            const url = new URL(location.href);
+            if (url.searchParams.has("slide")) {
+              url.searchParams.delete("slide");
+              history.replaceState(history.state, "", url);
+            }
+          }}
+        />
+      )}
     </>
   );
 }

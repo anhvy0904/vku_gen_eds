@@ -29,7 +29,8 @@
     "predev": "node scripts/assets.mjs",
     "prebuild": "node scripts/assets.mjs",
     "bundle:all": "node scripts/assets.mjs && node scripts/bundle.mjs all",
-    "bundle:questions": "node scripts/assets.mjs && node scripts/bundle.mjs questions"
+    "bundle:questions": "node scripts/assets.mjs && node scripts/bundle.mjs questions",
+    "build:slides": "tsc && node scripts/assets.mjs && node scripts/slide-build.mjs"
   },
   "private": true
 }

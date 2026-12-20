@@ -3,8 +3,8 @@ import { course } from "./course";
 import { reviews, type Original } from "./review";
 
 const mode = import.meta.env.VITE_MATERIALS;
-export const sharedSlides = mode === "all";
-export const sharedQuestions = sharedSlides || mode === "questions";
+export const sharedSlides = mode === "all" || mode === "slides";
+export const sharedQuestions = mode === "all" || mode === "questions";
 const base = "/materials/ktct-v2/";
 const questionsHash =
   "d8ef682fa019b3bca3f28aa71d98fbf1d3e4ee6d4e5b443537d6f90f516fd8dc";
@@ -23,7 +23,9 @@ export async function verifyBytes(data: ArrayBuffer, hash: string) {
 }
 async function download(path: string, hash: string, signal?: AbortSignal) {
   const res = await fetch(base + path, {
-    signal: signal ?? AbortSignal.timeout(8000),
+    signal: signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(12000)])
+      : AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error("Không tải được học liệu.");
   return verifyBytes(await res.arrayBuffer(), hash);

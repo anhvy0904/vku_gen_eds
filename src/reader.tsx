@@ -1,4 +1,10 @@
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import {
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type ReactNode,
+} from "react";
 import {
   X,
   ChevronLeft,
@@ -64,7 +70,7 @@ export function Dialog({
   side?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const d = ref.current!;
     d.showModal();
     return () => d.close();
@@ -99,16 +105,37 @@ export function Reader({
   source: Source;
   close: () => void;
 }) {
-  const [c, , name, count, hash] = chapters[source.chapter - 2],
+  const [c, title, name, count, hash] = chapters[source.chapter - 2],
     [p, page] = useState(source.page),
     [z, zoom] = useState(1),
     [ver, reload] = useState(0),
     [msg, info] = useState("Đang mở trang…");
   const canvas = useRef<HTMLCanvasElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (
+        e.altKey ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.target instanceof HTMLInputElement
+      )
+        return;
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        page((n) =>
+          Math.min(count, Math.max(1, n + (e.key === "ArrowRight" ? 1 : -1))),
+        );
+      }
+    }
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  }, [count]);
   useEffect(() => {
     let stopped = false,
       dispose = () => {};
     const controller = new AbortController();
+    scroller.current?.scrollTo(0, 0);
     info("Đang mở trang…");
     async function render() {
       const data = await get<ArrayBuffer>(hash).catch(() => undefined);
@@ -158,7 +185,10 @@ export function Reader({
       if (!stopped) info("");
     }
     render().catch(() => {
-      if (!stopped) info("Không đọc được slide. Hãy chọn lại tệp.");
+      if (!stopped)
+        info(
+          "Không tải được trang này. Hãy thử lại hoặc dùng bản PDF trên máy.",
+        );
     });
     return () => {
       stopped = true;
@@ -168,75 +198,96 @@ export function Reader({
   }, [hash, p, ver, c]);
   return (
     <Dialog title={"Chương " + c + " · Trang " + p} close={close} side>
-      <small>{name}</small>
-      <div className="row wrap">
-        <button
-          aria-label="Trang trước"
-          disabled={p === 1}
-          onClick={() => page(p - 1)}
-        >
-          <ChevronLeft />
-        </button>
-        <input
-          key={p}
-          aria-label="Trang PDF"
-          style={{ width: 75 }}
-          type="number"
-          defaultValue={p}
-          min={1}
-          max={count}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") e.currentTarget.blur();
-          }}
-          onBlur={(e) => {
-            const v = Math.min(count, Math.max(1, Math.floor(+e.target.value)));
-            page(v);
-            e.target.value = String(v);
-          }}
-        />{" "}
-        / {count}
-        <button
-          aria-label="Trang sau"
-          disabled={p === count}
-          onClick={() => page(p + 1)}
-        >
-          <ChevronRight />
-        </button>
-        <button
-          aria-label="Thu nhỏ"
-          disabled={z <= 1}
-          onClick={() => zoom(z - 0.5)}
-        >
-          <ZoomOut />
-        </button>
-        {z * 100}%
-        <button
-          aria-label="Phóng to"
-          disabled={z >= 3}
-          onClick={() => zoom(z + 0.5)}
-        >
-          <ZoomIn />
-        </button>
+      <small>{title}</small>
+      <div ref={scroller} className="slide-frame" aria-busy={!!msg}>
+        {msg && <p role="status">{msg}</p>}
+        <canvas
+          role="img"
+          aria-label={"Slide C" + c + " trang " + p}
+          hidden={!!msg}
+          ref={canvas}
+          style={{ width: z * 100 + "%" }}
+        />
       </div>
-      {msg && <p role="status">{msg}</p>}
+      <div className="slide-controls">
+        <div className="row">
+          <button
+            aria-label="Trang trước"
+            disabled={p === 1}
+            onClick={() => page(p - 1)}
+          >
+            <ChevronLeft />
+          </button>
+          <input
+            key={p}
+            aria-label="Trang PDF"
+            style={{ width: 75 }}
+            type="number"
+            defaultValue={p}
+            min={1}
+            max={count}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") e.currentTarget.blur();
+            }}
+            onBlur={(e) => {
+              const v = e.target.value
+                ? Math.min(count, Math.max(1, Math.floor(+e.target.value)))
+                : p;
+              page(v);
+              e.target.value = String(v);
+            }}
+          />{" "}
+          / {count}
+          <button
+            aria-label="Trang sau"
+            disabled={p === count}
+            onClick={() => page(p + 1)}
+          >
+            <ChevronRight />
+          </button>
+        </div>
+        <div className="row">
+          <button
+            aria-label="Thu nhỏ"
+            disabled={z <= 1}
+            onClick={() => zoom(z - 0.5)}
+          >
+            <ZoomOut />
+          </button>
+          {z * 100}%
+          <button
+            aria-label="Phóng to"
+            disabled={z >= 3}
+            onClick={() => zoom(z + 0.5)}
+          >
+            <ZoomIn />
+          </button>
+        </div>
+      </div>
       {msg.startsWith("Không") && (
-        <button onClick={() => reload(ver + 1)}>Thử lại</button>
+        <button className="outline" onClick={() => reload(ver + 1)}>
+          Thử lại
+        </button>
       )}
-      <div style={{ overflow: "auto" }}>
-        <canvas hidden={!!msg} ref={canvas} style={{ width: z * 100 + "%" }} />
-      </div>
-      <div className="callout">
-        Ghi nhớ từ trang {source.page}
-        <p>{source.summary}</p>
-      </div>
-      <Upload
-        hash={hash}
-        label={sharedSlides ? "Dùng bản PDF trên máy" : "Chọn tệp PDF"}
-        onLoad={async (data) => {
-          await set(hash, data);
-          reload(ver + 1);
-        }}
-      />
+      {p === source.page && (
+        <div className="callout">
+          <b>Ghi nhớ</b>
+          <p>{source.summary}</p>
+        </div>
+      )}
+      {(!sharedSlides || msg.startsWith("Không")) && (
+        <>
+          <small>{name}</small>
+          <Upload
+            hash={hash}
+            label={sharedSlides ? "Dùng bản PDF trên máy" : "Chọn tệp PDF"}
+            onLoad={async (data) => {
+              await set(hash, data);
+              reload(ver + 1);
+            }}
+          />
+        </>
+      )}
       <button className="primary" onClick={close}>
         Quay lại
       </button>

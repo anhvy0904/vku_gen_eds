@@ -7,7 +7,8 @@
 Chọn kế hoạch ở **Hôm nay** hoặc bắt đầu với mặc định học từ đầu. Chọn **Theo chương** để tìm theo từ khóa, số câu Word hoặc mở công thức. Khi luyện, chọn đáp án để chấm ngay. Khi thi, bạn có thể đổi đáp án tới khi nộp hoặc hết giờ. Đề thi do bạn cấu hình, không đại diện cho cấu trúc thi của trường.
 
 - Web có 115 câu tình huống bổ sung và 18 bản hiệu chỉnh, gồm các bài tính. Câu và phương án dùng ID ổn định độc lập với thứ tự hiển thị. Đề loại các biến thể cùng nhóm.
-- Để xem nguyên văn, mở **Theo chương → Tài liệu gốc** và chọn `VKU_KTCT_du_lieu.json`. Chọn từng PDF chương tại đây hoặc khi xem dẫn chứng. Trình duyệt so khớp SHA-256 với bản đã kiểm tra rồi lưu vào IndexedDB. Chọn chương, trang và phóng to ngay tại câu đang làm. Có thể đọc diễn giải khi chưa có PDF.
+- Trên [VKU Study](https://vku-gen-eds.vercel.app/), mở **Theo chương** rồi bấm số trang, chẳng hạn [C2 trang 2](https://vku-gen-eds.vercel.app/?slide=2-2). Slide mở ngay trong trang. Có thể phóng to, chuyển trang bằng phím mũi tên hoặc nhập số trang. Bấm **Quay lại** để tiếp tục học.
+- Muốn luyện 117 câu nguyên văn, mở **Theo chương → Tài liệu gốc** và chọn `VKU_KTCT_du_lieu.json`. Trình duyệt so khớp SHA-256 rồi lưu tệp vào IndexedDB.
 - Đề cương tháng 11/2024 có 46 mục. 156 câu Word gồm 117 câu có lời giải tham khảo đủ điều kiện và 39 câu cần xác nhận. Xem [báo cáo chi tiết](COVERAGE.md) và **Theo chương → Cần xác nhận**. Đáp án được xác định trước khi chạy. Không có dịch vụ AI chấm bài.
 - Thử tìm số 8, chọn C, xem trang 8 và 10 của chương 2 rồi quay lại. Câu trả lời và trạng thái trợ giúp giữ nguyên. Kết quả đoán đúng, dùng gợi ý hoặc tự báo chưa chắc được hẹn lại. Chỉ ghi nhận đã nắm sau hai biến thể độc lập vào hai ngày khác nhau kể từ lỗi gần nhất.
 - Chọn biểu tượng hồ sơ ở góc phải để chuyển người học, xuất, nhập và xóa tiến độ. Hồ sơ là phân vùng cục bộ, không phải tài khoản bảo mật. Không xóa dữ liệu trang web trước khi sao lưu. Khi chuyển trình duyệt hoặc tên miền, nạp lại học liệu trước khi nhập tiến độ có câu Word. Báo lỗi lưu cục bộ và có thể xuất ở Sổ ôn.
@@ -49,7 +50,20 @@ Trình kiểm tra Python 3 dùng thư viện chuẩn để đối chiếu 46 g�
 ## Phạm vi kiểm thử
 
 Bộ kiểm thử bao gồm tính toàn vẹn bộ câu, loại câu lỗi và câu trùng, đảo phương án, hẹn ôn và mở lại kỹ năng, câu xen kẽ, hết giờ và nộp một lần. Playwright chạy trên Chromium tại 360 và 1366 px, kiểm tra khôi phục, đổi hồ sơ, câu 8 và 10, dữ kiện câu 153, hỗ trợ trước khi chọn, đánh dấu, ghi chú, nhập và xuất, năm tệp PDF và ẩn lời giải lúc thi. Chưa kiểm thử trên Safari hoặc thiết bị di động thật.
-## Chế độ mở ngay
+
+## Slide trên Vercel
+
+Vercel chạy `npm run build:slides`. Bản này chỉ kèm 260 ảnh WebP của chương 2–6 và danh sách mã kiểm tra. Người truy cập có thể lưu ảnh. Tệp Word, PDF gốc và ngân hàng câu hỏi không có trong bản triển khai.
+
+Khi đóng gói, chương trình ưu tiên thư mục `slide-seed/` hoặc `private/materials/ktct-v2/`. Nếu cả hai đều thiếu, chương trình tải lại bộ ảnh từ bản đang chạy tại vku-gen-eds.vercel.app. Nếu trang web ngừng hoạt động, tạo lại bộ ảnh tại máy bằng lệnh prepare_materials.py bên dưới trước khi triển khai. Bản dựng sẽ dừng nếu mã SHA-256 của danh sách trang hoặc bất kỳ ảnh nào không khớp.
+
+```powershell
+npm run build:slides
+$env:SLIDES_TEST = "1"
+npm run e2e -- tests/slides.spec.ts
+```
+
+## Bản cục bộ kèm câu hỏi
 
 Khi có bộ học liệu, chọn **Luyện đủ 117 câu gốc** ở Hôm nay hoặc Luyện tập để làm theo thứ tự Word. Mỗi số được tính riêng khi luyện. Thi thử chọn tối đa 94 nhóm câu Word, chọn ngẫu nhiên một biến thể trong mỗi nhóm. Khi trang có sẵn slide, bấm liên kết trang để xem. Người học vẫn có thể dùng PDF cá nhân.
 

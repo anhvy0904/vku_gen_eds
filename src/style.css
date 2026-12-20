@@ -1106,3 +1106,115 @@ body:has(dialog[open]) {
     max-width: 60%;
   }
 }
+.page-links {
+  gap: 6px;
+  margin-top: 8px;
+}
+.page-links .link {
+  background: var(--tint);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 34px;
+}
+.page-links .link:hover:not(:disabled) {
+  background: #d3f0e4;
+}
+.more-pages {
+  margin-top: 6px;
+  padding: 6px 0 0;
+  border: 0;
+  font-size: 13px;
+}
+.more-pages summary {
+  color: var(--muted);
+}
+.more-pages > div {
+  margin-top: 9px;
+}
+dialog.side {
+  width: min(950px, 100vw);
+}
+.side .stack {
+  gap: 14px;
+}
+.side h2 {
+  font-size: 22px;
+}
+.slide-frame {
+  position: relative;
+  overflow: auto;
+  background: #f4f7f5;
+  border: var(--line);
+  border-radius: 12px;
+  max-height: 66dvh;
+  max-width: 100%;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.slide-frame canvas:not([hidden]) {
+  display: block;
+}
+.slide-frame[aria-busy="true"] {
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 15px;
+  text-align: center;
+}
+.slide-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.slide-controls button {
+  border: var(--line);
+  width: 39px;
+  height: 39px;
+  padding: 0;
+}
+.slide-controls input[type="number"] {
+  text-align: center;
+  padding: 5px;
+  max-width: 59px;
+}
+.side .stack > .primary {
+  align-self: flex-end;
+}
+@media (max-width: 550px) {
+  .side > .stack {
+    padding: 15px 12px;
+    gap: 11px;
+  }
+  .slide-controls .row {
+    gap: 5px;
+  }
+  .slide-controls input[type="number"] {
+    max-width: 43px;
+  }
+  .slide-controls button {
+    height: 36px;
+    width: 34px;
+  }
+  .slide-controls svg {
+    height: 18px;
+    width: 18px;
+  }
+  .slide-controls {
+    font-size: 13px;
+  }
+  .side .callout {
+    font-size: 14px;
+    padding: 14px;
+  }
+  .side .stack > .primary {
+    width: 100%;
+  }
+  .page-links .link {
+    padding: 6px 8px;
+  }
+}
