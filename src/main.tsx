@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { get, set } from "idb-keyval";
+import { set } from "idb-keyval";
+import { readBank, sharedQuestions, sharedSlides } from "./materials";
 import {
   ArrowRight,
   BookOpen,
@@ -48,7 +49,16 @@ import {
   letters,
   type Q,
 } from "./course";
-import { wordBank, base, issues, reviews, type Original } from "./review";
+import {
+  contextNotes,
+  crossRefs,
+  references,
+  wordBank,
+  base,
+  issues,
+  reviews,
+  type Original,
+} from "./review";
 import {
   blank,
   start,
@@ -113,7 +123,8 @@ function download(value: unknown, file: string) {
 }
 function App({ initial }: { initial: Original[] }) {
   const [raw, load] = useState(initial),
-    bank = [...wordBank(raw), ...base],
+    originals = wordBank(raw),
+    bank = [...originals, ...base],
     lookup = (id: string) => bank.find((x) => x.id === id)!;
   const [name, rename] = useState(
     localStorage.getItem("profile") || "Sinh viên",
@@ -176,7 +187,7 @@ function App({ initial }: { initial: Original[] }) {
     }
   }, [p, name]);
   useEffect(() => {
-    if (!locked) return;
+    if (!locked || r?.ids.some((id) => !lookup(id))) return;
     const checkTime = () => {
       const t = Date.now();
       tick(t);
@@ -189,7 +200,7 @@ function App({ initial }: { initial: Original[] }) {
     checkTime();
     const id = setInterval(checkTime, 500);
     return () => clearInterval(id);
-  }, [locked, r?.id]);
+  }, [locked, r?.id, raw]);
   useEffect(() => {
     window.scrollTo(0, 0);
     toggle(false);
@@ -303,6 +314,21 @@ function App({ initial }: { initial: Original[] }) {
       ))}
     </div>
   );
+  const evidence = (q: Q) => {
+    const extra = q.number
+      ? crossRefs[q.number]
+      : q.skill === "3.12"
+        ? ([2, [55]] as const)
+        : undefined;
+    const summary = q.why[q.answer] + " " + skill(q.skill).tip;
+    return (
+      <div>
+        {pdf(q.skill, q.pages, summary)}
+        {extra && pdf(extra[0] + ".01", [...extra[1]], summary)}
+      </div>
+    );
+  };
+  const practiceAll = () => launch(originals, "Luyện tập", 0, true);
   const plan = (
     <div className="stack">
       <div className="choices">
@@ -415,6 +441,11 @@ function App({ initial }: { initial: Original[] }) {
               {studied ? "Tiếp tục học" : diag ? "Làm thử ngay" : "Bắt đầu học"}
               <ArrowRight />
             </button>
+            {!!originals.length && !pending && (
+              <button className="word-link" onClick={practiceAll}>
+                Luyện đủ {originals.length} câu gốc <ChevronRight />
+              </button>
+            )}
           </section>
           <section className="panel plan">
             <div className="row between">
@@ -540,15 +571,20 @@ function App({ initial }: { initial: Original[] }) {
     <div className="stack">
       <h3>Ngân hàng Word · 11/2024</h3>
       <p>
-        {raw.length
-          ? "Đã liên kết 156 câu gốc."
-          : "Để dùng nguyên văn câu Word, chọn VKU_KTCT_du_lieu.json."}{" "}
-        {reviews.length - issues.length} câu đã đối chiếu, {issues.length} câu
-        cần xác nhận. Tất cả tệp chỉ lưu ở trình duyệt này.
+        {originals.length
+          ? originals.length + " câu gốc sẵn sàng để luyện tập."
+          : "Chọn VKU_KTCT_du_lieu.json để dùng nguyên văn câu Word."}{" "}
+        {issues.length} câu cần xác nhận được tách riêng. Tệp bạn tự chọn chỉ
+        lưu trên trình duyệt này.
       </p>
+      {!!originals.length && (
+        <button className="primary" onClick={practiceAll}>
+          Luyện đủ {originals.length} câu gốc <ArrowRight />
+        </button>
+      )}
       <Upload
         hash={course.hash}
-        label={raw.length ? "Chọn lại JSON" : "Nạp câu gốc Word"}
+        label={raw.length ? "Dùng JSON cá nhân" : "Nạp câu gốc Word"}
         onLoad={async (data) => {
           const doc = JSON.parse(new TextDecoder().decode(data));
           await set(course.hash, doc.questions);
@@ -557,13 +593,16 @@ function App({ initial }: { initial: Original[] }) {
         }}
       />
       <h3>Slide chương 2–6</h3>
+      {sharedSlides && (
+        <small>Chọn Xem để mở slide ngay. Bản PDF trên máy là tùy chọn.</small>
+      )}
       {chapters.map(([n, , file, count, hash]) => (
         <div key={n} className="item">
           <b>{file}</b>
           <div className="row wrap">
             <Upload
               hash={hash}
-              label="Chọn PDF"
+              label={sharedSlides ? "PDF cá nhân" : "Chọn PDF"}
               onLoad={async (data) => {
                 await set(hash, data);
                 preview({ chapter: n, page: 1, summary: chapters[n - 2][1] });
@@ -848,6 +887,7 @@ function App({ initial }: { initial: Original[] }) {
           )}
           {gaps[s.topic] && <p className="warn">{gaps[s.topic]}</p>}
           {pdf(s.id)}
+          {s.id === "3.12" && pdf("2.09", [55], s.tip)}
           <details>
             <summary>Tự kiểm tra bằng lời của bạn</summary>
             <p>{s.guide}</p>
@@ -876,17 +916,33 @@ function App({ initial }: { initial: Original[] }) {
     );
   }
   function setup(test: boolean) {
-    const items = unique(
-      bank.filter(
-        (q) =>
-          cs.includes(skill(q.skill).chapter) &&
-          (!word || q.origin === "Câu gốc Word") &&
-          (!calc || test || q.steps),
-      ),
+    const eligible = bank.filter(
+      (q) =>
+        cs.includes(skill(q.skill).chapter) &&
+        (!word || q.origin === "Câu gốc Word") &&
+        (!calc || test || q.steps),
     );
+    const items = !test && word ? eligible : unique(eligible);
     return (
       <div className="narrow stack">
         <h1>{test ? "Thi thử" : "Luyện tập"}</h1>
+        {!test && !!originals.length && (
+          <div className="callout row between wrap">
+            <div>
+              <b>Ngân hàng Word · 11/2024</b>
+              <p>
+                {
+                  originals.filter((q) => p.log.some((a) => a.id === q.id))
+                    .length
+                }
+                /{originals.length} câu đã trả lời
+              </p>
+            </div>
+            <button className="outline" onClick={practiceAll}>
+              Luyện đủ {originals.length} câu gốc <ArrowRight />
+            </button>
+          </div>
+        )}
         <section className="panel stack">
           <p>
             {test
@@ -965,7 +1021,8 @@ function App({ initial }: { initial: Original[] }) {
             )}
           </div>
           <small>
-            {items.length} câu khả dụng sau khi loại trùng.{" "}
+            {items.length} câu khả dụng
+            {test || !word ? " sau khi loại trùng" : " theo số gốc Word"}.{" "}
             {limit > items.length && "Hãy giảm số câu hoặc chọn thêm chương."}{" "}
             Đề tự luyện của sinh viên, không phải đề chính thức VKU.
           </small>
@@ -980,7 +1037,10 @@ function App({ initial }: { initial: Original[] }) {
             }
             onClick={() =>
               launch(
-                shuffle(items).slice(0, limit),
+                (test || !word
+                  ? unique(shuffle(eligible))
+                  : shuffle(items)
+                ).slice(0, limit),
                 test ? "Thi thử" : "Luyện tập",
                 test ? duration : 0,
                 word,
@@ -1087,7 +1147,7 @@ function App({ initial }: { initial: Original[] }) {
               </p>
             ))}
         </details>
-        {pdf(s.id, q.pages, q.why[q.answer] + " " + s.tip)}
+        {evidence(q)}
         <small>
           Đã đối chiếu tài liệu · {course.version} · So sánh từng lựa chọn với
           slide và Word. Đáp án tham khảo do sinh viên tự học, chưa được giảng
@@ -1103,7 +1163,7 @@ function App({ initial }: { initial: Original[] }) {
   function quiz(run: Run) {
     const { index, ids, orders, answers, done, review } = run;
     const q = lookup(ids[index]);
-    if (!q)
+    if (!q || ids.some((id) => !lookup(id)))
       return (
         <button onClick={() => open("Tài liệu gốc")}>
           Nạp lại tệp JSON của phiên học
@@ -1271,6 +1331,11 @@ function App({ initial }: { initial: Original[] }) {
             />
           )}
           {q.context && <div className="callout">{q.context}</div>}
+          {q.origin === "Câu gốc Word" &&
+            q.number &&
+            contextNotes[q.number] && (
+              <small>Quy ước khi giải · {contextNotes[q.number]}</small>
+            )}
           <h2>{q.stem}</h2>
           {!graded && !exam && progress(s.id).repeat && (
             <div className="callout">
@@ -1518,7 +1583,7 @@ function App({ initial }: { initial: Original[] }) {
               )}
               {p.notes[q.id] && <p>Ghi chú · {p.notes[q.id]}</p>}
               {p.errors[q.id] && <p>Báo lỗi · {p.errors[q.id]}</p>}
-              {pdf(q.skill, q.pages, q.why[q.answer])}
+              {evidence(q)}
               {others.length ? (
                 <button
                   className="outline"
@@ -1656,8 +1721,8 @@ function App({ initial }: { initial: Original[] }) {
       <header>
         <div className="top">
           <button className="brand" onClick={() => go(nav[0])}>
-            <img src="/book.svg" alt="" />
-            VKU Study
+            <img src="/vku.png" alt="VKU" width="270" height="146" />
+            Study
           </button>
           <nav>
             {nav.map((t, i) => {
@@ -1698,6 +1763,28 @@ function App({ initial }: { initial: Original[] }) {
       </header>
       <main>
         {error && <p role="alert">{error}</p>}
+        {sharedQuestions && !raw.length && (
+          <div className="warn">
+            Chưa tải được câu gốc. Bạn vẫn có thể làm câu bổ sung.{" "}
+            <button
+              className="link"
+              onClick={() =>
+                readBank()
+                  .then((data) => {
+                    load(data);
+                    alertMsg("");
+                  })
+                  .catch(() =>
+                    alertMsg(
+                      "Không tải được ngân hàng Word. Hãy kiểm tra kết nối.",
+                    ),
+                  )
+              }
+            >
+              Thử tải lại
+            </button>
+          </div>
+        )}
         {view === "Hôm nay"
           ? home()
           : view === "Theo chương"
@@ -1809,6 +1896,16 @@ function App({ initial }: { initial: Original[] }) {
                     </details>
                   )}
                   <p>{o.reason}</p>
+                  {references[o.number] && (
+                    <a
+                      className="link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href={references[o.number][1]}
+                    >
+                      {references[o.number][0]}
+                    </a>
+                  )}
                   {pdf(o.skill, o.pages, o.reason)}
                 </div>
               );
@@ -1820,7 +1917,7 @@ function App({ initial }: { initial: Original[] }) {
     </>
   );
 }
-get<Original[]>(course.hash)
+readBank()
   .catch(() => [])
   .then((data) =>
     createRoot(document.getElementById("root")!).render(

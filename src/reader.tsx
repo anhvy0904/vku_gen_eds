@@ -8,20 +8,11 @@ import {
   FileUp,
 } from "lucide-react";
 import { get, set } from "idb-keyval";
+import { sharedSlides, slideUrl, verifyBytes } from "./materials";
 import { chapters, course } from "./course";
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 export async function verified(file: File, hash: string) {
-  const data = await file.arrayBuffer();
-  const digest = Array.from(
-    new Uint8Array(await crypto.subtle.digest("SHA-256", data)),
-  )
-    .map((n) => n.toString(16).padStart(2, "0"))
-    .join("");
-  if (hash !== digest)
-    throw new Error(
-      "Tệp không khớp phiên bản đã đối chiếu. Vui lòng chọn đúng tệp gốc.",
-    );
-  return data;
+  return verifyBytes(await file.arrayBuffer(), hash);
 }
 export function Upload({
   onLoad,
@@ -112,14 +103,33 @@ export function Reader({
     [p, page] = useState(source.page),
     [z, zoom] = useState(1),
     [ver, reload] = useState(0),
-    [msg, info] = useState("");
+    [msg, info] = useState("Đang mở trang…");
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     let stopped = false,
       dispose = () => {};
+    const controller = new AbortController();
     info("Đang mở trang…");
     async function render() {
-      const data = await get<ArrayBuffer>(hash);
+      const data = await get<ArrayBuffer>(hash).catch(() => undefined);
+      if (stopped) return;
+      if (!data && sharedSlides) {
+        const url = await slideUrl(c, p, controller.signal);
+        try {
+          const image = new Image();
+          image.src = url;
+          await image.decode();
+          if (stopped) return;
+          const el = canvas.current!;
+          el.width = image.naturalWidth;
+          el.height = image.naturalHeight;
+          el.getContext("2d")!.drawImage(image, 0, 0);
+          info("");
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+        return;
+      }
       if (!data) {
         if (!stopped)
           info(
@@ -141,7 +151,7 @@ export function Reader({
       const sheet = await doc.getPage(p);
       if (stopped) return;
       const el = canvas.current!,
-        viewport = sheet.getViewport({ scale: 2 * z });
+        viewport = sheet.getViewport({ scale: 3 });
       el.width = viewport.width;
       el.height = viewport.height;
       await sheet.render({ canvas: el, viewport }).promise;
@@ -152,9 +162,10 @@ export function Reader({
     });
     return () => {
       stopped = true;
+      controller.abort();
       dispose();
     };
-  }, [hash, p, z, ver]);
+  }, [hash, p, ver, c]);
   return (
     <Dialog title={"Chương " + c + " · Trang " + p} close={close} side>
       <small>{name}</small>
@@ -208,6 +219,9 @@ export function Reader({
         </button>
       </div>
       {msg && <p role="status">{msg}</p>}
+      {msg.startsWith("Không") && (
+        <button onClick={() => reload(ver + 1)}>Thử lại</button>
+      )}
       <div style={{ overflow: "auto" }}>
         <canvas hidden={!!msg} ref={canvas} style={{ width: z * 100 + "%" }} />
       </div>
@@ -217,7 +231,7 @@ export function Reader({
       </div>
       <Upload
         hash={hash}
-        label="Chọn tệp PDF"
+        label={sharedSlides ? "Dùng bản PDF trên máy" : "Chọn tệp PDF"}
         onLoad={async (data) => {
           await set(hash, data);
           reload(ver + 1);

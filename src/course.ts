@@ -1,7 +1,7 @@
 export const course = {
   id: "ktct",
   name: "Kinh tế chính trị Mác – Lênin",
-  version: "11/2024.1",
+  version: "11/2024.2",
   hash: "a37cea0466fb46125a2ae4fe8ab4943a9dc507b0f3ff0a57e9a9bd566543a574",
 };
 export const chapters = [
@@ -58,7 +58,7 @@ export const gaps: Record<string, string> = {
 const rows = `2.01|2,3,5|Sản xuất hàng hóa và tự cấp tự túc|Cùng trồng rau, vì sao chỉ một vườn tạo ra hàng hóa?|Hãy xét mục đích ngay từ khi sản xuất.|Sản xuất hàng hóa~Một hộ trồng rau để giao cho cửa hàng theo đơn đặt trước.~Sản phẩm được làm ra để trao đổi hoặc bán.|Tự cấp tự túc~Một gia đình trồng rau chỉ để nấu bữa tối tại nhà.~Người làm ra sản phẩm tự dùng trong gia đình.
 2.02|4,5|Điều kiện ra đời của sản xuất hàng hóa|Vì sao thợ dệt và người trồng bông cần trao đổi?|Một điều kiện tạo nhu cầu trao đổi, điều kiện kia khiến các bên phải thỏa thuận.|Phân công lao động xã hội~Mỗi vùng chuyên làm một loại sản phẩm và cần sản phẩm của vùng khác.~Chuyên môn hóa tạo ra sự phụ thuộc lẫn nhau.|Tư hữu tư liệu sản xuất~Hai xưởng có chủ riêng, mỗi chủ sở hữu máy và nguyên liệu của mình.~Quyền sở hữu riêng làm các chủ thể tách biệt về kinh tế.
 2.03|6,7|Khái niệm hàng hóa|Một chuyến xe có phải hàng hóa không?|Sản phẩm lao động thỏa mãn nhu cầu qua trao đổi có thể mang nhiều hình thức.|Hàng hóa hữu hình~Khách mua một chiếc xe đạp ở cửa hàng.~Xe là vật có thể cầm nắm và chuyển giao.|Hàng hóa vô hình~Khách trả phí cho dịch vụ chở mình tới trường.~Khách sử dụng dịch vụ vận tải.
-2.04|8,9,10,11,12,13|Hai thuộc tính của hàng hóa|Vật này giúp mình làm gì?|Công dụng của áo mưa là giúp người mặc tránh ướt. Hãy tách công dụng khỏi lao động và tỷ lệ trao đổi.|Giá trị sử dụng~Bình giữ nhiệt giúp nước ấm lâu khi đi học.~Đây là công dụng thỏa mãn nhu cầu của người dùng.|Giá trị~Ta xét phần lao động xã hội của người sản xuất kết tinh trong một chiếc bình.~Đây là hao phí lao động trừu tượng kết tinh trong hàng hóa.|Giá trị trao đổi~Một chiếc bình đổi được ba quyển vở. Ta xét tỷ lệ một đổi ba.~Đây là quan hệ về lượng giữa hai giá trị sử dụng.
+2.04|8,9,10,11,12,13|Hai thuộc tính của hàng hóa|Vật này giúp mình làm gì?|Công dụng của áo mưa là giúp người mặc tránh ướt. Hàng hóa có hai thuộc tính là giá trị sử dụng và giá trị. Giá trị trao đổi là hình thức biểu hiện của giá trị.|Giá trị sử dụng~Bình giữ nhiệt giúp nước ấm lâu khi đi học.~Đây là công dụng thỏa mãn nhu cầu của người dùng.|Giá trị~Ta xét phần lao động xã hội của người sản xuất kết tinh trong một chiếc bình.~Đây là hao phí lao động trừu tượng kết tinh trong hàng hóa.|Giá trị trao đổi~Một chiếc bình đổi được ba quyển vở. Ta xét tỷ lệ một đổi ba.~Đây là quan hệ về lượng giữa hai giá trị sử dụng.
 2.04.exchange|10,11,18,19|Giá trị và giá trị trao đổi|Lao động kết tinh có phải là tỷ lệ trao đổi không?|Giá trị là nội dung bên trong, tỷ lệ trao đổi biểu hiện nó ra bên ngoài.|Giá trị~Khi xem xét chiếc bàn, ta chú ý lượng lao động xã hội của người thợ kết tinh trong đó.~Giá trị phản ánh quan hệ xã hội của những người sản xuất hàng hóa.|Giá trị trao đổi~Người thợ dùng một bàn đổi bốn ghế. Đại lượng đang xét là tỷ lệ 1 bàn lấy 4 ghế.~Tỷ lệ về lượng này biểu hiện giá trị trong trao đổi.
 2.04.relation|12,13|Quan hệ giữa hai thuộc tính|Bán áo và mặc áo thực hiện thuộc tính nào?|Hai thuộc tính cùng tồn tại trong hàng hóa nhưng được thực hiện ở các khâu khác nhau.|Thực hiện giá trị~Xưởng bán được chiếc áo, nhận tiền từ khách.~Người sản xuất hướng tới giá trị khi bán hàng.|Thực hiện giá trị sử dụng~Khách mặc chiếc áo để giữ ấm khi trời lạnh.~Người mua hưởng công dụng khi tiêu dùng.
 2.04.measure|18,19,41,45,46|Đo lượng giá trị|Dùng thời gian của từng xưởng hay mức trung bình xã hội?|So sánh cơ sở riêng lẻ với điều kiện sản xuất trung bình của xã hội.|Thời gian lao động cá biệt~Xưởng A mất đúng ba giờ để làm một chiếc bàn. Xét số giờ riêng của A.~Con số này chỉ cho biết hao phí của một cơ sở.|Thời gian lao động xã hội cần thiết~Ở điều kiện trung bình của xã hội, một chiếc bàn cần hai giờ lao động.~Đây là chuẩn xã hội để đo lượng giá trị hàng hóa.
@@ -76,7 +76,7 @@ const rows = `2.01|2,3,5|Sản xuất hàng hóa và tự cấp tự túc|Cùng 
 3.06|7,9,10,18,20|Bản chất của tư bản|Khi nào tiền vận động như tư bản?|Xem mục đích vận động và nguồn của phần tăng thêm.|Tiền làm trung gian~Người trồng lúa bán thóc để mua đồ dùng gia đình.~Mục đích cuối là một công dụng.|Tiền vận động như tư bản~Chủ xưởng ứng tiền mua tư liệu và sức lao động để thu giá trị thặng dư.~Giá trị ứng ra nhằm mang lại giá trị thặng dư do lao động làm thuê tạo ra.
 3.07|21,22,23,28,29|Phân loại tư bản|Vải may áo có vừa bất biến vừa lưu động không?|Xét vai trò tạo giá trị thặng dư trước, rồi xét cách chuyển giá trị.|Bất biến và cố định~Máy dệt dùng nhiều năm, mỗi lô vải chỉ chịu một phần hao mòn.~Máy thuộc tư liệu sản xuất và chuyển giá trị dần.|Bất biến và lưu động~Toàn bộ bông nguyên liệu được dùng hết trong một mẻ sợi.~Nguyên liệu là tư liệu sản xuất chuyển hết giá trị một lần.|Khả biến và lưu động~Khoản ứng mua sức lao động cho một chu kỳ sản xuất.~Sức lao động tạo ra giá trị mới, khoản ứng này thuộc phần lưu động.
 3.08|25,26,27|Tuần hoàn và chu chuyển|Ta đang xét hình thái hay sự lặp lại?|Tuần hoàn nhấn mạnh mặt chất, chu chuyển nhấn mạnh mặt lượng.|Tuần hoàn~Theo dõi tư bản từ tiền qua sản xuất, hàng hóa rồi trở về hình thái tiền với phần tăng thêm.~Trọng tâm là ba giai đoạn và chức năng kế tiếp.|Chu chuyển~Xưởng tính số lần một vòng vận động của vốn lặp lại trong năm.~Trọng tâm là sự lặp lại định kỳ theo thời gian.
-3.09|30,31,38,49,56|Tỷ suất và khối lượng giá trị thặng dư|Đề hỏi một tỷ lệ hay một số tiền?|Khi nhân với V, đổi 300% thành 3. Trang 30 in đảo tỷ số thời gian, xem ví dụ trang 38.|Tỷ suất m′~Cần so sánh giá trị thặng dư với phần tư bản khả biến bằng phần trăm.~m′ = m/v × 100% biểu thị trình độ bóc lột.|Khối lượng M~Cần tính tổng số tiền thặng dư thu được từ cả xưởng trong tháng.~M bằng hệ số m′ nhân tổng tư bản khả biến V, phản ánh quy mô.
+3.09|30,31,38,49,56|Tỷ suất và khối lượng giá trị thặng dư|Đề hỏi một tỷ lệ hay một số tiền?|Khi nhân với V, đổi 300% thành 3. Trang 30 in đảo tỷ số thời gian, xem ví dụ trang 38.|Tỷ suất m′~Cần so sánh giá trị thặng dư với phần tư bản khả biến bằng phần trăm.~m′ = m/v × 100% biểu thị trình độ bóc lột.|Khối lượng M~Cần tính tổng số tiền thặng dư thu được từ cả xưởng trong tháng.~M = (m′ dưới dạng hệ số) × V, với V là tổng tư bản khả biến. M phản ánh quy mô.
 3.10|33,34,37,38,39,41,42|Phương pháp sản xuất giá trị thặng dư|Ngày lao động dài hơn hay phần tất yếu ngắn lại?|Xác định biến thay đổi và phạm vi tăng năng suất.|Tuyệt đối~Ca làm tăng từ 8 lên 10 giờ, thời gian tất yếu vẫn là 4 giờ.~Kéo dài ngày lao động khi thời gian tất yếu giữ nguyên.|Tương đối~Ca vẫn 8 giờ, năng suất xã hội tăng giúp phần tất yếu giảm từ 4 xuống 2 giờ.~Rút ngắn thời gian tất yếu làm tăng phần thặng dư.|Siêu ngạch~Riêng một xưởng đổi công nghệ làm giá trị cá biệt thấp hơn giá trị thị trường.~Lợi thế do năng suất cá biệt vượt mức chung.
 3.11|44,45,46|Tích lũy và quy mô tư bản|Phần thặng dư được dùng vào việc gì?|Tư bản hóa giá trị thặng dư là tích lũy. Tích tụ làm tăng quy mô tư bản cá biệt bằng cách này.|Tái sản xuất giản đơn~Xưởng lặp lại sản xuất với quy mô như kỳ trước.~Quy mô không đổi qua các kỳ.|Tái sản xuất mở rộng~Xưởng dùng một phần thặng dư để mua thêm máy và tăng quy mô sản xuất kỳ tới.~Phần thặng dư chuyển thành tư bản bổ sung.
 3.12|59,60|Cạnh tranh trong ngành và giữa các ngành|Các chủ thể cùng làm một loại hàng hay thuộc nhiều ngành?|C2 trang 55 phân loại theo ngành. C3 trang 59 xét lợi nhuận bình quân giữa các ngành.|Trong nội bộ ngành~Hai nhà máy dệt cùng giành đơn hàng vải.~Cả hai cùng sản xuất trong ngành dệt.|Giữa các ngành~Vốn tìm nơi sinh lời giữa ngành dệt và ngành thép.~Vốn so sánh khả năng sinh lợi ở các lĩnh vực khác nhau.
@@ -145,6 +145,37 @@ export type Q = {
   related?: string[];
 };
 export const letters = "ABCD";
+const primaryPages: Record<string, number> = {
+  "s2.04-0": 8,
+  "s2.04-1": 10,
+  "s2.04-2": 10,
+  "s2.04.amount-0": 22,
+  "s2.04.amount-1": 22,
+  "s2.07-1": 31,
+  "s2.07-2": 32,
+  "s2.07-3": 33,
+  "s2.09-1": 50,
+  "s2.09-2": 54,
+  "s3.07-0": 28,
+  "s3.07-1": 29,
+  "s3.07-2": 22,
+  "s3.09-1": 31,
+  "s3.10-1": 37,
+  "s3.10-2": 41,
+  "s4.01-0": 11,
+  "s4.01-1": 12,
+  "s4.01-2": 13,
+  "s4.01-3": 14,
+  "s5.04-0": 10,
+  "s5.04-1": 10,
+  "s5.05-0": 27,
+  "s5.05-1": 27,
+  "s6.02-1": 10,
+  "s6.02-2": 15,
+  "s6.02-3": 20,
+  "s6.07-1": 49,
+  "s6.09-1": 44,
+};
 export const extra: Q[] = skills.flatMap((s) =>
   s.items.map((item, i) => {
     const id = "s" + s.id + "-" + i;
@@ -158,7 +189,9 @@ export const extra: Q[] = skills.flatMap((s) =>
       group: id,
       answer: letters[i],
       origin: "Câu luyện bổ sung",
-      pages: s.pages,
+      pages: primaryPages[id]
+        ? [primaryPages[id], ...s.pages.filter((n) => n !== primaryPages[id])]
+        : s.pages,
       choices: Object.fromEntries(s.items.map((x, j) => [letters[j], x.label])),
       why: Object.fromEntries(s.items.map((x, j) => [letters[j], x.reason])),
     };

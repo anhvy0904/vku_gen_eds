@@ -149,7 +149,7 @@ export function record(p: Profile, r: Run, q: Q, when: number): Attempt {
     version: course.version,
     when,
     ok: ans.choice === q.answer,
-    retry: p.log.some((a) => a.group === q.group),
+    retry: p.log.some((a) => a.id === q.id),
     run: r.id,
   };
 }
@@ -215,7 +215,8 @@ export function choose(
 }
 export function finish(p: Profile, bank: Q[], now = Date.now()): Profile {
   const r = p.run;
-  if (!r || r.done) return p;
+  if (!r || r.done || r.ids.some((id) => !bank.some((q) => q.id === id)))
+    return p;
   const log = r.deadline
     ? [
         ...p.log,

@@ -49,3 +49,18 @@ Trình kiểm tra Python 3 dùng thư viện chuẩn để đối chiếu 46 g�
 ## Phạm vi kiểm thử
 
 Bộ kiểm thử bao gồm tính toàn vẹn bộ câu, loại câu lỗi và câu trùng, đảo phương án, hẹn ôn và mở lại kỹ năng, câu xen kẽ, hết giờ và nộp một lần. Playwright chạy trên Chromium tại 360 và 1366 px, kiểm tra khôi phục, đổi hồ sơ, câu 8 và 10, dữ kiện câu 153, hỗ trợ trước khi chọn, đánh dấu, ghi chú, nhập và xuất, năm tệp PDF và ẩn lời giải lúc thi. Chưa kiểm thử trên Safari hoặc thiết bị di động thật.
+## Chế độ mở ngay
+
+Khi có bộ học liệu, chọn **Luyện đủ 117 câu gốc** ở Hôm nay hoặc Luyện tập để làm theo thứ tự Word. Mỗi số được tính riêng khi luyện. Thi thử chọn tối đa 94 nhóm câu Word, chọn ngẫu nhiên một biến thể trong mỗi nhóm. Khi trang có sẵn slide, bấm liên kết trang để xem. Người học vẫn có thể dùng PDF cá nhân.
+
+Bản build tiêu chuẩn từ GitHub không kèm tệp gốc. Có thể tạo riêng bản chứa đúng 117 câu đủ điều kiện và ảnh của từng trang trong 5 bộ slide. Chỉ phân phối bản có học liệu khi được phép chia sẻ. Người có quyền truy cập bản này có thể lưu lại câu và ảnh. Không có biện pháp chống sao chép phía trình duyệt.
+
+```powershell
+python scripts/verify_sources.py "$HOME/Downloads"
+python scripts/prepare_materials.py "$HOME/Downloads" --slides
+npm run bundle:all
+$env:PACKAGED_TEST = "1"
+npm run e2e -- tests/packaged.spec.ts
+```
+
+Cần Python có pypdfium2 và Pillow hỗ trợ WebP để xuất slide. Nếu phiên bản trình kết xuất khác, hãy kiểm tra lại ảnh và cập nhật dấu vân tay danh sách trang trong src/materials.ts. Với bản chỉ có câu hỏi, bỏ --slides và dùng npm run bundle:questions. Thành phẩm nằm trong private/preview-all hoặc private/preview-questions. Tất cả đều nằm ngoài Git và ngoài bản triển khai mặc định. Mỗi trang có ảnh riêng, chỉ tải lúc cần. Bản đã nhúng không chứa Word, JSON ngân hàng ban đầu hay tệp PDF nguyên bản.

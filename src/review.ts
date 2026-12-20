@@ -125,7 +125,7 @@ const audit = `1 2.01 2 B Hai kiểu là tự cấp tự túc và sản xuất h
 5 2.01 5 A Trao đổi, tính tư nhân và xã hội cùng mục đích giá trị là ba dấu hiệu trên slide.|Thiếu mặt tư nhân|Đây là tự cấp|Trái với mục đích giá trị
 6 2.03 6 ? Phương án B lỗi chữ và thiếu điều kiện sản phẩm lao động thỏa mãn nhu cầu qua trao đổi.
 7 2.03 7 B Theo tiêu chí hình thái, có hữu hình và vô hình.|Bỏ qua dịch vụ|Slide chỉ chia hai loại|Đếm ví dụ thay cho nhóm
-8 2.04 8,10 B Công dụng của sản phẩm đáp ứng nhu cầu. Ví dụ, áo mưa giúp người mặc tránh ướt.|Đây là tỷ lệ trao đổi giữa các hàng hóa|Lao động kết tinh trong sản phẩm thuộc khái niệm giá trị|Thời gian lao động xã hội cần thiết đo lượng giá trị
+8 2.04 8,10 B Hãy tự hỏi “Vật này giúp mình làm gì?”. Công dụng của áo mưa là giúp người mặc tránh ướt.|Đây là tỷ lệ trao đổi giữa các hàng hóa|Lao động kết tinh trong sản phẩm thuộc khái niệm giá trị|Thời gian lao động xã hội cần thiết đo lượng giá trị
 9 2.04 9 C Bốn ý gồm cơ sở tự nhiên, tính vĩnh viễn, biểu hiện khi dùng và khả năng phát hiện thêm công dụng.|Thiếu hai đặc trưng|Còn ý về tiến bộ khoa học|Slide chỉ liệt kê bốn ý
 10 2.04 10,8 C Giá trị là lao động xã hội của người sản xuất kết tinh trong hàng hóa.|Tính hữu ích là giá trị sử dụng|Tỷ lệ trao đổi là hình thức biểu hiện|Công dụng thuộc giá trị sử dụng
 11 2.04 11 B Giá trị biểu hiện quan hệ xã hội giữa người sản xuất và mang tính lịch sử.|Thiếu một trong hai ý|Thừa một ý|Bốn ý là của giá trị sử dụng
@@ -137,7 +137,7 @@ const audit = `1 2.01 2 B Hai kiểu là tự cấp tự túc và sản xuất h
 17 2.05 15,17 B Lao động trừu tượng tạo ra giá trị.|Lao động cụ thể tạo công dụng|Cá nhân khác mức xã hội|Tự nhiên quyết định công dụng
 18 2.09 43 A Điều tiết, khuyến khích cải tiến và phân hóa là ba tác dụng.|Chiều tác động bị đảo|Không chỉ giới hạn ở ngành|Lợi nhuận không tự động tăng
 19 2.04.amount 20,22,23 B Năng suất và độ phức tạp làm thay đổi lượng giá trị đơn vị.|Tính hữu ích thuộc công dụng|Cường độ tăng làm tổng tăng, đơn vị giữ nguyên|Phân công là điều kiện ra đời
-20 2.04.measure 18,19 B Lượng giá trị đo bằng thời gian lao động xã hội cần thiết.|Giá có thể lệch giá trị|Công dụng không đo lao động|Công cụ là phương tiện
+20 2.04.measure 19,18 B Lượng giá trị đo bằng thời gian lao động xã hội cần thiết.|Giá có thể lệch giá trị|Công dụng không đo lao động|Công cụ là phương tiện
 21 2.05 15,17 C Lao động trừu tượng tạo giá trị hàng hóa.|Giá trị sử dụng do lao động cụ thể tạo ra|Đây là biểu hiện qua tỷ lệ trao đổi|Công dụng do lao động cụ thể
 22 2.04 11 ? Lịch sử, xã hội và kinh tế không loại trừ nhau. Cần nêu rõ tiêu chí phân loại.
 23 2.04.amount 22 B Năng suất tăng gấp đôi thì giá trị đơn vị giảm một nửa khi giữ các yếu tố khác.|Tỷ lệ thuận là với sản lượng|Có quan hệ nghịch|Cầu ảnh hưởng giá cả
@@ -164,13 +164,13 @@ const audit = `1 2.01 2 B Hai kiểu là tự cấp tự túc và sản xuất h
 44 3.04 11 ? Word đoạn 185 đòi mất hết tư liệu, slide chỉ đòi không có đủ. A là trường hợp hẹp.
 45 3.05 12,13 B Sức lao động có giá trị tái sản xuất và công dụng tạo giá trị mới.|Đều nói về trao đổi|Thiếu công dụng|Chi phí không thay cho công dụng
 46 2.04.measure 19 B Mức trung bình xã hội là chuẩn đo thời gian cần thiết.|Không phải mọi điều kiện|Hiện đại nhất khác trung bình|Cá nhân có thể lệch chuẩn
-47 3.05 13 A Khi dùng sức lao động có thể thu giá trị mới vượt giá trị của nó.|Vẫn có thể trao đổi|Không mô tả công dụng|Không có căn cứ cho điều kiện ngay lập tức
+47 3.05 13 A Giá trị sử dụng đặc biệt của sức lao động là khả năng tạo ra lượng giá trị lớn hơn giá trị của bản thân nó.|Vẫn có thể trao đổi|Không mô tả công dụng|Đây là thời điểm sử dụng, chưa nói lên khả năng tạo giá trị mới
 48 3.02 18,49,50 C W − (c + v) = m là phần giá trị mới dôi ra do lao động tạo ra.|Trao đổi là hình thức biểu hiện|Lợi nhuận còn tùy giá bán|Chi phí chỉ gồm c và v
 49 3.02 19 B Đây là phần ngày lao động sau khi đã bù giá trị sức lao động.|Đây là tất yếu|Cá biệt không phân chia ngày lao động|Chi phí gồm cả tư liệu
 50 3.07 21 B Tư liệu sản xuất chuyển giá trị vào sản phẩm.|Sức lao động thuộc v|Tiêu dùng riêng không phải tư liệu|m là phần mới dôi ra
-51 3.07 21,22,23 C v là phần ứng mua sức lao động.|Tư liệu thuộc c|Đó là m|Lợi nhuận là kết quả
+51 3.07 22,21,23 C v là phần ứng mua sức lao động.|Tư liệu thuộc c|Đó là m|Lợi nhuận là kết quả
 52 3.07 28,29 C Máy và nhà xưởng chuyển dần giá trị qua hao mòn.|Nguyên liệu chuyển hết một lần|Sức lao động thuộc lưu động|Tiêu dùng cá nhân không thuộc vốn sản xuất
-53 3.07 28,29 B Nguyên liệu và sức lao động thuộc phần lưu động.|Máy và nhà xưởng là cố định|Lợi nhuận không phải vốn ứng mua đầu vào|Tiêu dùng không phải loại vốn này
+53 3.07 29,28 B Nguyên liệu và sức lao động thuộc phần lưu động.|Máy và nhà xưởng là cố định|Lợi nhuận không phải vốn ứng mua đầu vào|Tiêu dùng không phải loại vốn này
 54 3.09 30 B Dấu phẩy trên m biểu thị tỷ suất giá trị thặng dư.|T′ là tiền thu về|v là tư bản khả biến|c là tư bản bất biến
 55 3.10 33 A Kéo dài ngày lao động khi giữ phần tất yếu tạo thặng dư tuyệt đối.|Tương đối rút ngắn phần tất yếu|Siêu ngạch nhờ lợi thế cá biệt|Đây không phải tên phương pháp trên slide
 56 3.10 37 B Rút ngắn phần tất yếu là cơ chế tương đối.|Tuyệt đối kéo dài ngày|Siêu ngạch nhờ năng suất riêng|Cá biệt không phải tên phương pháp
@@ -184,7 +184,7 @@ const audit = `1 2.01 2 B Hai kiểu là tự cấp tự túc và sản xuất h
 64 3.11 46 ? Slide chưa phân tích riêng hệ quả với tổng tư bản xã hội.
 65 3.07 28 B Tư liệu lao động chuyển giá trị từng phần qua nhiều kỳ.|Tốc độ nhanh không phải tiêu chí|Đây là giá trị đầu ra|m là giá trị dôi ra
 66 3.07 29 ? Chuyển “nhanh” không đồng nghĩa chuyển toàn bộ một lần. Thiếu phương án chính xác.
-67 3.13 50 A k = c + v = v + c.|m không phải chi phí|Biểu thức này bằng 2v|m′ là tỷ suất
+67 3.13 50 A Chi phí được ký hiệu là k. Trong các biểu thức đã cho, chỉ có v + c bằng k.|m không phải chi phí|Biểu thức này bằng 2v|m′ là tỷ suất
 68 3.13 53,54 B C2 trang 50 và Word đoạn 205 cho giá cao hơn giá trị, p vượt m với cùng chi phí.|Bằng m khi ngang giá|Không có điều kiện p bằng chi phí|Đảo chiều tác động
 69 3.14 61 B Nhà sản xuất chia lại một phần thặng dư do lao động làm thuê tạo ra.|Công dụng không tạo khoản chia|Giá trị toàn bộ gồm cả chi phí|Giá bán không giải thích nguồn
 70 2.09 42 ? Đề đảo chiều vận động giữa giá cả và giá trị, xem thêm Word đoạn 208–209.
@@ -196,7 +196,7 @@ const audit = `1 2.01 2 B Hai kiểu là tự cấp tự túc và sản xuất h
 76 3.13 54 ? Cần phân biệt nguồn thực sự của m với cách nhìn m dưới hình thái lợi nhuận.
 77 3.16 66 ? Word đoạn 219 nói độc quyền kinh doanh, A trộn sở hữu và kinh doanh. Slide gắn tư hữu với tuyệt đối.
 78 3.15 62,63 ? Word đoạn 222 có nhận định về giá nhưng slide không xác định giá cả và giá trị nào được so sánh.
-79 3.07 22,23 C Sức lao động mua bằng v tạo ra giá trị thặng dư.|Máy chỉ chuyển giá trị|Lưu động còn gồm nguyên liệu|Bất biến không tạo m
+79 3.07 22,23 C Sức lao động mà nhà tư bản mua bằng v tạo ra giá trị thặng dư trong sản xuất.|Máy chỉ chuyển giá trị|Lưu động còn gồm nguyên liệu|Bất biến không tạo m
 80 3.10 33 B Kéo dài ngày lao động khi thời gian tất yếu không đổi.|Năng suất xã hội liên quan tương đối|Tăng vốn v chưa nói về độ dài ngày|Rút ngắn phần tất yếu là tương đối
 81 3.10 37 ? B là hệ quả và C là cách thực hiện. Cần ghi rõ giữ nguyên độ dài ngày và hỏi biện pháp trực tiếp.
 82 3.10 41 B Công nghệ mới tạo lợi thế giá trị cá biệt thấp.|Không phải tăng tỷ lệ trao đổi|Tăng thời gian tất yếu làm giảm phần dư|Thêm giờ không hạ giá trị cá biệt
@@ -216,7 +216,7 @@ const audit = `1 2.01 2 B Hai kiểu là tự cấp tự túc và sản xuất h
 96 3.07 28 A Tài sản cố định chuyển dần giá trị theo hao mòn.|Chuyển hết là lưu động|Trả nợ không phải tiêu chí|Nguyên liệu thuộc lưu động
 97 3.07 29 ? Phương án A mô tả nhanh nhưng chưa xác định chuyển hết một lần.
 98 3.13 50,52 ? A và D có thể cùng được hiểu là chi phí tư liệu sản xuất và sức lao động.
-99 3.14 61 A Thương nhân nhận phần giá trị thặng dư tạo ra trong sản xuất nhờ giúp bán hàng.|Giá trị trao đổi không nêu nguồn|Tăng công dụng không giải thích khoản chia|Không phải toàn bộ phần chênh của sản xuất
+99 3.14 61 A Thương nhân giúp tiêu thụ hàng và nhận một phần giá trị thặng dư do công nhân tạo ra trong sản xuất.|Giá trị trao đổi không nêu nguồn|Tăng công dụng không giải thích khoản chia|Không phải toàn bộ phần chênh của sản xuất
 100 3.16 64 A Địa tô là khoản trả chủ đất sau khi trừ lợi nhuận bình quân.|Chênh lệch giá không định nghĩa mọi loại|Lợi nhuận công nghiệp khác địa tô|Chi phí đầu tư không phải khoản trả chủ đất
 101 3.16 66 A Lợi thế tự nhiên tạo chênh lệch I.|Đầu tư gợi loại II|Khai thác tối đa chưa nói lợi thế|Phân bổ lao động không chỉ ra đặc tính đất
 102 3.16 66 A Cải tạo nhờ thâm canh tạo chênh lệch II.|Khác lĩnh vực|Máy móc chung chưa chứng minh cải tạo đất|Sở hữu gắn với tuyệt đối
@@ -225,14 +225,14 @@ const audit = `1 2.01 2 B Hai kiểu là tự cấp tự túc và sản xuất h
 105 3.13 54 ? Thiếu giới hạn “dưới hình thái lợi nhuận”, dễ nhầm hình thức biểu hiện với nguồn gốc.
 106 3.01 3,4 ? Cùng lỗi với 42 nhưng đảo vị trí lựa chọn. Cần tách tư bản và lưu thông giản đơn.
 111 4.01 2 B Tập trung sản xuất và tiêu thụ cho phép các nhà tư bản lớn thu lợi nhuận độc quyền.|Sai quy mô chi phối|Hiệp hội vừa và nhỏ thiếu điều kiện chi phối|Hợp tác xã không mặc nhiên độc quyền
-112 4.01 11,12,13,14 ? Word đoạn 237–238 ghi Syndicate nhưng C4 trang 12–13 phân biệt rõ Trust mới quản lý cả hai khâu. Dùng bản hiệu chỉnh.
-113 4.01 11,12,13,14 D Trong bốn hình thức đã cho, Consortium có trình độ và quy mô lớn nhất.|Cartel chỉ thỏa thuận|Syndicate chung mua bán|Trust có thể là thành viên của Consortium
+112 4.01 13,12,11,14 ? Word đoạn 237–238 ghi Syndicate nhưng C4 trang 12–13 phân biệt rõ Trust mới quản lý cả hai khâu. Dùng bản hiệu chỉnh.
+113 4.01 14,11,12,13 D Trong bốn hình thức đã cho, Consortium có trình độ và quy mô lớn nhất.|Cartel chỉ thỏa thuận|Syndicate chung mua bán|Trust có thể là thành viên của Consortium
 114 4.02 15 C Tư bản ngân hàng độc quyền hợp nhất với tư bản công nghiệp độc quyền.|Hộ gia đình không phải công nghiệp độc quyền|Thiếu công nghiệp|Chính phủ không thay cho ngân hàng
 115 4.02 19,20 C Word đoạn 241 nêu đầu tư trực tiếp thông qua xây hoặc mua xí nghiệp.|Cho vay là quan hệ tín dụng|Mua trái phiếu là đầu tư gián tiếp|Chuyển công nghệ chưa thể hiện đầu tư trực tiếp
 116 4.01 11,12,13,14 B Từ hiệp nghị tới chung mua bán, chung quản trị rồi liên kết dọc.|Trust đứng sau Cartel|Cartel đến trước Syndicate|Consortium có quy mô cao nhất trong bốn dạng
 117 4.02 19,20 ? Cách chia chuẩn trên trang 19 là trực tiếp và gián tiếp. Trang 20 ghi ODA cạnh gián tiếp nhưng không đủ để đồng nhất hai khái niệm.
 118 4.02 33 C FDI chỉ đầu tư trực tiếp nước ngoài.|Đảo nghĩa trực tiếp|Không giới hạn trong công nghệ|Không giới hạn ở thương mại
-119 4.02 20 ? Word đoạn 245 dùng lẫn đầu tư gián tiếp và hỗ trợ phát triển. Slide không giải nghĩa đầy đủ.
+119 4.02 20 ? Theo OECD, ODA là hỗ trợ phát triển chính thức (B). Word đoạn 245 dùng lẫn hai khái niệm và slide không giải nghĩa đầy đủ. Giữ riêng để xác nhận cách dùng trong môn học.
 120 4.02 15 B Theo trang 15, phía ngân hàng cũng thuộc khối độc quyền khi hợp nhất với công nghiệp độc quyền.|Thiếu công nghiệp độc quyền|Không phải quan hệ chính phủ và tư nhân|Thương mại không thay cho ngân hàng
 121 4.02 18 C Word đoạn 247 nêu giai đoạn tự do cạnh tranh đi trước giai đoạn độc quyền.|Sai hình thái|Cổ điển không phải tiêu chí phân kỳ ở đây|Phong kiến không phải giai đoạn của tư bản
 122 4.02 16,17 C Tài phiệt có thể chi phối cả kinh tế lẫn chính trị.|Nhóm này là chủ vốn|Doanh nghiệp nhỏ không giữ cổ phần chi phối|Không đồng nhất tài phiệt với chính phủ
@@ -246,7 +246,7 @@ const audit = `1 2.01 2 B Hai kiểu là tự cấp tự túc và sản xuất h
 130 5.04 9,10 C Nhiều hình thức sở hữu đi cùng nhiều thành phần kinh tế.|Không chỉ một thành phần|Nhà nước chủ đạo không đồng nghĩa duy nhất|Tư nhân không phải thành phần duy nhất
 131 5.04 10 B Vai trò chủ đạo thuộc kinh tế nhà nước.|Tư nhân là một động lực quan trọng|Hộ gia đình không mang vai trò nêu trên|Hợp tác xã không được gán vai trò này
 132 5.04 10 B Kinh tế tư nhân được gọi là một động lực quan trọng.|Nhà nước giữ vai trò chủ đạo|Slide không gán cụm này cho hợp tác xã|Tập thể không phải thành phần được gọi tên ở đây
-133 5.04 12,13 C Lao động, hiệu quả kinh tế và phúc lợi phản ánh định hướng xã hội.|Tự do không thể hiện tiêu chí|Chỉ lợi nhuận bỏ qua phúc lợi|Thỏa thuận giữa doanh nghiệp quá hẹp
+133 5.04 13,12 C Lao động, hiệu quả kinh tế và phúc lợi phản ánh định hướng xã hội.|Tự do không thể hiện tiêu chí|Chỉ lợi nhuận bỏ qua phúc lợi|Thỏa thuận giữa doanh nghiệp quá hẹp
 134 5.04 14 C Tăng trưởng cần đi đôi với công bằng và phát triển văn hóa xã hội.|Mở thị trường không bao quát công bằng|Xuất khẩu chỉ là một hoạt động|Thu nhập doanh nghiệp chưa phản ánh mục tiêu xã hội
 135 5.06 16 B Thể chế gồm quy tắc, pháp luật, bộ máy và cơ chế vận hành trong xã hội.|Chỉ nêu quy tắc phi chính thức|Quyết định riêng lẻ không thành hệ thống|Chính sách công ty quá hẹp
 136 5.06 16 C Thể chế kinh tế điều chỉnh hành vi chủ thể và quan hệ kinh tế bằng cả hệ thống quy tắc và bộ máy.|Không chỉ doanh nghiệp nhỏ|Không giới hạn ở tư nhân|Thỏa thuận riêng không đủ
@@ -261,18 +261,18 @@ const audit = `1 2.01 2 B Hai kiểu là tự cấp tự túc và sản xuất h
 145 5.07 18 B Thể chế chưa đồng bộ, chưa đủ và còn hạn chế hiệu quả.|Trái với ba hạn chế|Không thể bỏ vai trò quản lý|Quyết định cá nhân không thay thế thể chế
 146 6.08 46,51 ? Word đoạn 309 nêu lực lượng nòng cốt, slide chỉ nêu hỗ trợ doanh nghiệp. Cần nguồn xác nhận thuật ngữ.
 147 6.08 46,51 ? Cần nguồn phân biệt “đi đầu” ở Word đoạn 311 với “nòng cốt” ở đoạn 309.
-148 6.07 48 ? Word đoạn 316 viết APECT. Slide chỉ ghi APEC, chưa giải nghĩa để xác minh tên đầy đủ.
+148 6.07 48 ? Tên theo APEC là Asia-Pacific Economic Cooperation, tương ứng C. Word đoạn 316 viết APECT, slide chỉ nêu chữ viết tắt. Chờ xác nhận lỗi ghi tên trong tài liệu.
 149 6.08 41 ? Trang 41 không xếp hạng các phương diện toàn cầu hóa như Word đoạn 378.
 150 6.07 48 B Word đoạn 380 xác định ASEAN là hiệp hội các quốc gia Đông Nam Á.|Sai khu vực châu Âu|Thái Bình Dương quá rộng|Sai khu vực Trung Đông
-151 6.07 48,49 ? Word đoạn 381 nêu tên khu vực mậu dịch nhưng câu gọi là tổ chức, slide không ghi rõ AFTA.
+151 6.07 48,49 ? AFTA là khu vực thương mại tự do ASEAN (B). Đề gọi đó là tổ chức, khác với cách dùng trong hiệp định CEPT.
 152 2.04.amount 22 ? Cùng 8 giờ và cường độ, 16 × 2 = 32 sản phẩm. Tổng 80 USD, mỗi sản phẩm 2,5 USD. Không phương án nào khớp.
-153 2.04.amount 21,22 A Cùng thời gian, tổng giá trị tăng theo mức hao phí lao động.|100 ứng với hệ số 1,25|80 là khi chỉ tăng năng suất|90 ứng với hệ số 1,125
+153 2.04.amount 22,21 A Cùng thời gian, tổng giá trị tăng theo mức hao phí lao động.|100 ứng với hệ số 1,25|80 là khi chỉ tăng năng suất|90 ứng với hệ số 1,125
 154 3.09 30,49 B Với các chi phí cùng tính cho sản phẩm đã nêu, phải trừ cả hao mòn lẫn nguyên liệu trước khi chia ba.|Thay lại chỉ được 2.700.000|Thay lại thành 3.300.000|Thay lại thành 3.600.000
 155 3.09 30,31,49 ? V = 25.000 USD, M = 75.000 USD. Nếu chuyển hết c, giá trị đơn vị là 350.000 / 12.500 = 28 USD. Thiếu phương án.
 156 3.09 30,31,49 ? V = 100 × 250 = 25.000 USD. M = 3 × V = 75.000 USD mỗi tháng. Không có lựa chọn đúng.
 157 3.09 30,31,49,50 D Chia cả V và M cho 400 để tìm giá trị mới bình quân.|Tổng sẽ là 800.000|Tổng sẽ là 600.000|Tổng sẽ là 400.000
 158 3.09 30,49 A Mỗi người tạo giá trị mới bằng bốn lần giá trị sức lao động.|10 giờ tạo 50 USD|12 giờ tạo 60 USD|6 giờ chỉ tạo 30 USD
-159 3.09 19,33,34,38 A Theo mô hình tuyệt đối, thời gian tất yếu vẫn là 2 giờ, thặng dư tăng lên 8 giờ.|350% tương ứng 7 giờ thặng dư|250% tương ứng 5 giờ thặng dư|Thời gian thặng dư đã tăng
+159 3.09 34,38,19,33 A Theo mô hình tuyệt đối, thời gian tất yếu vẫn là 2 giờ, thặng dư tăng lên 8 giờ.|350% tương ứng 7 giờ thặng dư|250% tương ứng 5 giờ thặng dư|Thời gian thặng dư đã tăng
 160 3.07 28,29 A Nhà xưởng và máy móc đều chuyển giá trị dần.|Đã cộng thêm vốn ngoài hai khoản cố định|Bỏ sót máy móc|Đây là toàn bộ vốn`;
 export const reviews = audit
   .split("\n")
@@ -299,6 +299,37 @@ export const reviews = audit
     };
   });
 export const issues = reviews.filter((r) => r.status === "needs_review");
+export const contextNotes: Record<number, string> = {
+  7: "Phân loại theo hình thái biểu hiện trong slide chương 2.",
+  20: "Trong câu này, xét thước đo lượng giá trị bằng thời gian lao động.",
+  39: "Xét theo mô hình cung cầu của tài liệu, cùng một lượng hàng hóa và chi phí sản xuất.",
+  47: "Xét đặc tính tạo giá trị mới khi sử dụng hàng hóa sức lao động.",
+  48: "Dùng chi phí sản xuất tư bản chủ nghĩa k, không dùng tổng hao phí lao động xã hội.",
+  68: "Giữ chi phí sản xuất không đổi và so lợi nhuận với giá trị thặng dư của cùng lượng hàng.",
+  104: "Áp dụng mô hình cung cầu trên slide, giữ nguyên giá trị hàng hóa và chi phí sản xuất.",
+  132: "Chọn theo cách diễn đạt trong slide chương 5 trang 10 của bộ tài liệu này.",
+  153: "Chỉ thay đổi cường độ so với ban đầu. Giữ nguyên thời gian làm việc và năng suất.",
+  154: "Các chi phí nêu trong đề được tính cho cùng một sản phẩm.",
+  157: "Tính bình quân cho một người trong cùng kỳ sản xuất.",
+  159: "Giữ năng suất và cường độ lao động không đổi khi kéo dài ngày làm việc.",
+};
+export const crossRefs: Record<number, [number, number[]]> = {
+  39: [2, [50]],
+  68: [2, [50]],
+  104: [2, [50]],
+  143: [2, [3, 37]],
+};
+export const references: Record<number, [string, string]> = {
+  119: [
+    "OECD · Official development assistance",
+    "https://www.oecd.org/en/topics/official-development-assistance-oda.html",
+  ],
+  148: ["APEC · Asia-Pacific Economic Cooperation", "https://www.apec.org/"],
+  151: [
+    "ASEAN · Hiệp định CEPT cho AFTA",
+    "https://asean.org/wp-content/uploads/2021/02/AFTA.pdf",
+  ],
+};
 export const wordBank = (data: Original[]) =>
   data.flatMap<Q>((q) => {
     const r = reviews.find((r) => r.number === q.number)!;
@@ -401,7 +432,7 @@ adapt(
 );
 adapt(
   153,
-  "Giữ thời gian và năng suất, tăng cường độ lên 1,5 lần. Tổng giá trị mới của cả lô là bao nhiêu?",
+  "Giữ thời gian và năng suất, tăng cường độ lên 1,5 lần. Tổng giá trị sản phẩm làm ra trong 8 giờ sau thay đổi là bao nhiêu?",
   ["120 USD", "100 USD", "80 USD", "90 USD"],
   "A",
   [

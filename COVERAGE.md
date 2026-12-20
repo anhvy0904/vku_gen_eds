@@ -7,8 +7,31 @@
 - C2 có 61 trang, C3 có 67 trang, C4 có 41 trang, C5 có 38 trang, C6 có 53 trang.
 - 156 câu Word từ 1 đến 106 và 111 đến 160. Không thêm 107–110. Đầu vào có 133 unreviewed, 16 suggested và 7 needs_review.
 - Sau rà soát có 117 checked, 39 needs_review, 0 suggested và 0 unreviewed. So sánh đáp án dự kiến với từng lựa chọn, đối chiếu slide và phần tóm tắt Word. Các lý do cụ thể nằm trong src/review.ts. Trang dẫn là trang liên quan, một số định nghĩa được bổ sung từ đoạn Word ghi trong lời giải.
-- Bộ công khai có 18 bản hiệu chỉnh và 115 câu bổ sung. Tổng 133 bản ghi đã đối chiếu, 129 nhóm dùng trong cùng một đề. Các tình huống bổ sung lấy căn cứ từ những trang của kỹ năng. Đề thi loại biến thể cùng nhóm, kể cả câu Word tương ứng.
-- Câu gốc được kích hoạt khi nạp JSON đúng phiên bản trên trình duyệt. Báo cáo không đính kèm đề hay slide gốc.
+- Phần biên soạn có 18 bản hiệu chỉnh và 115 câu bổ sung. Tổng 133 bản ghi đã đối chiếu, 129 nhóm dùng trong cùng một đề. Các tình huống bổ sung lấy căn cứ từ những trang của kỹ năng. Đề thi loại biến thể cùng nhóm, kể cả câu Word tương ứng.
+- Có thể luyện riêng cả 117 câu gốc theo thứ tự Word. Đề thi chỉ lấy tối đa 94 nhóm Word để tránh trùng. Báo cáo không đính kèm đề hay slide gốc.
+
+## Ghi chú khi đối chiếu
+
+Các quy ước dưới đây được hiển thị tách khỏi nguyên văn. Cột trang ghi thêm các dẫn chứng liên chương nếu có. Câu 112 có đề xuất B trong JSON nhưng mâu thuẫn với Word nên chỉ chấm bản hiệu chỉnh theo slide. 15 đề xuất còn lại khớp khóa tham khảo.
+
+- Câu 7 — Phân loại theo hình thái biểu hiện trong slide chương 2.
+- Câu 20 — Trong câu này, xét thước đo lượng giá trị bằng thời gian lao động.
+- Câu 39 — Xét theo mô hình cung cầu của tài liệu, cùng một lượng hàng hóa và chi phí sản xuất.
+- Câu 47 — Xét đặc tính tạo giá trị mới khi sử dụng hàng hóa sức lao động.
+- Câu 48 — Dùng chi phí sản xuất tư bản chủ nghĩa k, không dùng tổng hao phí lao động xã hội.
+- Câu 68 — Giữ chi phí sản xuất không đổi và so lợi nhuận với giá trị thặng dư của cùng lượng hàng.
+- Câu 104 — Áp dụng mô hình cung cầu trên slide, giữ nguyên giá trị hàng hóa và chi phí sản xuất.
+- Câu 132 — Chọn theo cách diễn đạt trong slide chương 5 trang 10 của bộ tài liệu này.
+- Câu 153 — Chỉ thay đổi cường độ so với ban đầu. Giữ nguyên thời gian làm việc và năng suất.
+- Câu 154 — Các chi phí nêu trong đề được tính cho cùng một sản phẩm.
+- Câu 157 — Tính bình quân cho một người trong cùng kỳ sản xuất.
+- Câu 159 — Giữ năng suất và cường độ lao động không đổi khi kéo dài ngày làm việc.
+
+Đã kiểm tra thêm tên gọi ở các nguồn dưới đây. Phần giải nghĩa bên ngoài không thay thế việc xác nhận câu gốc theo tài liệu học phần.
+
+- Câu 119 · [OECD · Official development assistance](https://www.oecd.org/en/topics/official-development-assistance-oda.html)
+- Câu 148 · [APEC · Asia-Pacific Economic Cooperation](https://www.apec.org/)
+- Câu 151 · [ASEAN · Hiệp định CEPT cho AFTA](https://asean.org/wp-content/uploads/2021/02/AFTA.pdf)
 
 ## Theo mục
 
@@ -96,17 +119,17 @@ Trang 30 chương 3 in ngược tỷ số thời gian so với định nghĩa v�
 - Câu 98 (C3, trang 50, 52) — A và D có thể cùng được hiểu là chi phí tư liệu sản xuất và sức lao động.
 - Câu 105 (C3, trang 54) — Thiếu giới hạn “dưới hình thái lợi nhuận”, dễ nhầm hình thức biểu hiện với nguồn gốc.
 - Câu 106 (C3, trang 3, 4) — Cùng lỗi với 42 nhưng đảo vị trí lựa chọn. Cần tách tư bản và lưu thông giản đơn.
-- Câu 112 (C4, trang 11, 12, 13, 14) — Word đoạn 237–238 ghi Syndicate nhưng C4 trang 12–13 phân biệt rõ Trust mới quản lý cả hai khâu. Dùng bản hiệu chỉnh.
+- Câu 112 (C4, trang 13, 12, 11, 14) — Word đoạn 237–238 ghi Syndicate nhưng C4 trang 12–13 phân biệt rõ Trust mới quản lý cả hai khâu. Dùng bản hiệu chỉnh.
 - Câu 117 (C4, trang 19, 20) — Cách chia chuẩn trên trang 19 là trực tiếp và gián tiếp. Trang 20 ghi ODA cạnh gián tiếp nhưng không đủ để đồng nhất hai khái niệm.
-- Câu 119 (C4, trang 20) — Word đoạn 245 dùng lẫn đầu tư gián tiếp và hỗ trợ phát triển. Slide không giải nghĩa đầy đủ.
+- Câu 119 (C4, trang 20) — Theo OECD, ODA là hỗ trợ phát triển chính thức (B). Word đoạn 245 dùng lẫn hai khái niệm và slide không giải nghĩa đầy đủ. Giữ riêng để xác nhận cách dùng trong môn học.
 - Câu 123 (C4, trang 18) — Slide chỉ nói “trở thành phổ biến”, chưa khẳng định xuất khẩu tư bản chỉ được thực hiện trong một thời kỳ.
 - Câu 127 (C4, trang 30) — Cần thống nhất tên Concern với “Concent” trên slide và “Concem” ở Word.
 - Câu 142 (C5, trang 5, 6) — Từ “luôn” ở Word đoạn 301 không được chứng minh trong slide về tính tất yếu ở Việt Nam.
 - Câu 146 (C6, trang 46, 51) — Word đoạn 309 nêu lực lượng nòng cốt, slide chỉ nêu hỗ trợ doanh nghiệp. Cần nguồn xác nhận thuật ngữ.
 - Câu 147 (C6, trang 46, 51) — Cần nguồn phân biệt “đi đầu” ở Word đoạn 311 với “nòng cốt” ở đoạn 309.
-- Câu 148 (C6, trang 48) — Word đoạn 316 viết APECT. Slide chỉ ghi APEC, chưa giải nghĩa để xác minh tên đầy đủ.
+- Câu 148 (C6, trang 48) — Tên theo APEC là Asia-Pacific Economic Cooperation, tương ứng C. Word đoạn 316 viết APECT, slide chỉ nêu chữ viết tắt. Chờ xác nhận lỗi ghi tên trong tài liệu.
 - Câu 149 (C6, trang 41) — Trang 41 không xếp hạng các phương diện toàn cầu hóa như Word đoạn 378.
-- Câu 151 (C6, trang 48, 49) — Word đoạn 381 nêu tên khu vực mậu dịch nhưng câu gọi là tổ chức, slide không ghi rõ AFTA.
+- Câu 151 (C6, trang 48, 49) — AFTA là khu vực thương mại tự do ASEAN (B). Đề gọi đó là tổ chức, khác với cách dùng trong hiệp định CEPT.
 - Câu 152 (C2, trang 22) — Cùng 8 giờ và cường độ, 16 × 2 = 32 sản phẩm. Tổng 80 USD, mỗi sản phẩm 2,5 USD. Không phương án nào khớp.
 - Câu 155 (C3, trang 30, 31, 49) — V = 25.000 USD, M = 75.000 USD. Nếu chuyển hết c, giá trị đơn vị là 350.000 / 12.500 = 28 USD. Thiếu phương án.
 - Câu 156 (C3, trang 30, 31, 49) — V = 100 × 250 = 25.000 USD. M = 3 × V = 75.000 USD mỗi tháng. Không có lựa chọn đúng.
@@ -115,159 +138,159 @@ Trang 30 chương 3 in ngược tỷ số thời gian so với định nghĩa v�
 
 | Số | Kỹ năng | Trang PDF | Trạng thái | Căn cứ hoặc điểm cần xác minh |
 |---|---|---|---|---|
-| 1 | 2.01 | 2 | checked | Hai kiểu là tự cấp tự túc và sản xuất hàng hóa. |
-| 2 | 2.01 | 3 | checked | Hộ tự sản xuất cho tiêu dùng của mình, thường ở quy mô nhỏ. |
-| 3 | 2.01 | 3, 5 | checked | Mục đích sản xuất hàng hóa là trao đổi trên thị trường. |
-| 4 | 2.02 | 4 | needs_review | Slide nêu tư hữu nhưng Word đoạn 121–122 nêu điều kiện rộng hơn là tách biệt kinh tế. Cần chốt cách hỏi. |
-| 5 | 2.01 | 5 | checked | Trao đổi, tính tư nhân và xã hội cùng mục đích giá trị là ba dấu hiệu trên slide. |
-| 6 | 2.03 | 6 | needs_review | Phương án B lỗi chữ và thiếu điều kiện sản phẩm lao động thỏa mãn nhu cầu qua trao đổi. |
-| 7 | 2.03 | 7 | checked | Theo tiêu chí hình thái, có hữu hình và vô hình. |
-| 8 | 2.04 | 8, 10 | checked | Công dụng của sản phẩm đáp ứng nhu cầu. Ví dụ, áo mưa giúp người mặc tránh ướt. |
-| 9 | 2.04 | 9 | checked | Bốn ý gồm cơ sở tự nhiên, tính vĩnh viễn, biểu hiện khi dùng và khả năng phát hiện thêm công dụng. |
-| 10 | 2.04 | 10, 8 | checked | Giá trị là lao động xã hội của người sản xuất kết tinh trong hàng hóa. |
-| 11 | 2.04 | 11 | checked | Giá trị biểu hiện quan hệ xã hội giữa người sản xuất và mang tính lịch sử. |
-| 12 | 2.04.relation | 12, 13 | checked | Hai thuộc tính thống nhất trong cùng hàng hóa dù khác mục đích thực hiện. |
-| 13 | 2.01 | 3, 5 | checked | Làm ra sản phẩm để mua bán là dấu hiệu quyết định. |
-| 14 | 2.02 | 4 | checked | Word đoạn 106–107 nêu sự chuyên môn hóa theo ngành và lĩnh vực trong xã hội. |
-| 15 | 2.02 | 4 | checked | Word đoạn 108–111 nêu tính độc lập về kinh tế và lợi ích riêng. |
-| 16 | 2.06 | 29 | checked | Word đoạn 128 và chức năng thước đo cho thấy giá cả biểu hiện giá trị bằng tiền. |
-| 17 | 2.05 | 15, 17 | checked | Lao động trừu tượng tạo ra giá trị. |
-| 18 | 2.09 | 43 | checked | Điều tiết, khuyến khích cải tiến và phân hóa là ba tác dụng. |
-| 19 | 2.04.amount | 20, 22, 23 | checked | Năng suất và độ phức tạp làm thay đổi lượng giá trị đơn vị. |
-| 20 | 2.04.measure | 18, 19 | checked | Lượng giá trị đo bằng thời gian lao động xã hội cần thiết. |
-| 21 | 2.05 | 15, 17 | checked | Lao động trừu tượng tạo giá trị hàng hóa. |
-| 22 | 2.04 | 11 | needs_review | Lịch sử, xã hội và kinh tế không loại trừ nhau. Cần nêu rõ tiêu chí phân loại. |
-| 23 | 2.04.amount | 22 | checked | Năng suất tăng gấp đôi thì giá trị đơn vị giảm một nửa khi giữ các yếu tố khác. |
-| 24 | 2.05 | 14, 16 | checked | Lao động cụ thể mang hình thức một nghề có ích. |
-| 25 | 2.04.measure | 41, 45, 46 | checked | Word đoạn 139 xác định hao phí riêng của cơ sở tạo giá trị cá biệt. |
-| 26 | 2.04.amount | 23 | checked | Word đoạn 140–141 quy lao động phức tạp về bội số lao động giản đơn. |
-| 27 | 2.04.amount | 20 | needs_review | Slide không chứng minh khẳng định tuyệt đối ở Word đoạn 142. Các phương án về phạm vi ảnh hưởng chồng lấn. |
-| 28 | 2.09 | 40, 47, 54 | needs_review | Thiếu từ “cơ bản” như ở Word đoạn 143. Cung cầu và cạnh tranh cũng chi phối thị trường. |
-| 29 | 2.06 | 25, 26, 27, 28 | checked | Hình thái ngẫu nhiên xuất hiện khi trao đổi còn sơ khai. |
-| 30 | 2.06 | 25, 26, 27, 28 | checked | Sau giản đơn và mở rộng là hình thái chung. |
-| 31 | 2.06 | 24 | checked | Tiền là hàng hóa đặc biệt làm vật ngang giá chung. |
-| 32 | 2.04 | 8, 9 | checked | Công dụng hữu ích giúp thỏa mãn nhu cầu. |
-| 33 | 2.05 | 16 | checked | Trừu tượng hóa nghề để xét hao phí sức lực chung. |
-| 34 | 2.05 | 15, 17 | checked | Lao động có ích theo nghề tạo giá trị sử dụng. |
-| 35 | 2.04.measure | 18, 19 | checked | Thời gian xã hội cần thiết đo lượng lao động kết tinh. |
-| 36 | 2.01 | 3 | checked | Sản phẩm tự cấp phục vụ người sản xuất và gia đình. |
-| 37 | 2.09 | 50 | checked | Trong mô hình trên slide, khi cầu vượt cung thì giá vượt giá trị. |
-| 38 | 2.09 | 42 | checked | Giá có thể cao, thấp hoặc bằng giá trị, lấy giá trị làm trục. |
-| 39 | 3.13 | 53, 54 | checked | Word đoạn 205 và C2 trang 50 cho giá bán vượt giá trị, trừ cùng chi phí thì p lớn hơn m. |
-| 40 | 2.05 | 15, 17 | checked | Giá trị do lao động trừu tượng tạo ra. |
-| 41 | 3.01 | 3, 4, 7 | checked | Tư bản xuất phát từ tiền và kết thúc với T′ lớn hơn T. |
-| 42 | 3.01 | 3, 4 | needs_review | Đề ghép vận động tư bản với lưu thông giản đơn. H – T – H và T – H – T′ có mục đích khác nhau. |
-| 43 | 3.02 | 13, 18, 23 | checked | Sử dụng sức lao động làm thuê tạo giá trị mới dôi ra. |
-| 44 | 3.04 | 11 | needs_review | Word đoạn 185 đòi mất hết tư liệu, slide chỉ đòi không có đủ. A là trường hợp hẹp. |
-| 45 | 3.05 | 12, 13 | checked | Sức lao động có giá trị tái sản xuất và công dụng tạo giá trị mới. |
-| 46 | 2.04.measure | 19 | checked | Mức trung bình xã hội là chuẩn đo thời gian cần thiết. |
-| 47 | 3.05 | 13 | checked | Khi dùng sức lao động có thể thu giá trị mới vượt giá trị của nó. |
-| 48 | 3.02 | 18, 49, 50 | checked | W − (c + v) = m là phần giá trị mới dôi ra do lao động tạo ra. |
-| 49 | 3.02 | 19 | checked | Đây là phần ngày lao động sau khi đã bù giá trị sức lao động. |
-| 50 | 3.07 | 21 | checked | Tư liệu sản xuất chuyển giá trị vào sản phẩm. |
-| 51 | 3.07 | 21, 22, 23 | checked | v là phần ứng mua sức lao động. |
-| 52 | 3.07 | 28, 29 | checked | Máy và nhà xưởng chuyển dần giá trị qua hao mòn. |
-| 53 | 3.07 | 28, 29 | checked | Nguyên liệu và sức lao động thuộc phần lưu động. |
-| 54 | 3.09 | 30 | checked | Dấu phẩy trên m biểu thị tỷ suất giá trị thặng dư. |
-| 55 | 3.10 | 33 | checked | Kéo dài ngày lao động khi giữ phần tất yếu tạo thặng dư tuyệt đối. |
-| 56 | 3.10 | 37 | checked | Rút ngắn phần tất yếu là cơ chế tương đối. |
-| 57 | 3.10 | 41, 42 | checked | Lợi thế công nghệ hạ giá trị cá biệt so với thị trường. |
-| 58 | 3.09 | 30, 56 | checked | m′ đo trình độ bóc lột qua tỷ số m/v. |
-| 59 | 3.09 | 31 | checked | Word đoạn 69 dùng M đo quy mô bằng tiền. |
-| 60 | 3.11 | 46, 58 | needs_review | Word đoạn 89 dùng c/v nhưng slide chỉ nêu tên, thiếu điều kiện phản ánh cấu tạo kỹ thuật. |
-| 61 | 3.11 | 46 | checked | Tích tụ tăng vốn cá biệt bằng tư bản hóa thặng dư. |
-| 62 | 3.11 | 46 | needs_review | Trang 46 chỉ định nghĩa tích tụ, chưa chứng minh định nghĩa tập trung. |
-| 63 | 3.11 | 44 | checked | Tích lũy là biến một phần thặng dư thành tư bản bổ sung. |
-| 64 | 3.11 | 46 | needs_review | Slide chưa phân tích riêng hệ quả với tổng tư bản xã hội. |
-| 65 | 3.07 | 28 | checked | Tư liệu lao động chuyển giá trị từng phần qua nhiều kỳ. |
-| 66 | 3.07 | 29 | needs_review | Chuyển “nhanh” không đồng nghĩa chuyển toàn bộ một lần. Thiếu phương án chính xác. |
-| 67 | 3.13 | 50 | checked | k = c + v = v + c. |
-| 68 | 3.13 | 53, 54 | checked | C2 trang 50 và Word đoạn 205 cho giá cao hơn giá trị, p vượt m với cùng chi phí. |
-| 69 | 3.14 | 61 | checked | Nhà sản xuất chia lại một phần thặng dư do lao động làm thuê tạo ra. |
-| 70 | 2.09 | 42 | needs_review | Đề đảo chiều vận động giữa giá cả và giá trị, xem thêm Word đoạn 208–209. |
-| 71 | 3.16 | 64 | checked | Địa chủ nhận phần còn lại sau khi trừ lợi nhuận bình quân. |
-| 72 | 3.16 | 66 | checked | Chênh lệch có loại I, II và còn có tuyệt đối. |
-| 73 | 3.16 | 66 | checked | Loại I xuất phát từ điều kiện tự nhiên thuận lợi. |
-| 74 | 3.16 | 66 | checked | Thâm canh cải tạo tạo ra chênh lệch II. |
-| 75 | 3.16 | 66 | checked | Địa tô tuyệt đối có cả khi đất không màu mỡ hay chưa thâm canh. |
-| 76 | 3.13 | 54 | needs_review | Cần phân biệt nguồn thực sự của m với cách nhìn m dưới hình thái lợi nhuận. |
-| 77 | 3.16 | 66 | needs_review | Word đoạn 219 nói độc quyền kinh doanh, A trộn sở hữu và kinh doanh. Slide gắn tư hữu với tuyệt đối. |
-| 78 | 3.15 | 62, 63 | needs_review | Word đoạn 222 có nhận định về giá nhưng slide không xác định giá cả và giá trị nào được so sánh. |
-| 79 | 3.07 | 22, 23 | checked | Sức lao động mua bằng v tạo ra giá trị thặng dư. |
-| 80 | 3.10 | 33 | checked | Kéo dài ngày lao động khi thời gian tất yếu không đổi. |
-| 81 | 3.10 | 37 | needs_review | B là hệ quả và C là cách thực hiện. Cần ghi rõ giữ nguyên độ dài ngày và hỏi biện pháp trực tiếp. |
-| 82 | 3.10 | 41 | checked | Công nghệ mới tạo lợi thế giá trị cá biệt thấp. |
-| 83 | 3.09 | 30, 56 | checked | m′ biểu hiện mức độ bóc lột lao động làm thuê. |
-| 84 | 3.09 | 31 | checked | M phản ánh quy mô bằng tiền theo Word đoạn 69. |
-| 85 | 3.11 | 46, 58 | needs_review | Chỉ nêu tỷ lệ c/v chưa đủ điều kiện phản ánh cấu tạo kỹ thuật. |
-| 86 | 3.13 | 50 | needs_review | A và B đều cho cùng biểu thức chi phí c + v. |
-| 87 | 3.16 | 66 | needs_review | Độc quyền tư hữu gắn với địa tô tuyệt đối. Thiếu phương án độc quyền kinh doanh. |
-| 88 | 2.09 | 42 | needs_review | Thiếu lựa chọn ghi đúng “giá trị hàng hóa”, cụm “giá trị lao động” dễ làm sai khái niệm. |
-| 89 | 2.06 | 24 | checked | Tiền có vai trò vật ngang giá chung. |
-| 90 | 2.09 | 50 | checked | Theo mô hình cung cầu, thiếu cung làm giá cao hơn giá trị. |
-| 91 | 2.06 | 29 | checked | Công cụ sản xuất không thuộc năm chức năng tiền tệ. |
-| 92 | 2.06 | 29 | checked | Phạm vi trao đổi giữa các nước làm xuất hiện tiền tệ thế giới. |
-| 93 | 3.11 | 46 | checked | Tích tụ làm lớn vốn cá biệt nhờ tư bản hóa thặng dư. |
-| 94 | 3.11 | 46 | needs_review | Chưa có định nghĩa tập trung trên trang 46 để xác minh độc lập. |
-| 95 | 3.11 | 44 | checked | Tư bản hóa thặng dư là nguồn tích lũy. |
-| 96 | 3.07 | 28 | checked | Tài sản cố định chuyển dần giá trị theo hao mòn. |
-| 97 | 3.07 | 29 | needs_review | Phương án A mô tả nhanh nhưng chưa xác định chuyển hết một lần. |
-| 98 | 3.13 | 50, 52 | needs_review | A và D có thể cùng được hiểu là chi phí tư liệu sản xuất và sức lao động. |
-| 99 | 3.14 | 61 | checked | Thương nhân nhận phần giá trị thặng dư tạo ra trong sản xuất nhờ giúp bán hàng. |
-| 100 | 3.16 | 64 | checked | Địa tô là khoản trả chủ đất sau khi trừ lợi nhuận bình quân. |
-| 101 | 3.16 | 66 | checked | Lợi thế tự nhiên tạo chênh lệch I. |
-| 102 | 3.16 | 66 | checked | Cải tạo nhờ thâm canh tạo chênh lệch II. |
-| 103 | 3.16 | 66 | checked | Khoản địa tô này không phụ thuộc ưu thế tự nhiên hay thâm canh. |
-| 104 | 3.13 | 53, 54 | checked | Theo C2 trang 50 và Word đoạn 205, thiếu cung làm giá vượt giá trị, trừ cùng k cho p lớn hơn m. |
-| 105 | 3.13 | 54 | needs_review | Thiếu giới hạn “dưới hình thái lợi nhuận”, dễ nhầm hình thức biểu hiện với nguồn gốc. |
-| 106 | 3.01 | 3, 4 | needs_review | Cùng lỗi với 42 nhưng đảo vị trí lựa chọn. Cần tách tư bản và lưu thông giản đơn. |
-| 111 | 4.01 | 2 | checked | Tập trung sản xuất và tiêu thụ cho phép các nhà tư bản lớn thu lợi nhuận độc quyền. |
-| 112 | 4.01 | 11, 12, 13, 14 | needs_review | Word đoạn 237–238 ghi Syndicate nhưng C4 trang 12–13 phân biệt rõ Trust mới quản lý cả hai khâu. Dùng bản hiệu chỉnh. |
-| 113 | 4.01 | 11, 12, 13, 14 | checked | Trong bốn hình thức đã cho, Consortium có trình độ và quy mô lớn nhất. |
-| 114 | 4.02 | 15 | checked | Tư bản ngân hàng độc quyền hợp nhất với tư bản công nghiệp độc quyền. |
-| 115 | 4.02 | 19, 20 | checked | Word đoạn 241 nêu đầu tư trực tiếp thông qua xây hoặc mua xí nghiệp. |
-| 116 | 4.01 | 11, 12, 13, 14 | checked | Từ hiệp nghị tới chung mua bán, chung quản trị rồi liên kết dọc. |
-| 117 | 4.02 | 19, 20 | needs_review | Cách chia chuẩn trên trang 19 là trực tiếp và gián tiếp. Trang 20 ghi ODA cạnh gián tiếp nhưng không đủ để đồng nhất hai khái niệm. |
-| 118 | 4.02 | 33 | checked | FDI chỉ đầu tư trực tiếp nước ngoài. |
-| 119 | 4.02 | 20 | needs_review | Word đoạn 245 dùng lẫn đầu tư gián tiếp và hỗ trợ phát triển. Slide không giải nghĩa đầy đủ. |
-| 120 | 4.02 | 15 | checked | Theo trang 15, phía ngân hàng cũng thuộc khối độc quyền khi hợp nhất với công nghiệp độc quyền. |
-| 121 | 4.02 | 18 | checked | Word đoạn 247 nêu giai đoạn tự do cạnh tranh đi trước giai đoạn độc quyền. |
-| 122 | 4.02 | 16, 17 | checked | Tài phiệt có thể chi phối cả kinh tế lẫn chính trị. |
-| 123 | 4.02 | 18 | needs_review | Slide chỉ nói “trở thành phổ biến”, chưa khẳng định xuất khẩu tư bản chỉ được thực hiện trong một thời kỳ. |
-| 124 | 4.01 | 2 | checked | Liên minh lớn có khả năng định giá độc quyền. |
-| 125 | 4.03 | 4, 7, 25, 28 | checked | Word đoạn 254–256 nêu sự kết hợp sức mạnh tư nhân và can thiệp nhà nước. |
-| 126 | 4.01 | 11, 12, 13, 14 | checked | Cartel dựa trên hiệp nghị về giá, sản lượng hoặc thị trường. |
-| 127 | 4.02 | 30 | needs_review | Cần thống nhất tên Concern với “Concent” trên slide và “Concem” ở Word. |
-| 128 | 5.02 | 3 | checked | Cơ chế thị trường kết hợp mục tiêu xã hội và điều tiết của Nhà nước dưới sự lãnh đạo của Đảng. |
-| 129 | 5.04 | 8 | checked | Mục tiêu gồm phát triển lực lượng sản xuất và nâng cao đời sống nhân dân. |
-| 130 | 5.04 | 9, 10 | checked | Nhiều hình thức sở hữu đi cùng nhiều thành phần kinh tế. |
-| 131 | 5.04 | 10 | checked | Vai trò chủ đạo thuộc kinh tế nhà nước. |
-| 132 | 5.04 | 10 | checked | Kinh tế tư nhân được gọi là một động lực quan trọng. |
-| 133 | 5.04 | 12, 13 | checked | Lao động, hiệu quả kinh tế và phúc lợi phản ánh định hướng xã hội. |
-| 134 | 5.04 | 14 | checked | Tăng trưởng cần đi đôi với công bằng và phát triển văn hóa xã hội. |
-| 135 | 5.06 | 16 | checked | Thể chế gồm quy tắc, pháp luật, bộ máy và cơ chế vận hành trong xã hội. |
-| 136 | 5.06 | 16 | checked | Thể chế kinh tế điều chỉnh hành vi chủ thể và quan hệ kinh tế bằng cả hệ thống quy tắc và bộ máy. |
-| 137 | 5.05 | 25, 26, 27 | checked | Word đoạn 294–295 nêu lợi ích vật chất từ hoạt động kinh tế như thu nhập. |
-| 138 | 5.05 | 28 | checked | Lợi ích kinh tế là động lực trực tiếp theo slide. |
-| 139 | 5.05 | 28 | checked | Lợi ích kinh tế cung cấp cơ sở để phát triển các lợi ích khác. |
-| 140 | 5.02 | 3, 4 | checked | Vừa vận hành theo quy luật thị trường vừa có định hướng riêng của Việt Nam. |
-| 141 | 2.08 | 37 | checked | Kinh tế thị trường là trình độ phát triển cao của kinh tế hàng hóa. |
-| 142 | 5.03 | 5, 6 | needs_review | Từ “luôn” ở Word đoạn 301 không được chứng minh trong slide về tính tất yếu ở Việt Nam. |
-| 143 | 5.03 | 5, 6 | checked | Word đoạn 303–304 nêu phát triển trao đổi giúp vượt tự cấp, xem thêm C2 trang 3 và 37. |
-| 144 | 5.04 | 11, 17 | checked | Word đoạn 305–306 cho thấy nhà nước vận dụng luật pháp, chiến lược và kế hoạch. |
-| 145 | 5.07 | 18 | checked | Thể chế chưa đồng bộ, chưa đủ và còn hạn chế hiệu quả. |
-| 146 | 6.08 | 46, 51 | needs_review | Word đoạn 309 nêu lực lượng nòng cốt, slide chỉ nêu hỗ trợ doanh nghiệp. Cần nguồn xác nhận thuật ngữ. |
-| 147 | 6.08 | 46, 51 | needs_review | Cần nguồn phân biệt “đi đầu” ở Word đoạn 311 với “nòng cốt” ở đoạn 309. |
-| 148 | 6.07 | 48 | needs_review | Word đoạn 316 viết APECT. Slide chỉ ghi APEC, chưa giải nghĩa để xác minh tên đầy đủ. |
-| 149 | 6.08 | 41 | needs_review | Trang 41 không xếp hạng các phương diện toàn cầu hóa như Word đoạn 378. |
-| 150 | 6.07 | 48 | checked | Word đoạn 380 xác định ASEAN là hiệp hội các quốc gia Đông Nam Á. |
-| 151 | 6.07 | 48, 49 | needs_review | Word đoạn 381 nêu tên khu vực mậu dịch nhưng câu gọi là tổ chức, slide không ghi rõ AFTA. |
-| 152 | 2.04.amount | 22 | needs_review | Cùng 8 giờ và cường độ, 16 × 2 = 32 sản phẩm. Tổng 80 USD, mỗi sản phẩm 2,5 USD. Không phương án nào khớp. |
-| 153 | 2.04.amount | 21, 22 | checked | Cùng thời gian, tổng giá trị tăng theo mức hao phí lao động. |
-| 154 | 3.09 | 30, 49 | checked | Với các chi phí cùng tính cho sản phẩm đã nêu, phải trừ cả hao mòn lẫn nguyên liệu trước khi chia ba. |
-| 155 | 3.09 | 30, 31, 49 | needs_review | V = 25.000 USD, M = 75.000 USD. Nếu chuyển hết c, giá trị đơn vị là 350.000 / 12.500 = 28 USD. Thiếu phương án. |
-| 156 | 3.09 | 30, 31, 49 | needs_review | V = 100 × 250 = 25.000 USD. M = 3 × V = 75.000 USD mỗi tháng. Không có lựa chọn đúng. |
-| 157 | 3.09 | 30, 31, 49, 50 | checked | Chia cả V và M cho 400 để tìm giá trị mới bình quân. |
-| 158 | 3.09 | 30, 49 | checked | Mỗi người tạo giá trị mới bằng bốn lần giá trị sức lao động. |
-| 159 | 3.09 | 19, 33, 34, 38 | checked | Theo mô hình tuyệt đối, thời gian tất yếu vẫn là 2 giờ, thặng dư tăng lên 8 giờ. |
-| 160 | 3.07 | 28, 29 | checked | Nhà xưởng và máy móc đều chuyển giá trị dần. |
+| 1 | 2.01 | C2 tr. 2 | checked | Hai kiểu là tự cấp tự túc và sản xuất hàng hóa. |
+| 2 | 2.01 | C2 tr. 3 | checked | Hộ tự sản xuất cho tiêu dùng của mình, thường ở quy mô nhỏ. |
+| 3 | 2.01 | C2 tr. 3, 5 | checked | Mục đích sản xuất hàng hóa là trao đổi trên thị trường. |
+| 4 | 2.02 | C2 tr. 4 | needs_review | Slide nêu tư hữu nhưng Word đoạn 121–122 nêu điều kiện rộng hơn là tách biệt kinh tế. Cần chốt cách hỏi. |
+| 5 | 2.01 | C2 tr. 5 | checked | Trao đổi, tính tư nhân và xã hội cùng mục đích giá trị là ba dấu hiệu trên slide. |
+| 6 | 2.03 | C2 tr. 6 | needs_review | Phương án B lỗi chữ và thiếu điều kiện sản phẩm lao động thỏa mãn nhu cầu qua trao đổi. |
+| 7 | 2.03 | C2 tr. 7 | checked | Theo tiêu chí hình thái, có hữu hình và vô hình. |
+| 8 | 2.04 | C2 tr. 8, 10 | checked | Hãy tự hỏi “Vật này giúp mình làm gì?”. Công dụng của áo mưa là giúp người mặc tránh ướt. |
+| 9 | 2.04 | C2 tr. 9 | checked | Bốn ý gồm cơ sở tự nhiên, tính vĩnh viễn, biểu hiện khi dùng và khả năng phát hiện thêm công dụng. |
+| 10 | 2.04 | C2 tr. 10, 8 | checked | Giá trị là lao động xã hội của người sản xuất kết tinh trong hàng hóa. |
+| 11 | 2.04 | C2 tr. 11 | checked | Giá trị biểu hiện quan hệ xã hội giữa người sản xuất và mang tính lịch sử. |
+| 12 | 2.04.relation | C2 tr. 12, 13 | checked | Hai thuộc tính thống nhất trong cùng hàng hóa dù khác mục đích thực hiện. |
+| 13 | 2.01 | C2 tr. 3, 5 | checked | Làm ra sản phẩm để mua bán là dấu hiệu quyết định. |
+| 14 | 2.02 | C2 tr. 4 | checked | Word đoạn 106–107 nêu sự chuyên môn hóa theo ngành và lĩnh vực trong xã hội. |
+| 15 | 2.02 | C2 tr. 4 | checked | Word đoạn 108–111 nêu tính độc lập về kinh tế và lợi ích riêng. |
+| 16 | 2.06 | C2 tr. 29 | checked | Word đoạn 128 và chức năng thước đo cho thấy giá cả biểu hiện giá trị bằng tiền. |
+| 17 | 2.05 | C2 tr. 15, 17 | checked | Lao động trừu tượng tạo ra giá trị. |
+| 18 | 2.09 | C2 tr. 43 | checked | Điều tiết, khuyến khích cải tiến và phân hóa là ba tác dụng. |
+| 19 | 2.04.amount | C2 tr. 20, 22, 23 | checked | Năng suất và độ phức tạp làm thay đổi lượng giá trị đơn vị. |
+| 20 | 2.04.measure | C2 tr. 19, 18 | checked | Lượng giá trị đo bằng thời gian lao động xã hội cần thiết. |
+| 21 | 2.05 | C2 tr. 15, 17 | checked | Lao động trừu tượng tạo giá trị hàng hóa. |
+| 22 | 2.04 | C2 tr. 11 | needs_review | Lịch sử, xã hội và kinh tế không loại trừ nhau. Cần nêu rõ tiêu chí phân loại. |
+| 23 | 2.04.amount | C2 tr. 22 | checked | Năng suất tăng gấp đôi thì giá trị đơn vị giảm một nửa khi giữ các yếu tố khác. |
+| 24 | 2.05 | C2 tr. 14, 16 | checked | Lao động cụ thể mang hình thức một nghề có ích. |
+| 25 | 2.04.measure | C2 tr. 41, 45, 46 | checked | Word đoạn 139 xác định hao phí riêng của cơ sở tạo giá trị cá biệt. |
+| 26 | 2.04.amount | C2 tr. 23 | checked | Word đoạn 140–141 quy lao động phức tạp về bội số lao động giản đơn. |
+| 27 | 2.04.amount | C2 tr. 20 | needs_review | Slide không chứng minh khẳng định tuyệt đối ở Word đoạn 142. Các phương án về phạm vi ảnh hưởng chồng lấn. |
+| 28 | 2.09 | C2 tr. 40, 47, 54 | needs_review | Thiếu từ “cơ bản” như ở Word đoạn 143. Cung cầu và cạnh tranh cũng chi phối thị trường. |
+| 29 | 2.06 | C2 tr. 25, 26, 27, 28 | checked | Hình thái ngẫu nhiên xuất hiện khi trao đổi còn sơ khai. |
+| 30 | 2.06 | C2 tr. 25, 26, 27, 28 | checked | Sau giản đơn và mở rộng là hình thái chung. |
+| 31 | 2.06 | C2 tr. 24 | checked | Tiền là hàng hóa đặc biệt làm vật ngang giá chung. |
+| 32 | 2.04 | C2 tr. 8, 9 | checked | Công dụng hữu ích giúp thỏa mãn nhu cầu. |
+| 33 | 2.05 | C2 tr. 16 | checked | Trừu tượng hóa nghề để xét hao phí sức lực chung. |
+| 34 | 2.05 | C2 tr. 15, 17 | checked | Lao động có ích theo nghề tạo giá trị sử dụng. |
+| 35 | 2.04.measure | C2 tr. 18, 19 | checked | Thời gian xã hội cần thiết đo lượng lao động kết tinh. |
+| 36 | 2.01 | C2 tr. 3 | checked | Sản phẩm tự cấp phục vụ người sản xuất và gia đình. |
+| 37 | 2.09 | C2 tr. 50 | checked | Trong mô hình trên slide, khi cầu vượt cung thì giá vượt giá trị. |
+| 38 | 2.09 | C2 tr. 42 | checked | Giá có thể cao, thấp hoặc bằng giá trị, lấy giá trị làm trục. |
+| 39 | 3.13 | C3 tr. 53, 54 và C2 tr. 50 | checked | Word đoạn 205 và C2 trang 50 cho giá bán vượt giá trị, trừ cùng chi phí thì p lớn hơn m. |
+| 40 | 2.05 | C2 tr. 15, 17 | checked | Giá trị do lao động trừu tượng tạo ra. |
+| 41 | 3.01 | C3 tr. 3, 4, 7 | checked | Tư bản xuất phát từ tiền và kết thúc với T′ lớn hơn T. |
+| 42 | 3.01 | C3 tr. 3, 4 | needs_review | Đề ghép vận động tư bản với lưu thông giản đơn. H – T – H và T – H – T′ có mục đích khác nhau. |
+| 43 | 3.02 | C3 tr. 13, 18, 23 | checked | Sử dụng sức lao động làm thuê tạo giá trị mới dôi ra. |
+| 44 | 3.04 | C3 tr. 11 | needs_review | Word đoạn 185 đòi mất hết tư liệu, slide chỉ đòi không có đủ. A là trường hợp hẹp. |
+| 45 | 3.05 | C3 tr. 12, 13 | checked | Sức lao động có giá trị tái sản xuất và công dụng tạo giá trị mới. |
+| 46 | 2.04.measure | C2 tr. 19 | checked | Mức trung bình xã hội là chuẩn đo thời gian cần thiết. |
+| 47 | 3.05 | C3 tr. 13 | checked | Giá trị sử dụng đặc biệt của sức lao động là khả năng tạo ra lượng giá trị lớn hơn giá trị của bản thân nó. |
+| 48 | 3.02 | C3 tr. 18, 49, 50 | checked | W − (c + v) = m là phần giá trị mới dôi ra do lao động tạo ra. |
+| 49 | 3.02 | C3 tr. 19 | checked | Đây là phần ngày lao động sau khi đã bù giá trị sức lao động. |
+| 50 | 3.07 | C3 tr. 21 | checked | Tư liệu sản xuất chuyển giá trị vào sản phẩm. |
+| 51 | 3.07 | C3 tr. 22, 21, 23 | checked | v là phần ứng mua sức lao động. |
+| 52 | 3.07 | C3 tr. 28, 29 | checked | Máy và nhà xưởng chuyển dần giá trị qua hao mòn. |
+| 53 | 3.07 | C3 tr. 29, 28 | checked | Nguyên liệu và sức lao động thuộc phần lưu động. |
+| 54 | 3.09 | C3 tr. 30 | checked | Dấu phẩy trên m biểu thị tỷ suất giá trị thặng dư. |
+| 55 | 3.10 | C3 tr. 33 | checked | Kéo dài ngày lao động khi giữ phần tất yếu tạo thặng dư tuyệt đối. |
+| 56 | 3.10 | C3 tr. 37 | checked | Rút ngắn phần tất yếu là cơ chế tương đối. |
+| 57 | 3.10 | C3 tr. 41, 42 | checked | Lợi thế công nghệ hạ giá trị cá biệt so với thị trường. |
+| 58 | 3.09 | C3 tr. 30, 56 | checked | m′ đo trình độ bóc lột qua tỷ số m/v. |
+| 59 | 3.09 | C3 tr. 31 | checked | Word đoạn 69 dùng M đo quy mô bằng tiền. |
+| 60 | 3.11 | C3 tr. 46, 58 | needs_review | Word đoạn 89 dùng c/v nhưng slide chỉ nêu tên, thiếu điều kiện phản ánh cấu tạo kỹ thuật. |
+| 61 | 3.11 | C3 tr. 46 | checked | Tích tụ tăng vốn cá biệt bằng tư bản hóa thặng dư. |
+| 62 | 3.11 | C3 tr. 46 | needs_review | Trang 46 chỉ định nghĩa tích tụ, chưa chứng minh định nghĩa tập trung. |
+| 63 | 3.11 | C3 tr. 44 | checked | Tích lũy là biến một phần thặng dư thành tư bản bổ sung. |
+| 64 | 3.11 | C3 tr. 46 | needs_review | Slide chưa phân tích riêng hệ quả với tổng tư bản xã hội. |
+| 65 | 3.07 | C3 tr. 28 | checked | Tư liệu lao động chuyển giá trị từng phần qua nhiều kỳ. |
+| 66 | 3.07 | C3 tr. 29 | needs_review | Chuyển “nhanh” không đồng nghĩa chuyển toàn bộ một lần. Thiếu phương án chính xác. |
+| 67 | 3.13 | C3 tr. 50 | checked | Chi phí được ký hiệu là k. Trong các biểu thức đã cho, chỉ có v + c bằng k. |
+| 68 | 3.13 | C3 tr. 53, 54 và C2 tr. 50 | checked | C2 trang 50 và Word đoạn 205 cho giá cao hơn giá trị, p vượt m với cùng chi phí. |
+| 69 | 3.14 | C3 tr. 61 | checked | Nhà sản xuất chia lại một phần thặng dư do lao động làm thuê tạo ra. |
+| 70 | 2.09 | C2 tr. 42 | needs_review | Đề đảo chiều vận động giữa giá cả và giá trị, xem thêm Word đoạn 208–209. |
+| 71 | 3.16 | C3 tr. 64 | checked | Địa chủ nhận phần còn lại sau khi trừ lợi nhuận bình quân. |
+| 72 | 3.16 | C3 tr. 66 | checked | Chênh lệch có loại I, II và còn có tuyệt đối. |
+| 73 | 3.16 | C3 tr. 66 | checked | Loại I xuất phát từ điều kiện tự nhiên thuận lợi. |
+| 74 | 3.16 | C3 tr. 66 | checked | Thâm canh cải tạo tạo ra chênh lệch II. |
+| 75 | 3.16 | C3 tr. 66 | checked | Địa tô tuyệt đối có cả khi đất không màu mỡ hay chưa thâm canh. |
+| 76 | 3.13 | C3 tr. 54 | needs_review | Cần phân biệt nguồn thực sự của m với cách nhìn m dưới hình thái lợi nhuận. |
+| 77 | 3.16 | C3 tr. 66 | needs_review | Word đoạn 219 nói độc quyền kinh doanh, A trộn sở hữu và kinh doanh. Slide gắn tư hữu với tuyệt đối. |
+| 78 | 3.15 | C3 tr. 62, 63 | needs_review | Word đoạn 222 có nhận định về giá nhưng slide không xác định giá cả và giá trị nào được so sánh. |
+| 79 | 3.07 | C3 tr. 22, 23 | checked | Sức lao động mà nhà tư bản mua bằng v tạo ra giá trị thặng dư trong sản xuất. |
+| 80 | 3.10 | C3 tr. 33 | checked | Kéo dài ngày lao động khi thời gian tất yếu không đổi. |
+| 81 | 3.10 | C3 tr. 37 | needs_review | B là hệ quả và C là cách thực hiện. Cần ghi rõ giữ nguyên độ dài ngày và hỏi biện pháp trực tiếp. |
+| 82 | 3.10 | C3 tr. 41 | checked | Công nghệ mới tạo lợi thế giá trị cá biệt thấp. |
+| 83 | 3.09 | C3 tr. 30, 56 | checked | m′ biểu hiện mức độ bóc lột lao động làm thuê. |
+| 84 | 3.09 | C3 tr. 31 | checked | M phản ánh quy mô bằng tiền theo Word đoạn 69. |
+| 85 | 3.11 | C3 tr. 46, 58 | needs_review | Chỉ nêu tỷ lệ c/v chưa đủ điều kiện phản ánh cấu tạo kỹ thuật. |
+| 86 | 3.13 | C3 tr. 50 | needs_review | A và B đều cho cùng biểu thức chi phí c + v. |
+| 87 | 3.16 | C3 tr. 66 | needs_review | Độc quyền tư hữu gắn với địa tô tuyệt đối. Thiếu phương án độc quyền kinh doanh. |
+| 88 | 2.09 | C2 tr. 42 | needs_review | Thiếu lựa chọn ghi đúng “giá trị hàng hóa”, cụm “giá trị lao động” dễ làm sai khái niệm. |
+| 89 | 2.06 | C2 tr. 24 | checked | Tiền có vai trò vật ngang giá chung. |
+| 90 | 2.09 | C2 tr. 50 | checked | Theo mô hình cung cầu, thiếu cung làm giá cao hơn giá trị. |
+| 91 | 2.06 | C2 tr. 29 | checked | Công cụ sản xuất không thuộc năm chức năng tiền tệ. |
+| 92 | 2.06 | C2 tr. 29 | checked | Phạm vi trao đổi giữa các nước làm xuất hiện tiền tệ thế giới. |
+| 93 | 3.11 | C3 tr. 46 | checked | Tích tụ làm lớn vốn cá biệt nhờ tư bản hóa thặng dư. |
+| 94 | 3.11 | C3 tr. 46 | needs_review | Chưa có định nghĩa tập trung trên trang 46 để xác minh độc lập. |
+| 95 | 3.11 | C3 tr. 44 | checked | Tư bản hóa thặng dư là nguồn tích lũy. |
+| 96 | 3.07 | C3 tr. 28 | checked | Tài sản cố định chuyển dần giá trị theo hao mòn. |
+| 97 | 3.07 | C3 tr. 29 | needs_review | Phương án A mô tả nhanh nhưng chưa xác định chuyển hết một lần. |
+| 98 | 3.13 | C3 tr. 50, 52 | needs_review | A và D có thể cùng được hiểu là chi phí tư liệu sản xuất và sức lao động. |
+| 99 | 3.14 | C3 tr. 61 | checked | Thương nhân giúp tiêu thụ hàng và nhận một phần giá trị thặng dư do công nhân tạo ra trong sản xuất. |
+| 100 | 3.16 | C3 tr. 64 | checked | Địa tô là khoản trả chủ đất sau khi trừ lợi nhuận bình quân. |
+| 101 | 3.16 | C3 tr. 66 | checked | Lợi thế tự nhiên tạo chênh lệch I. |
+| 102 | 3.16 | C3 tr. 66 | checked | Cải tạo nhờ thâm canh tạo chênh lệch II. |
+| 103 | 3.16 | C3 tr. 66 | checked | Khoản địa tô này không phụ thuộc ưu thế tự nhiên hay thâm canh. |
+| 104 | 3.13 | C3 tr. 53, 54 và C2 tr. 50 | checked | Theo C2 trang 50 và Word đoạn 205, thiếu cung làm giá vượt giá trị, trừ cùng k cho p lớn hơn m. |
+| 105 | 3.13 | C3 tr. 54 | needs_review | Thiếu giới hạn “dưới hình thái lợi nhuận”, dễ nhầm hình thức biểu hiện với nguồn gốc. |
+| 106 | 3.01 | C3 tr. 3, 4 | needs_review | Cùng lỗi với 42 nhưng đảo vị trí lựa chọn. Cần tách tư bản và lưu thông giản đơn. |
+| 111 | 4.01 | C4 tr. 2 | checked | Tập trung sản xuất và tiêu thụ cho phép các nhà tư bản lớn thu lợi nhuận độc quyền. |
+| 112 | 4.01 | C4 tr. 13, 12, 11, 14 | needs_review | Word đoạn 237–238 ghi Syndicate nhưng C4 trang 12–13 phân biệt rõ Trust mới quản lý cả hai khâu. Dùng bản hiệu chỉnh. |
+| 113 | 4.01 | C4 tr. 14, 11, 12, 13 | checked | Trong bốn hình thức đã cho, Consortium có trình độ và quy mô lớn nhất. |
+| 114 | 4.02 | C4 tr. 15 | checked | Tư bản ngân hàng độc quyền hợp nhất với tư bản công nghiệp độc quyền. |
+| 115 | 4.02 | C4 tr. 19, 20 | checked | Word đoạn 241 nêu đầu tư trực tiếp thông qua xây hoặc mua xí nghiệp. |
+| 116 | 4.01 | C4 tr. 11, 12, 13, 14 | checked | Từ hiệp nghị tới chung mua bán, chung quản trị rồi liên kết dọc. |
+| 117 | 4.02 | C4 tr. 19, 20 | needs_review | Cách chia chuẩn trên trang 19 là trực tiếp và gián tiếp. Trang 20 ghi ODA cạnh gián tiếp nhưng không đủ để đồng nhất hai khái niệm. |
+| 118 | 4.02 | C4 tr. 33 | checked | FDI chỉ đầu tư trực tiếp nước ngoài. |
+| 119 | 4.02 | C4 tr. 20 | needs_review | Theo OECD, ODA là hỗ trợ phát triển chính thức (B). Word đoạn 245 dùng lẫn hai khái niệm và slide không giải nghĩa đầy đủ. Giữ riêng để xác nhận cách dùng trong môn học. |
+| 120 | 4.02 | C4 tr. 15 | checked | Theo trang 15, phía ngân hàng cũng thuộc khối độc quyền khi hợp nhất với công nghiệp độc quyền. |
+| 121 | 4.02 | C4 tr. 18 | checked | Word đoạn 247 nêu giai đoạn tự do cạnh tranh đi trước giai đoạn độc quyền. |
+| 122 | 4.02 | C4 tr. 16, 17 | checked | Tài phiệt có thể chi phối cả kinh tế lẫn chính trị. |
+| 123 | 4.02 | C4 tr. 18 | needs_review | Slide chỉ nói “trở thành phổ biến”, chưa khẳng định xuất khẩu tư bản chỉ được thực hiện trong một thời kỳ. |
+| 124 | 4.01 | C4 tr. 2 | checked | Liên minh lớn có khả năng định giá độc quyền. |
+| 125 | 4.03 | C4 tr. 4, 7, 25, 28 | checked | Word đoạn 254–256 nêu sự kết hợp sức mạnh tư nhân và can thiệp nhà nước. |
+| 126 | 4.01 | C4 tr. 11, 12, 13, 14 | checked | Cartel dựa trên hiệp nghị về giá, sản lượng hoặc thị trường. |
+| 127 | 4.02 | C4 tr. 30 | needs_review | Cần thống nhất tên Concern với “Concent” trên slide và “Concem” ở Word. |
+| 128 | 5.02 | C5 tr. 3 | checked | Cơ chế thị trường kết hợp mục tiêu xã hội và điều tiết của Nhà nước dưới sự lãnh đạo của Đảng. |
+| 129 | 5.04 | C5 tr. 8 | checked | Mục tiêu gồm phát triển lực lượng sản xuất và nâng cao đời sống nhân dân. |
+| 130 | 5.04 | C5 tr. 9, 10 | checked | Nhiều hình thức sở hữu đi cùng nhiều thành phần kinh tế. |
+| 131 | 5.04 | C5 tr. 10 | checked | Vai trò chủ đạo thuộc kinh tế nhà nước. |
+| 132 | 5.04 | C5 tr. 10 | checked | Kinh tế tư nhân được gọi là một động lực quan trọng. |
+| 133 | 5.04 | C5 tr. 13, 12 | checked | Lao động, hiệu quả kinh tế và phúc lợi phản ánh định hướng xã hội. |
+| 134 | 5.04 | C5 tr. 14 | checked | Tăng trưởng cần đi đôi với công bằng và phát triển văn hóa xã hội. |
+| 135 | 5.06 | C5 tr. 16 | checked | Thể chế gồm quy tắc, pháp luật, bộ máy và cơ chế vận hành trong xã hội. |
+| 136 | 5.06 | C5 tr. 16 | checked | Thể chế kinh tế điều chỉnh hành vi chủ thể và quan hệ kinh tế bằng cả hệ thống quy tắc và bộ máy. |
+| 137 | 5.05 | C5 tr. 25, 26, 27 | checked | Word đoạn 294–295 nêu lợi ích vật chất từ hoạt động kinh tế như thu nhập. |
+| 138 | 5.05 | C5 tr. 28 | checked | Lợi ích kinh tế là động lực trực tiếp theo slide. |
+| 139 | 5.05 | C5 tr. 28 | checked | Lợi ích kinh tế cung cấp cơ sở để phát triển các lợi ích khác. |
+| 140 | 5.02 | C5 tr. 3, 4 | checked | Vừa vận hành theo quy luật thị trường vừa có định hướng riêng của Việt Nam. |
+| 141 | 2.08 | C2 tr. 37 | checked | Kinh tế thị trường là trình độ phát triển cao của kinh tế hàng hóa. |
+| 142 | 5.03 | C5 tr. 5, 6 | needs_review | Từ “luôn” ở Word đoạn 301 không được chứng minh trong slide về tính tất yếu ở Việt Nam. |
+| 143 | 5.03 | C5 tr. 5, 6 và C2 tr. 3, 37 | checked | Word đoạn 303–304 nêu phát triển trao đổi giúp vượt tự cấp, xem thêm C2 trang 3 và 37. |
+| 144 | 5.04 | C5 tr. 11, 17 | checked | Word đoạn 305–306 cho thấy nhà nước vận dụng luật pháp, chiến lược và kế hoạch. |
+| 145 | 5.07 | C5 tr. 18 | checked | Thể chế chưa đồng bộ, chưa đủ và còn hạn chế hiệu quả. |
+| 146 | 6.08 | C6 tr. 46, 51 | needs_review | Word đoạn 309 nêu lực lượng nòng cốt, slide chỉ nêu hỗ trợ doanh nghiệp. Cần nguồn xác nhận thuật ngữ. |
+| 147 | 6.08 | C6 tr. 46, 51 | needs_review | Cần nguồn phân biệt “đi đầu” ở Word đoạn 311 với “nòng cốt” ở đoạn 309. |
+| 148 | 6.07 | C6 tr. 48 | needs_review | Tên theo APEC là Asia-Pacific Economic Cooperation, tương ứng C. Word đoạn 316 viết APECT, slide chỉ nêu chữ viết tắt. Chờ xác nhận lỗi ghi tên trong tài liệu. |
+| 149 | 6.08 | C6 tr. 41 | needs_review | Trang 41 không xếp hạng các phương diện toàn cầu hóa như Word đoạn 378. |
+| 150 | 6.07 | C6 tr. 48 | checked | Word đoạn 380 xác định ASEAN là hiệp hội các quốc gia Đông Nam Á. |
+| 151 | 6.07 | C6 tr. 48, 49 | needs_review | AFTA là khu vực thương mại tự do ASEAN (B). Đề gọi đó là tổ chức, khác với cách dùng trong hiệp định CEPT. |
+| 152 | 2.04.amount | C2 tr. 22 | needs_review | Cùng 8 giờ và cường độ, 16 × 2 = 32 sản phẩm. Tổng 80 USD, mỗi sản phẩm 2,5 USD. Không phương án nào khớp. |
+| 153 | 2.04.amount | C2 tr. 22, 21 | checked | Cùng thời gian, tổng giá trị tăng theo mức hao phí lao động. |
+| 154 | 3.09 | C3 tr. 30, 49 | checked | Với các chi phí cùng tính cho sản phẩm đã nêu, phải trừ cả hao mòn lẫn nguyên liệu trước khi chia ba. |
+| 155 | 3.09 | C3 tr. 30, 31, 49 | needs_review | V = 25.000 USD, M = 75.000 USD. Nếu chuyển hết c, giá trị đơn vị là 350.000 / 12.500 = 28 USD. Thiếu phương án. |
+| 156 | 3.09 | C3 tr. 30, 31, 49 | needs_review | V = 100 × 250 = 25.000 USD. M = 3 × V = 75.000 USD mỗi tháng. Không có lựa chọn đúng. |
+| 157 | 3.09 | C3 tr. 30, 31, 49, 50 | checked | Chia cả V và M cho 400 để tìm giá trị mới bình quân. |
+| 158 | 3.09 | C3 tr. 30, 49 | checked | Mỗi người tạo giá trị mới bằng bốn lần giá trị sức lao động. |
+| 159 | 3.09 | C3 tr. 34, 38, 19, 33 | checked | Theo mô hình tuyệt đối, thời gian tất yếu vẫn là 2 giờ, thặng dư tăng lên 8 giờ. |
+| 160 | 3.07 | C3 tr. 28, 29 | checked | Nhà xưởng và máy móc đều chuyển giá trị dần. |

@@ -171,7 +171,9 @@ label,
   white-space: nowrap;
 }
 .brand img {
-  width: 40px;
+  width: 77px;
+  height: auto;
+  object-fit: contain;
 }
 .brand:hover:not(:disabled),
 nav button:hover:not(:disabled) {
@@ -856,7 +858,9 @@ body:has(dialog[open]) {
   .brand {
     font-size: 20px;
   }
-  .brand img,
+  .brand img {
+    width: 63px;
+  }
   .profile span {
     width: 35px;
     height: 35px;
@@ -1078,5 +1082,27 @@ body:has(dialog[open]) {
   .hero:after {
     background-position: right -24px bottom;
     background-size: 222px auto;
+  }
+}
+.word-link {
+  display: flex;
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 0 0;
+  gap: 2px;
+}
+.word-link svg {
+  width: 16px;
+}
+@media (max-width: 740px) {
+  .hero:has(.word-link) {
+    min-height: 304px;
+  }
+  .word-link {
+    font-size: 12px;
+    justify-content: flex-start;
+    padding-right: 5px;
+    max-width: 60%;
   }
 }

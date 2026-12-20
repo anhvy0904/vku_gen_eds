@@ -1,6 +1,14 @@
 import { writeFileSync } from "node:fs";
 import { topics, gaps, skills, chapters } from "../src/course";
-import { reviews, issues, base, duplicates } from "../src/review";
+import {
+  reviews,
+  issues,
+  base,
+  duplicates,
+  references,
+  contextNotes,
+  crossRefs,
+} from "../src/review";
 import { unique } from "../src/engine";
 const count = reviews.length - issues.length;
 const edit = base.filter((q) => q.origin === "Bản hiệu chỉnh").length;
@@ -23,7 +31,7 @@ const lines = [
     " checked, " +
     issues.length +
     " needs_review, 0 suggested và 0 unreviewed. So sánh đáp án dự kiến với từng lựa chọn, đối chiếu slide và phần tóm tắt Word. Các lý do cụ thể nằm trong src/review.ts. Trang dẫn là trang liên quan, một số định nghĩa được bổ sung từ đoạn Word ghi trong lời giải.",
-  "- Bộ công khai có " +
+  "- Phần biên soạn có " +
     edit +
     " bản hiệu chỉnh và " +
     (base.length - edit) +
@@ -32,7 +40,26 @@ const lines = [
     " bản ghi đã đối chiếu, " +
     unique(base).length +
     " nhóm dùng trong cùng một đề. Các tình huống bổ sung lấy căn cứ từ những trang của kỹ năng. Đề thi loại biến thể cùng nhóm, kể cả câu Word tương ứng.",
-  "- Câu gốc được kích hoạt khi nạp JSON đúng phiên bản trên trình duyệt. Báo cáo không đính kèm đề hay slide gốc.",
+  "- Có thể luyện riêng cả " +
+    count +
+    " câu gốc theo thứ tự Word. Đề thi chỉ lấy tối đa " +
+    new Set(reviews.filter((r) => r.status === "checked").map((r) => r.group))
+      .size +
+    " nhóm Word để tránh trùng. Báo cáo không đính kèm đề hay slide gốc.",
+  "",
+  "## Ghi chú khi đối chiếu",
+  "",
+  "Các quy ước dưới đây được hiển thị tách khỏi nguyên văn. Cột trang ghi thêm các dẫn chứng liên chương nếu có. Câu 112 có đề xuất B trong JSON nhưng mâu thuẫn với Word nên chỉ chấm bản hiệu chỉnh theo slide. 15 đề xuất còn lại khớp khóa tham khảo.",
+  "",
+  ...Object.entries(contextNotes).map(
+    ([n, note]) => "- Câu " + n + " — " + note,
+  ),
+  "",
+  "Đã kiểm tra thêm tên gọi ở các nguồn dưới đây. Phần giải nghĩa bên ngoài không thay thế việc xác nhận câu gốc theo tài liệu học phần.",
+  "",
+  ...Object.entries(references).map(
+    ([n, [title, url]]) => "- Câu " + n + " · [" + title + "](" + url + ")",
+  ),
   "",
   "## Theo mục",
   "",
@@ -96,7 +123,22 @@ const lines = [
   ...reviews.map(
     (q) =>
       "| " +
-      [q.number, q.skill, list(q.pages), q.status, q.reason].join(" | ") +
+      [
+        q.number,
+        q.skill,
+        "C" +
+          q.skill[0] +
+          " tr. " +
+          list(q.pages) +
+          (crossRefs[q.number]
+            ? " và C" +
+              crossRefs[q.number][0] +
+              " tr. " +
+              list(crossRefs[q.number][1])
+            : ""),
+        q.status,
+        q.reason,
+      ].join(" | ") +
       " |",
   ),
 ];

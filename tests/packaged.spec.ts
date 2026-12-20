@@ -1,0 +1,80 @@
+import { test, expect } from "@playwright/test";
+import { reviews } from "../src/review";
+import { chapters } from "../src/course";
+test.skip(!process.env.PACKAGED_TEST, "Bản thử có học liệu");
+test("Luyện đủ kho Word và xem slide không chọn tệp", async ({ page: p }) => {
+  await p.setViewportSize({ width: 360, height: 820 });
+  await p.goto("/");
+  const all = p.getByRole("button", { name: "Luyện đủ 117 câu gốc" });
+  await expect(all).toBeVisible();
+  await p.evaluate(() => document.fonts.ready);
+  await p.screenshot({ path: "test-results/instant.jpg" });
+  await all.click();
+  await expect(p.getByText(/Câu 1\/117/)).toBeVisible();
+  const session = await p.evaluate(
+    () => JSON.parse(localStorage.getItem("vku:ktct:Sinh viên")!).run,
+  );
+  expect(session.ids).toEqual(
+    reviews
+      .filter((x) => x.status === "checked")
+      .map((x) => "ktct-w" + String(x.number).padStart(3, "0")),
+  );
+  await p.getByRole("button", { name: "Xem slide" }).click();
+  await expect(p.locator("canvas")).toBeVisible();
+  await expect(p.locator("canvas")).toHaveAttribute("width", "2048");
+  await p.getByRole("button", { name: "Quay lại" }).click();
+  await p.locator(".options button").nth(1).click();
+  await expect(p.locator(".right")).toBeVisible();
+  await p.reload();
+  await expect(p.locator(".right")).toBeVisible();
+  await p.getByRole("button", { name: "Kết thúc sớm" }).click();
+  await p.getByRole("button", { name: "Luyện tập", exact: true }).click();
+  await p.getByText("Chỉ câu gốc Word").click();
+  await expect(p.getByText(/117 câu khả dụng theo số gốc/)).toBeVisible();
+  await p.getByRole("button", { name: "Thi thử", exact: true }).click();
+  const groups = new Set(
+    reviews.filter((x) => x.status === "checked").map((x) => x.group),
+  );
+  await expect(
+    p.getByText(new RegExp(groups.size + " câu khả dụng sau khi loại trùng")),
+  ).toBeVisible();
+});
+test("Mọi trang đều giải mã được kể cả trang bìa và trang cuối", async ({
+  page: p,
+}) => {
+  test.setTimeout(120000);
+  await p.goto("/");
+  const result = await p.evaluate(
+    async (counts) => {
+      let total = 0;
+      for (const [c, n] of counts) {
+        for (let i = 1; i <= n; i++) {
+          const img = new Image();
+          img.src = "/materials/ktct-v2/" + c + "/" + i + ".webp";
+          await img.decode();
+          if (img.naturalWidth === 2048 && img.naturalHeight > 0) total++;
+          img.src = "";
+        }
+      }
+      return total;
+    },
+    chapters.map(([c, , , count]) => [c, count]),
+  );
+  expect(result).toBe(260);
+});
+test("Tra cứu Câu 8 và mở trang 10 trực tiếp khi không có PDF", async ({
+  page: p,
+}) => {
+  await p.goto("/");
+  await p.getByRole("button", { name: "Theo chương" }).click();
+  await p.getByRole("searchbox").fill("8");
+  await p.getByRole("button", { name: /Câu gốc Word · Câu 8 / }).click();
+  await p.locator(".options button").nth(2).click();
+  await expect(p.getByText(/Bạn chọn C. Đáp án tham khảo là B/)).toBeVisible();
+  await p.getByRole("button", { name: "C2 trang 10" }).click();
+  await expect(p.locator("canvas")).toBeVisible();
+  await p.getByRole("button", { name: "Phóng to" }).click();
+  await expect(p.getByText("150%")).toBeVisible();
+  await p.getByRole("button", { name: "Quay lại" }).click();
+  await expect(p.locator(".wrong")).toBeVisible();
+});

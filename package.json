@@ -27,7 +27,9 @@
     "e2e": "playwright test",
     "report": "tsx scripts/report.ts",
     "predev": "node scripts/assets.mjs",
-    "prebuild": "node scripts/assets.mjs"
+    "prebuild": "node scripts/assets.mjs",
+    "bundle:all": "node scripts/assets.mjs && node scripts/bundle.mjs all",
+    "bundle:questions": "node scripts/assets.mjs && node scripts/bundle.mjs questions"
   },
   "private": true
 }

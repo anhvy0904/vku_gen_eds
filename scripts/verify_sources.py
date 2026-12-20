@@ -35,12 +35,28 @@ for i,q in enumerate(qs):
     block = compact(" ".join(pars[q["wordParagraph"]-1:end]))
     assert re.match(r"^(?:câu)?"+str(q["number"])+r"[.:]",block), q["number"]
     assert list(q["choices"]) == list("ABCD")
-    for value in (q["stem"],*q["choices"].values()):
-        assert compact(value) in block, q["number"]
+    expected = (r"(?:câu)?" + str(q["number"]) + r"[.:]" + re.escape(compact(q["stem"]))
+                + "".join(k.lower() + r"\." + re.escape(compact(v))
+                          for k,v in q["choices"].items()))
+    assert re.fullmatch(expected, block), ("Question or option order mismatch",q["number"])
     if q["number"] == 154:
         assert "3.000.000" in q["stem"]
     if q["number"] in (153,156):
         assert q["context"]
+audit = (Path(__file__).resolve().parents[1] / "src/review.ts").read_text("utf-8")
+rows = audit.split("const audit = `")[1].split("`")[0].splitlines()
+keys = {int(row.split()[0]):row.split()[3] for row in rows}
+assert len(rows)==len(keys)==len(qs)
+assert [q["number"] for q in qs if q.get("answer") and keys[q["number"]]!=q["answer"]] == [112]
+assert all(keys[q["number"]]=="?" for q in qs if q["status"]=="needs_review")
+for q in qs:
+    if q["number"]>=152:
+        expected={153:120,154:600000,157:900,158:8,159:400,160:300000}.get(q['number'])
+        if expected:
+            value=str(expected) if expected<1000 else format(expected,',').replace(',','.')
+            assert value in q['choices'][keys[q['number']]]
+        else:
+            assert keys[q["number"]]=="?"
 for c in doc["chapters"]:
     path = folder/c["file"]
     assert sha256(path.read_bytes()).hexdigest() in config, c["id"]

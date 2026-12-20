@@ -104,3 +104,59 @@ test("Hết giờ nộp đúng một lần, không nhận câu sau hạn", () =>
   assert.equal(ended.log[0].choice, "C");
   assert.equal(finish(ended, base).log.length, 1);
 });
+test("Mọi lựa chọn đều chấm theo ID, kể cả khi đổi thứ tự", () => {
+  assert.equal(issues.length, 39);
+  assert.equal(wordBank(originals).length, 117);
+  assert.equal(base.length, 133);
+  for (const item of all) {
+    const keys = Object.keys(item.choices);
+    assert.equal(keys.length, new Set(Object.values(item.choices)).size);
+    assert.equal(new Set(item.pages).size, item.pages.length);
+    for (const k of keys) {
+      const run = start([item], "Luyện tập");
+      run.orders[item.id].reverse();
+      const attempt = choose({ ...blank(), run }, item, k, all).log[0];
+      assert.equal(attempt.ok, k === item.answer);
+      assert.equal(attempt.id, item.id);
+      assert.equal(attempt.choice, k);
+      assert.ok(item.why[k].trim());
+    }
+  }
+});
+test("Đối chiếu kết quả bài tính bằng phép tính độc lập", () => {
+  const V = 100 * 250,
+    M = 3 * V;
+  const vals: Record<number, [string, number]> = {
+    152: ["B", 80 / (16 * 2)],
+    153: ["A", 80 * 1.5],
+    154: ["B", (3000000 - 300000 - 900000) / 3],
+    155: ["C", (250000 + V + M) / 12500],
+    156: ["B", M],
+    157: ["D", ((900000 - 780000) * 3) / 400],
+    158: ["A", (10 + 30) / 5],
+    159: ["A", ((10 - 8 / 4) / (8 / 4)) * 100],
+    160: ["A", 200000 + 100000],
+  };
+  for (const [num, [key, val]] of Object.entries(vals)) {
+    const q = base.find((q) => q.id === "r" + num)!;
+    const text = val.toLocaleString("vi-VN");
+    assert.equal(q.answer, key);
+    assert.ok(q.choices[key].includes(text));
+    assert.ok(q.steps?.at(-1)?.includes(text));
+    if (!["152", "155", "156"].includes(num))
+      assert.equal(reviews.find((r) => r.number === +num)?.answer, key);
+  }
+});
+test("Không ghi điểm khi mất dữ liệu của phiên thi", () => {
+  const r = start([q, other], "Thi thử", 1);
+  const p = choose({ ...blank(), run: r }, q, "C", all);
+  assert.equal(finish(p, [other]), p);
+  assert.equal(finish(p, all).log.length, 1);
+});
+test("Bài có hai câu gần nghĩa giữ lượt đầu riêng, không tính là hai bằng chứng đã nắm", () => {
+  const q1 = all.find((q) => q.id === "w61")!,
+    q2 = all.find((q) => q.id === "w93")!;
+  const a = answer(answer(blank(), q1, now), q2, tomorrow);
+  assert.ok(!a.log[1].retry && !status(a.log, q1.skill).mastered);
+  assert.equal(unique([q1, q2]).length, 1);
+});
