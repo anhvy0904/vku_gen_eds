@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "buildCommand": "npm run build:slides",
+  "buildCommand": "npm run build:study",
   "outputDirectory": "dist",
   "headers": [
     {

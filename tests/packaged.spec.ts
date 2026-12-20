@@ -2,6 +2,32 @@ import { test, expect } from "@playwright/test";
 import { reviews } from "../src/review";
 import { chapters } from "../src/course";
 test.skip(!process.env.PACKAGED_TEST, "Bản thử có học liệu");
+test("Tự tải 117 câu, thử lại khi dữ liệu lỗi và dùng bản đã lưu", async ({
+  page: p,
+}) => {
+  let requests = 0;
+  let fileChoosers = 0;
+  p.on("filechooser", () => fileChoosers++);
+  await p.route("**/materials/ktct-v2/questions.json", (route) => {
+    requests++;
+    return requests === 1 ? route.fulfill({ json: [] }) : route.continue();
+  });
+  await p.goto("/");
+  await p.getByRole("button", { name: "Thử tải lại" }).click();
+  const all = p.getByRole("button", { name: "Luyện đủ 117 câu gốc" });
+  await expect(all).toBeVisible();
+  await p.reload();
+  await expect(all).toBeVisible();
+  expect(requests).toBe(2);
+  await p.getByRole("button", { name: "Theo chương" }).click();
+  await p.getByRole("button", { name: "Tài liệu gốc" }).click();
+  const dialog = p.getByRole("dialog");
+  await expect(dialog.getByText(/39 câu cần xác nhận/)).toBeVisible();
+  await expect(dialog.locator('input[type="file"]')).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Luyện đủ 117 câu gốc" }).click();
+  await expect(p.getByText(/Câu 1\/117/)).toBeVisible();
+  expect(fileChoosers).toBe(0);
+});
 test("Luyện đủ kho Word và xem slide không chọn tệp", async ({ page: p }) => {
   await p.setViewportSize({ width: 360, height: 820 });
   await p.goto("/");

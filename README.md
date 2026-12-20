@@ -8,10 +8,10 @@ Chọn kế hoạch ở **Hôm nay** hoặc bắt đầu với mặc định h�
 
 - Web có 115 câu tình huống bổ sung và 18 bản hiệu chỉnh, gồm các bài tính. Câu và phương án dùng ID ổn định độc lập với thứ tự hiển thị. Đề loại các biến thể cùng nhóm.
 - Trên [VKU Study](https://vku-gen-eds.vercel.app/), mở **Theo chương** rồi bấm số trang, chẳng hạn [C2 trang 2](https://vku-gen-eds.vercel.app/?slide=2-2). Slide mở ngay trong trang. Có thể phóng to, chuyển trang bằng phím mũi tên hoặc nhập số trang. Bấm **Quay lại** để tiếp tục học.
-- Muốn luyện 117 câu nguyên văn, mở **Theo chương → Tài liệu gốc** và chọn `VKU_KTCT_du_lieu.json`. Trình duyệt so khớp SHA-256 rồi lưu tệp vào IndexedDB.
+- Chọn **Luyện đủ 117 câu gốc** ở **Hôm nay** hoặc **Luyện tập**. Website tự tải bộ câu hỏi đã kiểm tra và lưu vào IndexedDB để dùng lại. Nếu kết nối gián đoạn, bấm **Thử tải lại**.
 - Đề cương tháng 11/2024 có 46 mục. 156 câu Word gồm 117 câu có lời giải tham khảo đủ điều kiện và 39 câu cần xác nhận. Xem [báo cáo chi tiết](COVERAGE.md) và **Theo chương → Cần xác nhận**. Đáp án được xác định trước khi chạy. Không có dịch vụ AI chấm bài.
 - Thử tìm số 8, chọn C, xem trang 8 và 10 của chương 2 rồi quay lại. Câu trả lời và trạng thái trợ giúp giữ nguyên. Kết quả đoán đúng, dùng gợi ý hoặc tự báo chưa chắc được hẹn lại. Chỉ ghi nhận đã nắm sau hai biến thể độc lập vào hai ngày khác nhau kể từ lỗi gần nhất.
-- Chọn biểu tượng hồ sơ ở góc phải để chuyển người học, xuất, nhập và xóa tiến độ. Hồ sơ là phân vùng cục bộ, không phải tài khoản bảo mật. Không xóa dữ liệu trang web trước khi sao lưu. Khi chuyển trình duyệt hoặc tên miền, nạp lại học liệu trước khi nhập tiến độ có câu Word. Báo lỗi lưu cục bộ và có thể xuất ở Sổ ôn.
+- Chọn biểu tượng hồ sơ ở góc phải để chuyển người học, xuất, nhập và xóa tiến độ. Hồ sơ là phân vùng cục bộ, không phải tài khoản bảo mật. Không xóa dữ liệu trang web trước khi sao lưu. Khi chuyển trình duyệt hoặc tên miền, chờ tải xong bộ câu gốc trước khi nhập tiến độ. Báo lỗi lưu cục bộ và có thể xuất ở Sổ ôn.
 - Dữ liệu người học nằm trong localStorage theo hồ sơ và môn. Tệp PDF và JSON dùng chung giữa hồ sơ trong cùng trình duyệt và tên miền. Bản sao lưu không chứa PDF hoặc đề gốc. Xóa dữ liệu trang trong trình duyệt sẽ xóa cả học liệu và tiến độ.
 
 ## Chạy trên máy
@@ -51,23 +51,25 @@ Trình kiểm tra Python 3 dùng thư viện chuẩn để đối chiếu 46 g�
 
 Bộ kiểm thử bao gồm tính toàn vẹn bộ câu, loại câu lỗi và câu trùng, đảo phương án, hẹn ôn và mở lại kỹ năng, câu xen kẽ, hết giờ và nộp một lần. Playwright chạy trên Chromium tại 360 và 1366 px, kiểm tra khôi phục, đổi hồ sơ, câu 8 và 10, dữ kiện câu 153, hỗ trợ trước khi chọn, đánh dấu, ghi chú, nhập và xuất, năm tệp PDF và ẩn lời giải lúc thi. Chưa kiểm thử trên Safari hoặc thiết bị di động thật.
 
-## Slide trên Vercel
+## Câu hỏi và slide trên Vercel
 
-Vercel chạy `npm run build:slides`. Bản này chỉ kèm 260 ảnh WebP của chương 2–6 và danh sách mã kiểm tra. Người truy cập có thể lưu ảnh. Tệp Word, PDF gốc và ngân hàng câu hỏi không có trong bản triển khai.
+Vercel chạy `npm run build:study`. Bản này kèm `questions.json` rút gọn gồm 117 câu, 260 ảnh WebP của chương 2–6 và danh sách mã kiểm tra. Người truy cập có thể lưu câu hỏi và ảnh. Tệp Word, PDF và JSON nguồn không có trong bản triển khai.
 
-Khi đóng gói, chương trình ưu tiên thư mục `slide-seed/` hoặc `private/materials/ktct-v2/`. Nếu cả hai đều thiếu, chương trình tải lại bộ ảnh từ bản đang chạy tại vku-gen-eds.vercel.app. Nếu trang web ngừng hoạt động, tạo lại bộ ảnh tại máy bằng lệnh prepare_materials.py bên dưới trước khi triển khai. Bản dựng sẽ dừng nếu mã SHA-256 của danh sách trang hoặc bất kỳ ảnh nào không khớp.
+Khi đóng gói, chương trình ưu tiên thư mục `study-seed/` hoặc `private/materials/ktct-v2/`. Với mỗi tệp còn thiếu, chương trình tải lại tệp đó từ bản đang chạy tại vku-gen-eds.vercel.app. Nếu trang web ngừng hoạt động, tạo lại bộ học liệu tại máy bằng lệnh prepare_materials.py bên dưới trước khi triển khai. Bản dựng sẽ dừng nếu mã SHA-256 của bộ câu hỏi, danh sách trang hoặc bất kỳ ảnh nào không khớp.
 
 ```powershell
-npm run build:slides
+npm run build:study
 $env:SLIDES_TEST = "1"
-npm run e2e -- tests/slides.spec.ts
+$env:PACKAGED_TEST = "1"
+npm run e2e -- tests/slides.spec.ts tests/packaged.spec.ts
+Remove-Item Env:SLIDES_TEST, Env:PACKAGED_TEST
 ```
 
 ## Bản cục bộ kèm câu hỏi
 
 Khi có bộ học liệu, chọn **Luyện đủ 117 câu gốc** ở Hôm nay hoặc Luyện tập để làm theo thứ tự Word. Mỗi số được tính riêng khi luyện. Thi thử chọn tối đa 94 nhóm câu Word, chọn ngẫu nhiên một biến thể trong mỗi nhóm. Khi trang có sẵn slide, bấm liên kết trang để xem. Người học vẫn có thể dùng PDF cá nhân.
 
-Bản build tiêu chuẩn từ GitHub không kèm tệp gốc. Có thể tạo riêng bản chứa đúng 117 câu đủ điều kiện và ảnh của từng trang trong 5 bộ slide. Chỉ phân phối bản có học liệu khi được phép chia sẻ. Người có quyền truy cập bản này có thể lưu lại câu và ảnh. Không có biện pháp chống sao chép phía trình duyệt.
+Lệnh `npm run build` cho bản cục bộ không kèm học liệu. Có thể tạo riêng bản chứa đúng 117 câu đủ điều kiện và ảnh của từng trang trong 5 bộ slide. Chỉ phân phối bản có học liệu khi được phép chia sẻ. Người có quyền truy cập bản này có thể lưu lại câu và ảnh. Không có biện pháp chống sao chép phía trình duyệt.
 
 ```powershell
 python scripts/verify_sources.py "$HOME/Downloads"
@@ -77,4 +79,4 @@ $env:PACKAGED_TEST = "1"
 npm run e2e -- tests/packaged.spec.ts
 ```
 
-Cần Python có pypdfium2 và Pillow hỗ trợ WebP để xuất slide. Nếu phiên bản trình kết xuất khác, hãy kiểm tra lại ảnh và cập nhật dấu vân tay danh sách trang trong src/materials.ts. Với bản chỉ có câu hỏi, bỏ --slides và dùng npm run bundle:questions. Thành phẩm nằm trong private/preview-all hoặc private/preview-questions. Tất cả đều nằm ngoài Git và ngoài bản triển khai mặc định. Mỗi trang có ảnh riêng, chỉ tải lúc cần. Bản đã nhúng không chứa Word, JSON ngân hàng ban đầu hay tệp PDF nguyên bản.
+Cần Python có pypdfium2 và Pillow hỗ trợ WebP để xuất slide. Nếu phiên bản trình kết xuất khác, hãy kiểm tra lại ảnh và cập nhật dấu vân tay danh sách trang trong src/materials.ts. Với bản chỉ có câu hỏi, bỏ --slides và dùng npm run bundle:questions. Thành phẩm nằm trong private/preview-all hoặc private/preview-questions. Hai thư mục xem thử được loại khỏi Git và Vercel. Mỗi trang có ảnh riêng, chỉ tải lúc cần. Bản đã nhúng không chứa Word, JSON ngân hàng ban đầu hay tệp PDF nguyên bản.

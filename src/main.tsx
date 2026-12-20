@@ -581,25 +581,29 @@ function App({ initial }: { initial: Original[] }) {
       <p>
         {originals.length
           ? originals.length + " câu gốc sẵn sàng để luyện tập."
-          : "Chọn VKU_KTCT_du_lieu.json để dùng nguyên văn câu Word."}{" "}
-        {issues.length} câu cần xác nhận được tách riêng. Tệp bạn tự chọn chỉ
-        lưu trên trình duyệt này.
+          : sharedQuestions
+            ? "Chưa tải được câu gốc. Hãy kiểm tra kết nối và thử tải lại."
+            : "Chọn VKU_KTCT_du_lieu.json để dùng nguyên văn câu Word."}{" "}
+        {issues.length} câu cần xác nhận được tách riêng.
+        {!sharedQuestions && " Tệp bạn tự chọn chỉ lưu trên trình duyệt này."}
       </p>
       {!!originals.length && (
         <button className="primary" onClick={practiceAll}>
           Luyện đủ {originals.length} câu gốc <ArrowRight />
         </button>
       )}
-      <Upload
-        hash={course.hash}
-        label={raw.length ? "Dùng JSON cá nhân" : "Nạp câu gốc Word"}
-        onLoad={async (data) => {
-          const doc = JSON.parse(new TextDecoder().decode(data));
-          await set(course.hash, doc.questions);
-          load(doc.questions);
-          close();
-        }}
-      />
+      {!sharedQuestions && (
+        <Upload
+          hash={course.hash}
+          label={raw.length ? "Dùng JSON cá nhân" : "Nạp câu gốc Word"}
+          onLoad={async (data) => {
+            const doc = JSON.parse(new TextDecoder().decode(data));
+            await set(course.hash, doc.questions);
+            load(doc.questions);
+            close();
+          }}
+        />
+      )}
       <h3>Slide chương 2–6</h3>
       {sharedSlides && (
         <small>
@@ -765,6 +769,7 @@ function App({ initial }: { initial: Original[] }) {
           <>
             <h2>{hits.length} câu khả dụng</h2>
             {num > 0 &&
+              !sharedQuestions &&
               !raw.length &&
               reviews.some((x) => x.number === num) && (
                 <button
@@ -987,7 +992,7 @@ function App({ initial }: { initial: Original[] }) {
             />{" "}
             Chỉ câu gốc Word
           </label>
-          {word && !raw.length && (
+          {word && !sharedQuestions && !raw.length && (
             <button className="outline" onClick={() => open("Tài liệu gốc")}>
               Nạp VKU_KTCT_du_lieu.json
             </button>
@@ -1179,7 +1184,9 @@ function App({ initial }: { initial: Original[] }) {
     const { index, ids, orders, answers, done, review } = run;
     const q = lookup(ids[index]);
     if (!q || ids.some((id) => !lookup(id)))
-      return (
+      return sharedQuestions ? (
+        <p>Phiên học đang thiếu dữ liệu câu hỏi. Hãy thử tải lại trang.</p>
+      ) : (
         <button onClick={() => open("Tài liệu gốc")}>
           Nạp lại tệp JSON của phiên học
         </button>
@@ -1706,7 +1713,11 @@ function App({ initial }: { initial: Original[] }) {
                   close();
                 }
               } catch {
-                alert("Dữ liệu không hợp lệ hoặc thiếu tệp JSON câu gốc.");
+                alert(
+                  sharedQuestions
+                    ? "Dữ liệu tiến độ không hợp lệ."
+                    : "Dữ liệu không hợp lệ hoặc thiếu tệp JSON câu gốc.",
+                );
               }
             }}
           />
