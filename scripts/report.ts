@@ -41,6 +41,7 @@ const lines = [
     " bản ghi đã đối chiếu, " +
     unique(base).length +
     " nhóm dùng trong cùng một đề. Các tình huống bổ sung lấy căn cứ từ những trang của kỹ năng. Đề thi loại biến thể cùng nhóm, kể cả câu Word tương ứng.",
+  "- Bộ 156 câu theo thứ tự Word dùng 135 câu gốc và 21 bản hiệu chỉnh thay đúng vị trí của đề có lỗi. Thứ tự chuyển từ câu 106 sang 111 như trong Word. Câu thứ 156 mang số 160. Mỗi số xuất hiện đúng một lần.",
   "- Có thể luyện riêng cả " +
     count +
     " câu gốc theo thứ tự Word. Đề thi chỉ lấy tối đa " +

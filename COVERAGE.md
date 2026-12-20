@@ -8,6 +8,7 @@
 - 156 câu Word từ 1 đến 106 và 111 đến 160. Không thêm 107–110. Đầu vào có 133 unreviewed, 16 suggested và 7 needs_review.
 - Sau rà soát có 135 checked, 21 needs_review, 0 suggested và 0 unreviewed. So sánh đáp án dự kiến với từng lựa chọn, đối chiếu slide và phần tóm tắt Word. Các lý do cụ thể nằm trong src/review.ts. Trang dẫn là trang liên quan, một số định nghĩa được bổ sung từ đoạn Word ghi trong lời giải.
 - Phần biên soạn có 36 bản hiệu chỉnh và 115 câu bổ sung. Tổng 151 bản ghi đã đối chiếu, 142 nhóm dùng trong cùng một đề. Các tình huống bổ sung lấy căn cứ từ những trang của kỹ năng. Đề thi loại biến thể cùng nhóm, kể cả câu Word tương ứng.
+- Bộ 156 câu theo thứ tự Word dùng 135 câu gốc và 21 bản hiệu chỉnh thay đúng vị trí của đề có lỗi. Thứ tự chuyển từ câu 106 sang 111 như trong Word. Câu thứ 156 mang số 160. Mỗi số xuất hiện đúng một lần.
 - Có thể luyện riêng cả 135 câu gốc theo thứ tự Word. Đề thi chỉ lấy tối đa 109 nhóm Word để tránh trùng. Báo cáo không đính kèm đề hay slide gốc.
 
 ## Rà lại 39 câu từng chờ xác nhận

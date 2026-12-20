@@ -948,6 +948,19 @@ export const issueCorrections = corrections.filter((q) =>
   issues.some((r) => r.number === q.number),
 );
 
+// reviews follows the verified order of the Word document, including its numbering gap.
+export function fullWordSet(originals: Q[]): Q[] {
+  const byNumber = new Map(
+    [...originals, ...issueCorrections].map((q) => [q.number, q]),
+  );
+  if (
+    byNumber.size !== reviews.length ||
+    !reviews.every((r) => byNumber.has(r.number))
+  )
+    return [];
+  return reviews.map((r) => byNumber.get(r.number)!);
+}
+
 const equivalent: Record<string, number> = {
   "s5.04-0": 131,
   "s5.04-1": 132,

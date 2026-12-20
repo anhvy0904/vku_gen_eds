@@ -54,6 +54,7 @@ import {
   crossRefs,
   references,
   wordBank,
+  fullWordSet,
   corrections,
   issueCorrections,
   base,
@@ -137,6 +138,7 @@ function slideFromLink(): Source | undefined {
 function App({ initial }: { initial: Original[] }) {
   const [raw, load] = useState(initial),
     originals = wordBank(raw),
+    fullSet = fullWordSet(originals),
     bank = [...originals, ...base],
     lookup = (id: string) => bank.find((x) => x.id === id)!;
   const [name, rename] = useState(
@@ -252,10 +254,16 @@ function App({ initial }: { initial: Original[] }) {
     tick(Date.now());
     patch({
       run: {
-        ...start(qs, mode, mins, mix || !!mins, wordOnly),
+        ...start(
+          qs,
+          mode,
+          mins,
+          mix || !!mins,
+          wordOnly,
+          qs.every((q) => q.origin === "Bản hiệu chỉnh"),
+        ),
         lesson,
         calculationOnly,
-        fixedSet: qs.every((q) => q.origin === "Bản hiệu chỉnh"),
       },
       reading: undefined,
     });
@@ -349,7 +357,12 @@ function App({ initial }: { initial: Original[] }) {
       </div>
     );
   };
-  const practiceAll = () => launch(originals, "Luyện tập", 0, true);
+  const continuingWord = pending && r.mode === "Luyện theo Word";
+  const fullLabel =
+    (continuingWord ? "Tiếp tục bộ " : "Luyện đủ ") + fullSet.length + " câu";
+  const practiceAll = () =>
+    continuingWord ? go("quiz") : launch(fullSet, "Luyện theo Word");
+  const practiceOriginals = () => launch(originals, "Luyện tập", 0, true);
   const practiceCorrections = (
     <button className="outline" onClick={() => launch(issueCorrections)}>
       Luyện {issueCorrections.length} câu đã sửa <ArrowRight />
@@ -467,9 +480,9 @@ function App({ initial }: { initial: Original[] }) {
               {studied ? "Tiếp tục học" : diag ? "Làm thử ngay" : "Bắt đầu học"}
               <ArrowRight />
             </button>
-            {!!originals.length && !pending && (
+            {!!fullSet.length && !pending && (
               <button className="word-link" onClick={practiceAll}>
-                Luyện đủ {originals.length} câu gốc <ChevronRight />
+                {fullLabel} <ChevronRight />
               </button>
             )}
           </section>
@@ -598,16 +611,22 @@ function App({ initial }: { initial: Original[] }) {
       <h3>Ngân hàng Word · 11/2024</h3>
       <p>
         {originals.length
-          ? originals.length + " câu gốc sẵn sàng để luyện tập."
+          ? "Bộ " +
+            fullSet.length +
+            " câu theo thứ tự Word gồm " +
+            originals.length +
+            " câu gốc và " +
+            issueCorrections.length +
+            " câu hiệu chỉnh."
           : sharedQuestions
             ? "Chưa tải được câu gốc. Hãy kiểm tra kết nối và thử tải lại."
             : "Chọn VKU_KTCT_du_lieu.json để dùng nguyên văn câu Word."}{" "}
-        {issues.length} câu cần xác nhận được tách riêng.
+        Các đề gốc cần xác nhận được lưu riêng.
         {!sharedQuestions && " Tệp bạn tự chọn chỉ lưu trên trình duyệt này."}
       </p>
-      {!!originals.length && (
+      {!!fullSet.length && (
         <button className="primary" onClick={practiceAll}>
-          Luyện đủ {originals.length} câu gốc <ArrowRight />
+          {fullLabel} <ArrowRight />
         </button>
       )}
       {!sharedQuestions && (
@@ -966,22 +985,32 @@ function App({ initial }: { initial: Original[] }) {
     return (
       <div className="narrow stack">
         <h1>{test ? "Thi thử" : "Luyện tập"}</h1>
-        {!test && !!originals.length && (
-          <div className="callout row between wrap">
+        {!test && !!fullSet.length && (
+          <section className="callout stack">
             <div>
-              <b>Ngân hàng Word · 11/2024</b>
+              <b>Trọn bộ {fullSet.length} câu theo thứ tự Word</b>
               <p>
-                {
-                  originals.filter((q) => p.log.some((a) => a.id === q.id))
-                    .length
-                }
-                /{originals.length} câu đã trả lời
+                {originals.length} câu gốc và {issueCorrections.length} câu hiệu
+                chỉnh, giữ nguyên thứ tự câu và phương án.
               </p>
+              <small>
+                {continuingWord
+                  ? Object.values(r.answers).filter((a) => a.choice).length
+                  : fullSet.filter((q) => p.log.some((a) => a.id === q.id))
+                      .length}
+                /{fullSet.length} câu đã trả lời{" "}
+                {continuingWord ? "trong lượt này" : "qua các lượt luyện"}
+              </small>
             </div>
-            <button className="outline" onClick={practiceAll}>
-              Luyện đủ {originals.length} câu gốc <ArrowRight />
-            </button>
-          </div>
+            <div className="row wrap">
+              <button className="primary" onClick={practiceAll}>
+                {fullLabel} <ArrowRight />
+              </button>
+              <button className="link" onClick={practiceOriginals}>
+                Luyện riêng {originals.length} câu gốc <ArrowRight />
+              </button>
+            </div>
+          </section>
         )}
         {!test && (
           <section className="callout row between wrap">
@@ -1270,6 +1299,7 @@ function App({ initial }: { initial: Original[] }) {
         independent(a) &&
         p.log.some((x) => x.skill === a.skill && !x.ok && x.when < a.when),
     );
+    const ordered = run.mode === "Luyện theo Word";
     const grid = (
       <div className="row wrap">
         {ids.map((id, i) => (
@@ -1279,7 +1309,7 @@ function App({ initial }: { initial: Original[] }) {
             aria-pressed={index === i}
             onClick={() => jump(i)}
           >
-            {i + 1}
+            {ordered ? lookup(id).number : i + 1}
             {answers[id]?.mark && " ⚑"}
             {done &&
               answers[id]?.choice &&
@@ -1367,13 +1397,30 @@ function App({ initial }: { initial: Original[] }) {
           )}
         </div>
         <progress max={ids.length} value={doneCount} />
-        {review && grid}
+        {ordered && (
+          <div className="row between wrap">
+            <b>Câu {q.number} trong Word</b>
+            <button className="link tiny" onClick={() => open("Danh sách câu")}>
+              Danh sách câu
+            </button>
+          </div>
+        )}
+        {ordered && modal === "Danh sách câu" && (
+          <Dialog title={modal} close={close}>
+            <p>
+              Chọn số câu trong Word để chuyển đến câu đó. Tài liệu chuyển từ
+              câu 106 sang 111, không có câu 107–110.
+            </p>
+            {grid}
+          </Dialog>
+        )}
+        {review && !ordered && grid}
         <section className="panel stack">
           <div className="row between">
             <small>
               Chương {s.chapter} · {locked ? "Mục " + s.topic : s.title}
               <br />
-              {label(q)}
+              {ordered ? q.origin : label(q)}
             </small>
             <div className="row">
               {locked ? (
@@ -1519,6 +1566,12 @@ function App({ initial }: { initial: Original[] }) {
             </small>
           )}
         <div className="row between wrap">
+          {ordered && !review && index > 0 && (
+            <button onClick={() => jump(index - 1)}>
+              <ChevronLeft />
+              Câu trước
+            </button>
+          )}
           {exam || review ? (
             <button disabled={!index} onClick={() => jump(index - 1)}>
               <ChevronLeft />

@@ -7,7 +7,12 @@ export type Flags = {
 };
 export type Answer = Flags & { choice?: string; seconds?: number };
 export type Mode =
-  "Luyện tập" | "Thi thử" | "Học nhanh" | "Khảo sát" | "Ôn lại";
+  | "Luyện tập"
+  | "Luyện theo Word"
+  | "Thi thử"
+  | "Học nhanh"
+  | "Khảo sát"
+  | "Ôn lại";
 export type Attempt = Answer & {
   id: string;
   skill: string;
@@ -120,10 +125,13 @@ export function start(
   minutes = 0,
   mix = false,
   wordOnly = false,
+  fixedSet = false,
 ): Run {
   const t = Date.now();
+  const ordered = mode === "Luyện theo Word";
   return {
     id: crypto.randomUUID(),
+    fixedSet: ordered || fixedSet,
     mode,
     start: t,
     index: 0,
@@ -132,7 +140,9 @@ export function start(
     orders: Object.fromEntries(
       qs.map((q) => [
         q.id,
-        mix ? shuffle(Object.keys(q.choices)) : Object.keys(q.choices),
+        mix && !ordered
+          ? shuffle(Object.keys(q.choices))
+          : Object.keys(q.choices),
       ]),
     ),
     deadline: minutes ? t + minutes * 60000 : undefined,

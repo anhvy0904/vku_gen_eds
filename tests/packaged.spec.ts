@@ -14,7 +14,7 @@ test("Tự tải 135 câu, thử lại khi dữ liệu lỗi và dùng bản đ�
   });
   await p.goto("/");
   await p.getByRole("button", { name: "Thử tải lại" }).click();
-  const all = p.getByRole("button", { name: "Luyện đủ 135 câu gốc" });
+  const all = p.getByRole("button", { name: "Luyện đủ 156 câu" });
   await expect(all).toBeVisible();
   await p.reload();
   await expect(all).toBeVisible();
@@ -22,28 +22,32 @@ test("Tự tải 135 câu, thử lại khi dữ liệu lỗi và dùng bản đ�
   await p.getByRole("button", { name: "Theo chương" }).click();
   await p.getByRole("button", { name: "Tài liệu gốc" }).click();
   const dialog = p.getByRole("dialog");
-  await expect(dialog.getByText(/21 câu cần xác nhận/)).toBeVisible();
+  await expect(
+    dialog.getByText(/135 câu gốc và 21 câu hiệu chỉnh/),
+  ).toBeVisible();
   await expect(dialog.locator('input[type="file"]')).toHaveCount(0);
-  await dialog.getByRole("button", { name: "Luyện đủ 135 câu gốc" }).click();
-  await expect(p.getByText(/Câu 1\/135/)).toBeVisible();
+  await dialog.getByRole("button", { name: "Luyện đủ 156 câu" }).click();
+  await expect(p.getByText(/Câu 1\/156/)).toBeVisible();
   expect(fileChoosers).toBe(0);
 });
 test("Luyện đủ kho Word và xem slide không chọn tệp", async ({ page: p }) => {
   await p.setViewportSize({ width: 360, height: 820 });
   await p.goto("/");
-  const all = p.getByRole("button", { name: "Luyện đủ 135 câu gốc" });
+  const all = p.getByRole("button", { name: "Luyện đủ 156 câu" });
   await expect(all).toBeVisible();
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: "test-results/instant.jpg" });
   await all.click();
-  await expect(p.getByText(/Câu 1\/135/)).toBeVisible();
+  await expect(p.getByText(/Câu 1\/156/)).toBeVisible();
   const session = await p.evaluate(
     () => JSON.parse(localStorage.getItem("vku:ktct:Sinh viên")!).run,
   );
   expect(session.ids).toEqual(
-    reviews
-      .filter((x) => x.status === "checked")
-      .map((x) => "ktct-w" + String(x.number).padStart(3, "0")),
+    reviews.map((x) =>
+      x.status === "checked"
+        ? "ktct-w" + String(x.number).padStart(3, "0")
+        : "r" + x.number,
+    ),
   );
   await p.getByRole("button", { name: "Xem slide" }).click();
   await expect(p.locator(".slide-frame img")).toBeVisible();
@@ -145,4 +149,52 @@ test("Luyện riêng 21 câu hiệu chỉnh, cả bộ 36 câu và từng câu",
   await expect.poll(state).toEqual(["r155"]);
   await p.locator(".options button").nth(2).click();
   await expect(p.locator(".right")).toContainText("28 USD");
+});
+
+test("Bộ 156 câu theo Word giữ thứ tự, đáp án và vị trí khi quay lại", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 360, height: 820 });
+  const click = (name: string) =>
+    p.getByRole("button", { name, exact: true }).click();
+  const go = async (n: number) => {
+    await click("Danh sách câu");
+    await expect(
+      p.getByRole("dialog").getByRole("button", { name: "107", exact: true }),
+    ).toHaveCount(0);
+    await click(String(n));
+  };
+  await p.goto("/");
+  await click("Luyện tập");
+  await p.getByText("Đảo thứ tự phương án").click();
+  await p.screenshot({ path: "test-results/full-practice.jpg" });
+  await click("Luyện đủ 156 câu");
+  await go(6);
+  await expect(p.getByText("Câu 6 trong Word")).toBeVisible();
+  await expect(p.getByText(/Bản hiệu chỉnh/)).toBeVisible();
+  await p.locator(".options button").first().click();
+  await expect(p.locator(".wrong")).toBeVisible();
+  await click("Câu tiếp theo");
+  await expect(p.getByText("Câu 7 trong Word")).toBeVisible();
+  await go(106);
+  await click("Bỏ qua");
+  await expect(p.getByText(/Câu 107\/156/)).toBeVisible();
+  await expect(p.getByText("Câu 111 trong Word")).toBeVisible();
+  await p.screenshot({ path: "test-results/full111.jpg" });
+  await click("Tạm nghỉ");
+  await click("Luyện tập");
+  await click("Tiếp tục bộ 156 câu");
+  await p.reload();
+  await expect(p.getByText("Câu 111 trong Word")).toBeVisible();
+  await click("Câu trước");
+  await expect(p.getByText("Câu 106 trong Word")).toBeVisible();
+  await go(6);
+  await expect(p.locator(".wrong")).toBeVisible();
+  await go(160);
+  await expect(p.getByText(/Câu 156\/156/)).toBeVisible();
+  await click("Xem kết quả");
+  await expect(p.getByText(/Bỏ qua 155/)).toBeVisible();
+  await click("Luyện tập");
+  await click("Luyện riêng 135 câu gốc");
+  await expect(p.getByText(/Câu 1\/135/)).toBeVisible();
 });

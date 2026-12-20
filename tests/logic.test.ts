@@ -7,6 +7,7 @@ import {
   reviews,
   duplicates,
   wordBank,
+  fullWordSet,
   corrections,
   issueCorrections,
 } from "../src/review";
@@ -58,6 +59,41 @@ test("Đối chiếu phạm vi và toàn vẹn dữ liệu", () => {
   assert.deepEqual(reviews.find((r) => r.number === 46)?.pages, [19]);
   for (const group of duplicates)
     assert.ok(unique(all).filter((q) => group.includes(q.number!)).length <= 1);
+});
+test("Luyện theo Word giữ cả 156 vị trí và thay đúng 21 đề cần xác nhận", () => {
+  const checked = wordBank(originals);
+  const full = fullWordSet([...checked].reverse());
+  assert.deepEqual(fullWordSet(checked.slice(1)), []);
+  assert.deepEqual(
+    full.map((q) => q.number),
+    Array.from({ length: 156 }, (_, i) => (i < 106 ? i + 1 : i + 5)),
+  );
+  assert.equal(new Set(full.map((q) => q.id)).size, 156);
+  assert.deepEqual(
+    full.filter((q) => q.origin === "Câu gốc Word"),
+    checked,
+  );
+  assert.deepEqual(
+    full.filter((q) => q.origin === "Bản hiệu chỉnh"),
+    issueCorrections,
+  );
+  const run = start(full, "Luyện theo Word", 0, true);
+  assert.ok(run.fixedSet);
+  const ids = full.map((q) => q.id);
+  let p: Profile = { ...blank(), run };
+  for (const [index, item] of full.entries()) {
+    p.run!.index = index;
+    assert.deepEqual(p.run!.orders[item.id], ["A", "B", "C", "D"]);
+    p = choose(p, item, item.answer, all);
+    assert.deepEqual(p.run!.ids, ids);
+  }
+  const result = finish(p, all);
+  assert.equal(result.log.length, 156);
+  assert.ok(result.log.every((a) => a.ok));
+  assert.deepEqual(
+    result.log.map((a) => a.id),
+    ids,
+  );
 });
 const q = base[0],
   other = base[1];
