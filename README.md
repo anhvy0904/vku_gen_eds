@@ -1,0 +1,51 @@
+# VKU Study
+
+Ứng dụng tự học đại cương bằng tiếng Việt. Môn đầu tiên là Kinh tế chính trị Mác – Lênin. Pháp luật đại cương đang chờ dữ liệu. Dự án độc lập của sinh viên, chưa có đáp án do giảng viên phê duyệt.
+
+## Dùng ngay
+
+Chọn kế hoạch ở **Hôm nay** hoặc bắt đầu với mặc định học từ đầu. Chọn **Theo chương** để tìm theo từ khóa, số câu Word hoặc mở công thức. Khi luyện, chọn đáp án để chấm ngay. Khi thi, bạn có thể đổi đáp án tới khi nộp hoặc hết giờ. Đề thi do bạn cấu hình, không đại diện cho cấu trúc thi của trường.
+
+- Web có 115 câu tình huống bổ sung và 18 bản hiệu chỉnh, gồm các bài tính. Câu và phương án dùng ID ổn định độc lập với thứ tự hiển thị. Đề loại các biến thể cùng nhóm.
+- Để xem nguyên văn, mở **Theo chương → Tài liệu gốc** và chọn `VKU_KTCT_du_lieu.json`. Chọn từng PDF chương tại đây hoặc khi xem dẫn chứng. Trình duyệt so khớp SHA-256 với bản đã kiểm tra rồi lưu vào IndexedDB. Chọn chương, trang và phóng to ngay tại câu đang làm. Có thể đọc diễn giải khi chưa có PDF.
+- Đề cương tháng 11/2024 có 46 mục. 156 câu Word gồm 117 câu có lời giải tham khảo đủ điều kiện và 39 câu cần xác nhận. Xem [báo cáo chi tiết](COVERAGE.md) và **Theo chương → Cần xác nhận**. Đáp án được xác định trước khi chạy. Không có dịch vụ AI chấm bài.
+- Thử tìm số 8, chọn C, xem trang 8 và 10 của chương 2 rồi quay lại. Câu trả lời và trạng thái trợ giúp giữ nguyên. Kết quả đoán đúng, dùng gợi ý hoặc tự báo chưa chắc được hẹn lại. Chỉ ghi nhận đã nắm sau hai biến thể độc lập vào hai ngày khác nhau kể từ lỗi gần nhất.
+- Chọn biểu tượng hồ sơ ở góc phải để chuyển người học, xuất, nhập và xóa tiến độ. Hồ sơ là phân vùng cục bộ, không phải tài khoản bảo mật. Không xóa dữ liệu trang web trước khi sao lưu. Khi chuyển trình duyệt hoặc tên miền, nạp lại học liệu trước khi nhập tiến độ có câu Word. Báo lỗi lưu cục bộ và có thể xuất ở Sổ ôn.
+- Dữ liệu người học nằm trong localStorage theo hồ sơ và môn. Tệp PDF và JSON dùng chung giữa hồ sơ trong cùng trình duyệt và tên miền. Bản sao lưu không chứa PDF hoặc đề gốc. Xóa dữ liệu trang trong trình duyệt sẽ xóa cả học liệu và tiến độ.
+
+## Chạy trên máy
+
+Dùng Node.js 24 và npm. Chạy các lệnh tại thư mục dự án.
+
+```sh
+npm ci
+npm run dev
+npm run build
+npm test
+npm run report
+npx playwright install chromium
+npm run e2e
+```
+
+Mở địa chỉ localhost mà Vite in ra. Khi triển khai tĩnh, dùng HTTPS để đọc tệp và tạo ID phiên. Bản build nằm ở `dist`. Hai script predev và prebuild chép bộ giải mã PDF.js và giấy phép đi kèm từ thư viện đã cài. Không dùng CDN.
+
+Hai bài kiểm thử tích hợp tệp sẽ bỏ qua nếu thiếu biến môi trường `STUDY_FILES`. Có thể chỉ định Chromium bằng `CHROMIUM`. Ví dụ trên PowerShell với các tệp gốc nằm trong Downloads.
+
+```powershell
+$env:STUDY_FILES = "$HOME/Downloads"
+python scripts/verify_sources.py $env:STUDY_FILES
+npm run e2e
+```
+
+Trình kiểm tra Python 3 dùng thư viện chuẩn để đối chiếu 46 gạch đầu dòng, số thứ tự, 156 câu, 624 lựa chọn và dấu vân tay tệp. Không đưa tài liệu gốc hoặc thư mục thử nghiệm lên máy chủ. Kiểm thử giao diện cục bộ chạy trên cổng 4173.
+
+## Cập nhật nội dung và thêm môn
+
+1. Dùng `src/course.ts` làm mẫu cho cấu hình môn, mã duy nhất, phiên bản, chương, dấu vân tay PDF, các kỹ năng và các trang liên quan. Mỗi dòng kỹ năng gồm ID, trang, tên, câu dẫn, mẹo và nhóm khái niệm. Mỗi nhóm có nhãn, tình huống và lý do phân biệt. Giữ nguyên ID và thứ tự đối với nội dung đã phát hành. Khi sửa nghĩa câu hoặc phương án, cấp ID mới và liên kết nhóm tương đương.
+2. Tạo mô-đun như `src/review.ts` với dữ liệu chấm riêng và liên kết tới các câu nguyên bản qua số gốc. Mỗi bản ghi có mã, trang, kỹ năng, đáp án và lý do từng lựa chọn. Chỉ đưa câu đã đối chiếu vào bộ chấm. Ghi cảnh báo và bản hiệu chỉnh riêng. Thêm mục trùng vào danh sách nhóm. Bổ sung kiểm thử và tạo lại báo cáo.
+3. Đăng ký môn mới trong hộp chọn môn của `src/main.tsx`, truyền bộ dữ liệu môn được chọn vào giao diện và bộ gợi ý, thay các khối riêng của môn như công thức, bảng độc quyền và danh sách cặp dễ nhầm. Thay các giả định chương 2–6 trong bộ chọn chương, bài thử và trình đọc PDF khi môn mới có cấu trúc khác. Chuyển khóa lưu trữ theo mã môn và phiên bản. Hiện chỉ có một môn hoạt động.
+4. Quy tắc chấm, lập lịch 1, 3, 7 ngày và chống nộp trùng nằm ở `src/engine.ts`. Trình đọc tệp nằm ở `src/reader.tsx`. Chạy lại kiểm thử logic, giao diện và build trước khi phát hành.
+
+## Phạm vi kiểm thử
+
+Bộ kiểm thử bao gồm tính toàn vẹn bộ câu, loại câu lỗi và câu trùng, đảo phương án, hẹn ôn và mở lại kỹ năng, câu xen kẽ, hết giờ và nộp một lần. Playwright chạy trên Chromium tại 360 và 1366 px, kiểm tra khôi phục, đổi hồ sơ, câu 8 và 10, dữ kiện câu 153, hỗ trợ trước khi chọn, đánh dấu, ghi chú, nhập và xuất, năm tệp PDF và ẩn lời giải lúc thi. Chưa kiểm thử trên Safari hoặc thiết bị di động thật.

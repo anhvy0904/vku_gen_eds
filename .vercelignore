@@ -1,0 +1,11 @@
+node_modules/
+dist/
+private/
+.vercel/
+.env*
+*.docx
+*.pdf
+VKU_KTCT_du_lieu.json
+test-results/
+*.tsbuildinfo
+public/pdf-wasm/
