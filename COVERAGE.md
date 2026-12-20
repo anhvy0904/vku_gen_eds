@@ -7,7 +7,7 @@
 - C2 có 61 trang, C3 có 67 trang, C4 có 41 trang, C5 có 38 trang, C6 có 53 trang.
 - 156 câu Word từ 1 đến 106 và 111 đến 160. Không thêm 107–110. Đầu vào có 133 unreviewed, 16 suggested và 7 needs_review.
 - Sau rà soát có 135 checked, 21 needs_review, 0 suggested và 0 unreviewed. So sánh đáp án dự kiến với từng lựa chọn, đối chiếu slide và phần tóm tắt Word. Các lý do cụ thể nằm trong src/review.ts. Trang dẫn là trang liên quan, một số định nghĩa được bổ sung từ đoạn Word ghi trong lời giải.
-- Phần biên soạn có 18 bản hiệu chỉnh và 115 câu bổ sung. Tổng 133 bản ghi đã đối chiếu, 129 nhóm dùng trong cùng một đề. Các tình huống bổ sung lấy căn cứ từ những trang của kỹ năng. Đề thi loại biến thể cùng nhóm, kể cả câu Word tương ứng.
+- Phần biên soạn có 36 bản hiệu chỉnh và 115 câu bổ sung. Tổng 151 bản ghi đã đối chiếu, 142 nhóm dùng trong cùng một đề. Các tình huống bổ sung lấy căn cứ từ những trang của kỹ năng. Đề thi loại biến thể cùng nhóm, kể cả câu Word tương ứng.
 - Có thể luyện riêng cả 135 câu gốc theo thứ tự Word. Đề thi chỉ lấy tối đa 109 nhóm Word để tránh trùng. Báo cáo không đính kèm đề hay slide gốc.
 
 ## Rà lại 39 câu từng chờ xác nhận
@@ -84,37 +84,37 @@ Cột Word chỉ liệt kê câu đủ điều kiện. Câu có thể liên quan
 |---|---|---|---|---|---|---|
 | 2.01 | Sản xuất hàng hóa và tự cấp tự túc | 2, 3, 5 | 1, 2, 3, 5, 13, 36 | s2.01-0, s2.01-1 | — | — |
 | 2.02 | Điều kiện ra đời của sản xuất hàng hóa | 4, 5 | 4, 14, 15 | s2.02-0, s2.02-1 | — | Word đoạn 108–122 dùng điều kiện tách biệt kinh tế rộng hơn cách diễn đạt tư hữu ở slide 4. |
-| 2.03 | Khái niệm hàng hóa | 6, 7 | 7 | s2.03-0, s2.03-1 | 6 | — |
-| 2.04 | Hai thuộc tính của hàng hóa / Giá trị và giá trị trao đổi / Quan hệ giữa hai thuộc tính / Đo lượng giá trị / Năng suất và cường độ | 8, 9, 10, 11, 12, 13, 15, 17, 18, 19, 20, 21, 22, 23, 41, 45, 46 | 8, 9, 10, 11, 12, 17, 19, 20, 21, 22, 23, 25, 26, 32, 34, 35, 40, 46, 153 | r8, r10, r152, r153, s2.04-0, s2.04-1, s2.04-2, s2.04.exchange-0, s2.04.exchange-1, s2.04.relation-0, s2.04.relation-1, s2.04.measure-0, s2.04.measure-1, s2.04.amount-0, s2.04.amount-1 | 27, 152 | — |
+| 2.03 | Khái niệm hàng hóa | 6, 7 | 7 | r6, s2.03-0, s2.03-1 | 6 | — |
+| 2.04 | Hai thuộc tính của hàng hóa / Giá trị và giá trị trao đổi / Quan hệ giữa hai thuộc tính / Đo lượng giá trị / Năng suất và cường độ | 8, 9, 10, 11, 12, 13, 15, 17, 18, 19, 20, 21, 22, 23, 41, 45, 46 | 8, 9, 10, 11, 12, 17, 19, 20, 21, 22, 23, 25, 26, 32, 34, 35, 40, 46, 153 | r8, r10, r152, r153, r27, s2.04-0, s2.04-1, s2.04-2, s2.04.exchange-0, s2.04.exchange-1, s2.04.relation-0, s2.04.relation-1, s2.04.measure-0, s2.04.measure-1, s2.04.amount-0, s2.04.amount-1 | 27, 152 | — |
 | 2.05 | Hai mặt của lao động | 14, 15, 16, 17 | 17, 21, 24, 33, 34, 40 | s2.05-0, s2.05-1 | — | — |
 | 2.06 | Bản chất và chức năng của tiền | 24, 25, 26, 27, 28, 29 | 16, 29, 30, 31, 89, 91, 92 | s2.06-0, s2.06-1, s2.06-2 | — | — |
 | 2.07 | Dịch vụ và các quyền được trao đổi | 30, 31, 32, 33 | — | s2.07-0, s2.07-1, s2.07-2, s2.07-3 | — | — |
 | 2.08 | Đặc trưng của kinh tế thị trường | 37, 38, 39 | 141 | s2.08-0, s2.08-1 | — | — |
-| 2.09 | Các quy luật thị trường | 19, 40, 41, 42, 43, 47, 50, 54, 56 | 18, 28, 37, 38, 46, 90 | s2.09-0, s2.09-1, s2.09-2 | 70, 88 | — |
-| 3.01 | Công thức chung của tư bản | 3, 4, 6, 7, 9 | 41 | s3.01-0, s3.01-1 | 42, 106 | — |
+| 2.09 | Các quy luật thị trường | 19, 40, 41, 42, 43, 47, 50, 54, 56 | 18, 28, 37, 38, 46, 90 | r70, r88, s2.09-0, s2.09-1, s2.09-2 | 70, 88 | — |
+| 3.01 | Công thức chung của tư bản | 3, 4, 6, 7, 9 | 41 | r42, r106, s3.01-0, s3.01-1 | 42, 106 | — |
 | 3.02 | Giá trị thặng dư | 13, 17, 18, 19, 20, 22, 23, 49, 50 | 43, 48, 49, 79 | s3.02-0, s3.02-1 | — | — |
 | 3.03 | Sức lao động | 11, 12, 13, 14 | — | s3.03-0, s3.03-1 | — | Trang 11–13 cho biết điều kiện và cách sử dụng. Chưa có định nghĩa đầy đủ về thể lực và trí lực trên các trang này. |
 | 3.04 | Khi sức lao động trở thành hàng hóa | 11 | 44 | s3.04-0, s3.04-1 | — | — |
 | 3.05 | Hai thuộc tính của hàng hóa sức lao động | 12, 13, 18, 23 | 43, 45, 47 | s3.05-0, s3.05-1 | — | — |
 | 3.06 | Bản chất của tư bản | 7, 9, 10, 18, 20 | — | s3.06-0, s3.06-1 | — | — |
-| 3.07 | Phân loại tư bản | 21, 22, 23, 28, 29 | 50, 51, 52, 53, 65, 79, 96, 160 | r51, r52, r53, r160, s3.07-0, s3.07-1, s3.07-2 | 66, 97 | — |
+| 3.07 | Phân loại tư bản | 21, 22, 23, 28, 29 | 50, 51, 52, 53, 65, 79, 96, 160 | r51, r52, r53, r160, r66, r97, s3.07-0, s3.07-1, s3.07-2 | 66, 97 | — |
 | 3.08 | Tuần hoàn và chu chuyển | 25, 26, 27 | — | s3.08-0, s3.08-1 | — | — |
 | 3.09 | Tỷ suất và khối lượng giá trị thặng dư | 19, 30, 31, 33, 34, 38, 49, 50, 56 | 54, 58, 59, 83, 84, 154, 157, 158, 159 | r155, r156, r154, r157, r158, r159, s3.09-0, s3.09-1 | 155, 156 | — |
 | 3.10 | Phương pháp sản xuất giá trị thặng dư | 19, 33, 34, 37, 38, 39, 41, 42 | 55, 56, 57, 80, 81, 82, 159 | r159, s3.10-0, s3.10-1, s3.10-2 | — | — |
-| 3.11 | Tích lũy và quy mô tư bản | 44, 45, 46, 58 | 60, 61, 62, 63, 64, 93, 94, 95 | s3.11-0, s3.11-1 | 85 | Thiếu diễn giải đầy đủ về tích lũy nguyên thủy và tập trung tư bản. |
+| 3.11 | Tích lũy và quy mô tư bản | 44, 45, 46, 58 | 60, 61, 62, 63, 64, 93, 94, 95 | r85, s3.11-0, s3.11-1 | 85 | Thiếu diễn giải đầy đủ về tích lũy nguyên thủy và tập trung tư bản. |
 | 3.12 | Cạnh tranh trong ngành và giữa các ngành | 59, 60 | — | s3.12-0, s3.12-1 | — | Xem thêm C2 trang 55. Thiếu cơ chế hình thành giá trị thị trường và lợi nhuận bình quân. |
-| 3.13 | Lợi nhuận và giá trị thặng dư | 18, 23, 30, 49, 50, 52, 53, 54, 55, 56 | 39, 48, 67, 68, 76, 104, 105, 154 | r154, s3.13-0, s3.13-1 | 86, 98 | — |
+| 3.13 | Lợi nhuận và giá trị thặng dư | 18, 23, 30, 49, 50, 52, 53, 54, 55, 56 | 39, 48, 67, 68, 76, 104, 105, 154 | r154, r86, r98, s3.13-0, s3.13-1 | 86, 98 | — |
 | 3.14 | Lợi nhuận thương nghiệp | 53, 61 | 69, 99 | s3.14-0, s3.14-1 | — | — |
-| 3.15 | Tư bản cho vay | 62, 63 | — | s3.15-0, s3.15-1 | 78 | — |
-| 3.16 | Địa tô tư bản chủ nghĩa | 64, 65, 66 | 71, 72, 73, 74, 75, 100, 101, 102, 103 | s3.16-0, s3.16-1, s3.16-2 | 77, 87 | — |
+| 3.15 | Tư bản cho vay | 62, 63 | — | r78, s3.15-0, s3.15-1 | 78 | — |
+| 3.16 | Địa tô tư bản chủ nghĩa | 64, 65, 66 | 71, 72, 73, 74, 75, 100, 101, 102, 103 | r77, r87, s3.16-0, s3.16-1, s3.16-2 | 77, 87 | — |
 | 4.01 | Độc quyền và tổ chức độc quyền | 2, 3, 11, 12, 13, 14 | 111, 112, 113, 116, 124, 126 | r112, r126, s4.01-0, s4.01-1, s4.01-2, s4.01-3 | — | — |
-| 4.02 | Đặc trưng kinh tế của độc quyền | 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 29, 30, 33 | 112, 114, 115, 118, 119, 120, 121, 122, 123, 126, 127 | r112, r126, s4.02-0, s4.02-1, s4.02-2 | 117 | — |
+| 4.02 | Đặc trưng kinh tế của độc quyền | 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 29, 30, 33 | 112, 114, 115, 118, 119, 120, 121, 122, 123, 126, 127 | r112, r126, r117, s4.02-0, s4.02-1, s4.02-2 | 117 | — |
 | 4.03 | Độc quyền nhà nước | 2, 4, 5, 6, 7, 25, 28 | 125 | s4.03-0, s4.03-1 | — | — |
 | 4.04 | Đặc trưng của độc quyền nhà nước | 25, 26, 27, 28 | — | s4.04-0, s4.04-1, s4.04-2 | — | — |
 | 4.05 | Tác động của độc quyền | 8, 9, 10 | — | s4.05-0, s4.05-1 | — | — |
 | 5.01 | Các mô hình kinh tế qua các kỳ Đại hội | — | — | — | — | Chưa có bảng tên mô hình theo từng kỳ Đại hội từ 1954. Cần bổ sung nguồn trước khi chấm. |
 | 5.02 | Kinh tế thị trường định hướng XHCN | 3, 4, 8 | 128, 129, 140 | s5.02-0, s5.02-1 | — | — |
-| 5.03 | Vì sao phát triển mô hình này? | 5, 6, 7 | 143 | s5.03-0, s5.03-1, s5.03-2 | 142 | — |
+| 5.03 | Vì sao phát triển mô hình này? | 5, 6, 7 | 143 | r142, s5.03-0, s5.03-1, s5.03-2 | 142 | — |
 | 5.04 | Vai trò các thành phần kinh tế | 8, 9, 10, 11, 12, 13, 14, 17 | 129, 130, 131, 132, 133, 134, 144 | r131, r132, s5.04-0, s5.04-1 | — | — |
 | 5.05 | Lợi ích kinh tế | 25, 26, 27, 28 | 137, 138, 139 | s5.05-0, s5.05-1 | — | — |
 | 5.06 | Thể chế và thể chế kinh tế | 15, 16, 17 | 135, 136 | s5.06-0, s5.06-1 | — | — |
@@ -125,13 +125,41 @@ Cột Word chỉ liệt kê câu đủ điều kiện. Câu có thể liên quan
 | 6.04 | Tính tất yếu của công nghiệp hóa | 36, 37 | — | s6.04-0, s6.04-1 | — | — |
 | 6.05 | Nội dung công nghiệp hóa ở Việt Nam | 38, 39 | — | s6.05-0, s6.05-1 | — | — |
 | 6.06 | Hội nhập kinh tế quốc tế | 40, 42 | — | s6.06-0, s6.06-1 | — | — |
-| 6.07 | Các mốc và cam kết hội nhập | 48, 49 | 148, 150 | s6.07-0, s6.07-1 | 151 | Trang 48–49 nói về cam kết, thiếu chuỗi năm gia nhập ASEAN, AFTA, ASEM, APEC và WTO. Mốc 2014 nói về lộ trình thuế quan. |
-| 6.08 | Vì sao cần hội nhập? | 41, 42, 46, 51 | 146, 149 | s6.08-0, s6.08-1 | 147 | — |
+| 6.07 | Các mốc và cam kết hội nhập | 48, 49 | 148, 150 | r151, s6.07-0, s6.07-1 | 151 | Trang 48–49 nói về cam kết, thiếu chuỗi năm gia nhập ASEAN, AFTA, ASEM, APEC và WTO. Mốc 2014 nói về lộ trình thuế quan. |
+| 6.08 | Vì sao cần hội nhập? | 41, 42, 46, 51 | 146, 149 | r147, s6.08-0, s6.08-1 | 147 | — |
 | 6.09 | Tác động của hội nhập với Việt Nam | 43, 44, 45 | — | s6.09-0, s6.09-1 | — | — |
 
 ## Các nhóm gần nghĩa hoặc trùng
 
 2/36, 3/13, 8/32, 17/40, 20/35, 31/89, 37/90, 39/68/104, 42/106, 52/65/96, 53/66/97, 55/80, 56/81, 57/82, 58/83, 59/84, 60/85, 61/93, 62/94, 63/95, 67/86/98, 69/99, 71/100, 73/101, 74/102, 75/103, 76/105, 77/87, 114/120. Các khóa được xét riêng cho từng số.
+
+## 21 câu hiệu chỉnh
+
+Bản gốc vẫn tách khỏi chấm điểm. Các đáp án dưới đây chỉ áp dụng cho đề đã sửa, theo thứ tự trước khi đảo. Các câu 152, 155 và 156 đã có bản sửa, được kiểm tra lại và dùng một lần. Đường dẫn mở trang slide liên quan.
+
+| Số Word | Câu đã sửa | Đáp án | Slide và căn cứ |
+|---|---|---|---|
+| 6 | Theo định nghĩa kinh tế chính trị, sản phẩm nào là hàng hóa? | C. Sản phẩm của lao động thỏa mãn nhu cầu của con người thông qua trao đổi, mua bán | [C2 tr. 6](https://vku-gen-eds.vercel.app/?slide=2-6) · C2 trang 6 nêu ba yếu tố gồm sản phẩm của lao động, có khả năng đáp ứng nhu cầu và đến với người dùng qua trao đổi. |
+| 27 | Trong cùng một ngành, khi so sánh hai xưởng làm cùng loại sản phẩm, chỉ tiêu nào đo trực tiếp năng suất lao động? | A. Số sản phẩm đạt chuẩn trên một giờ công | [C2 tr. 20](https://vku-gen-eds.vercel.app/?slide=2-20) · C2 trang 20 đo năng suất bằng sản lượng trong một đơn vị thời gian hoặc thời gian lao động cho một đơn vị sản phẩm. |
+| 42 | Trong lưu thông hàng hóa giản đơn, người thợ bán giày lấy tiền rồi mua gạo để ăn. Công thức nào mô tả hai giao dịch này? | B. H – T – H | [C3 tr. 3](https://vku-gen-eds.vercel.app/?slide=3-3), [C3 tr. 4](https://vku-gen-eds.vercel.app/?slide=3-4) · C3 trang 3 mô tả bán để mua. Giày đổi lấy tiền rồi tiền đổi lấy gạo. |
+| 66 | Xét cách chuyển giá trị vào sản phẩm, tư bản lưu động có đặc điểm nào? | D. Chuyển toàn bộ giá trị một lần khi kết thúc từng quá trình sản xuất | [C3 tr. 29](https://vku-gen-eds.vercel.app/?slide=3-29), [C3 tr. 28](https://vku-gen-eds.vercel.app/?slide=3-28) · C3 trang 29 xác định cả mức chuyển và số lần chuyển. Chỉ nói chuyển nhanh là chưa đủ. |
+| 70 | Theo quy luật giá trị, khi cung và cầu thay đổi, đại lượng nào dao động quanh giá trị hàng hóa? | A. Giá cả thị trường của hàng hóa | [C2 tr. 42](https://vku-gen-eds.vercel.app/?slide=2-42) · C2 trang 42 cho thấy giá cả có thể cao hơn, thấp hơn hoặc bằng giá trị tùy quan hệ cung cầu. |
+| 77 | Hai thửa ruộng được đầu tư như nhau. Một thửa có đất màu mỡ hơn từ tự nhiên. Khoản địa tô tăng thêm do lợi thế này thuộc loại nào? | C. Địa tô chênh lệch I | [C3 tr. 66](https://vku-gen-eds.vercel.app/?slide=3-66) · C3 trang 66 gắn địa tô chênh lệch I với ưu thế tự nhiên sẵn có của đất. |
+| 78 | Chủ một khoản tiền nhường quyền sử dụng khoản tiền ấy cho người khác trong một thời hạn để nhận lợi tức. Đây là loại tư bản nào? | B. Tư bản cho vay | [C3 tr. 62](https://vku-gen-eds.vercel.app/?slide=3-62), [C3 tr. 63](https://vku-gen-eds.vercel.app/?slide=3-63) · Theo C3 trang 62–63, người cho vay giữ quyền sở hữu và tạm chuyển quyền sử dụng để nhận lợi tức. |
+| 85 | Trong phân tích tích lũy tư bản, khi nào cấu tạo giá trị c/v được gọi là cấu tạo hữu cơ của tư bản? | B. Khi tỷ lệ này do cấu tạo kỹ thuật quyết định và phản ánh sự thay đổi của cấu tạo kỹ thuật | [C3 tr. 46](https://vku-gen-eds.vercel.app/?slide=3-46), [C3 tr. 58](https://vku-gen-eds.vercel.app/?slide=3-58) · C3 trang 46 nêu xu hướng tăng cấu tạo hữu cơ. Giáo trình mục 4.4.2.1 làm rõ mối liên hệ giữa tỷ lệ c/v và cấu tạo kỹ thuật. [Nguồn bổ sung](https://iuv.edu.vn/cms/plugin_upload/preview/news/1468/1111/gt-kinh-te-chinh-tri-m-l-bo-gddt.pdf#page=62) |
+| 86 | Gọi c là giá trị tư liệu sản xuất đã tiêu dùng, v là tư bản khả biến và m là giá trị thặng dư. Chi phí sản xuất tư bản chủ nghĩa k được tính thế nào? | D. k = c + v | [C3 tr. 50](https://vku-gen-eds.vercel.app/?slide=3-50) · Theo C3 trang 50, chi phí k bù lại c và v. Phần m nằm ngoài chi phí. |
+| 87 | Một chủ đất cho thuê thửa ruộng đã được cải tạo bằng đầu tư thâm canh. Phần địa tô tăng thêm do chính khoản đầu tư đó thuộc loại nào? | A. Địa tô chênh lệch II | [C3 tr. 66](https://vku-gen-eds.vercel.app/?slide=3-66) · C3 trang 66 gắn phần chênh lệch do đầu tư thâm canh làm đất tốt hơn với địa tô chênh lệch II. |
+| 88 | Theo quy luật giá trị, giá cả thị trường của hàng hóa dao động quanh đại lượng nào? | C. Giá trị của hàng hóa | [C2 tr. 42](https://vku-gen-eds.vercel.app/?slide=2-42) · C2 trang 42 xác định giá trị hàng hóa là cơ sở để giá cả thị trường dao động quanh nó. |
+| 97 | Một xưởng may dùng hết vải trong một đợt sản xuất, còn máy may được dùng qua nhiều đợt. Vì sao phần vốn mua vải là tư bản lưu động? | D. Vì toàn bộ giá trị vải đã dùng chuyển vào lô sản phẩm trong đợt đó | [C3 tr. 29](https://vku-gen-eds.vercel.app/?slide=3-29), [C3 tr. 28](https://vku-gen-eds.vercel.app/?slide=3-28) · C3 trang 28–29 phân biệt hai bộ phận theo cách chuyển giá trị. Vải thuộc phần lưu động dù là tư bản bất biến. |
+| 98 | Theo khái niệm chi phí sản xuất tư bản chủ nghĩa, hai khoản nào được bù đắp trong k? | A. Giá cả tư liệu sản xuất đã tiêu dùng và giá cả sức lao động đã sử dụng | [C3 tr. 52](https://vku-gen-eds.vercel.app/?slide=3-52), [C3 tr. 50](https://vku-gen-eds.vercel.app/?slide=3-50) · C3 trang 52 xác định hai khoản được bù đắp. Với máy móc dùng nhiều kỳ, chỉ tính phần giá trị đã chuyển trong kỳ. |
+| 106 | Nhà tư bản ứng một số tiền để mua hàng rồi bán hàng, thu về số tiền lớn hơn ban đầu. Công thức chung của tư bản là gì? | C. T – H – T′, với T′ lớn hơn T | [C3 tr. 4](https://vku-gen-eds.vercel.app/?slide=3-4), [C3 tr. 3](https://vku-gen-eds.vercel.app/?slide=3-3) · C3 trang 4 biểu diễn tiền ứng trước vận động qua hàng hóa và trở về với lượng lớn hơn. |
+| 117 | Theo cách phân loại trong sơ đồ xuất khẩu tư bản ở chương 4, hai hình thức xuất khẩu tư bản là gì? | B. Xuất khẩu tư bản trực tiếp và xuất khẩu tư bản gián tiếp | [C4 tr. 19](https://vku-gen-eds.vercel.app/?slide=4-19), [C4 tr. 20](https://vku-gen-eds.vercel.app/?slide=4-20) · C4 trang 19 chia thành trực tiếp và gián tiếp. Không thể dùng ODA thay cho toàn bộ hình thức gián tiếp. |
+| 142 | Theo chương 5, vì sao phát triển kinh tế thị trường định hướng xã hội chủ nghĩa là một lựa chọn phù hợp với Việt Nam? | D. Vì mô hình này phù hợp với xu hướng phát triển khách quan và có ưu thế thúc đẩy phát triển ở Việt Nam | [C5 tr. 5](https://vku-gen-eds.vercel.app/?slide=5-5), [C5 tr. 6](https://vku-gen-eds.vercel.app/?slide=5-6) · C5 trang 5–6 nêu sự phù hợp với xu hướng khách quan và ưu thế thúc đẩy phát triển. Đề không khẳng định một mô hình luôn hiệu quả trong mọi hoàn cảnh. |
+| 147 | Trong quá trình hội nhập kinh tế quốc tế của Việt Nam, lực lượng nào được Nghị quyết 11-NQ/TW năm 2017 xác định cần phát huy vai trò nòng cốt, đi đầu? | B. Doanh nghiệp và đội ngũ doanh nhân Việt Nam | [C6 tr. 51](https://vku-gen-eds.vercel.app/?slide=6-51), [C6 tr. 46](https://vku-gen-eds.vercel.app/?slide=6-46) · C6 trang 51 nêu việc hỗ trợ doanh nghiệp. Nghị quyết 11-NQ/TW trang 6 xác định rõ cả doanh nghiệp và đội ngũ doanh nhân Việt Nam. [Nguồn bổ sung](https://dangbo.vnua.edu.vn/wp-content/uploads/2023/06/11-NQBCHTW-T6_2017.pdf#page=6) |
+| 151 | Trong các cam kết thương mại khu vực, AFTA là tên viết tắt của khu vực nào? | B. Khu vực thương mại tự do ASEAN | [C6 tr. 48](https://vku-gen-eds.vercel.app/?slide=6-48), [C6 tr. 49](https://vku-gen-eds.vercel.app/?slide=6-49) · Hiệp định CEPT dùng AFTA cho ASEAN Free Trade Area. C6 trang 48–49 nêu bối cảnh cam kết ASEAN và các hiệp định thương mại tự do. [Nguồn bổ sung](https://asean.org/wp-content/uploads/2021/02/AFTA.pdf) |
+| 152 | 8 giờ làm được 16 sản phẩm trị giá tổng cộng 80 USD. Năng suất xã hội gấp đôi, giữ nguyên thời gian và cường độ. Tổng và giá trị đơn vị là bao nhiêu? | B. 80 và 2,5 USD | [C2 tr. 22](https://vku-gen-eds.vercel.app/?slide=2-22) · Chia tổng cũ cho sản lượng mới. |
+| 155 | 100 người, mỗi người có sức lao động trị giá 250 USD/tháng. Tháng này m′ = 300%, toàn bộ c = 250.000 USD chuyển vào 12.500 sản phẩm. Mỗi sản phẩm trị giá bao nhiêu? | C. 28 USD | [C3 tr. 30](https://vku-gen-eds.vercel.app/?slide=3-30), [C3 tr. 31](https://vku-gen-eds.vercel.app/?slide=3-31), [C3 tr. 49](https://vku-gen-eds.vercel.app/?slide=3-49) · Chia cả c, V và M cho sản lượng. |
+| 156 | Xưởng thuê 100 người, mỗi người có giá trị sức lao động 250 USD/tháng. Tỷ suất m′ = 300%. Xưởng thu bao nhiêu giá trị thặng dư trong tháng? | B. 75.000 USD | [C3 tr. 30](https://vku-gen-eds.vercel.app/?slide=3-30), [C3 tr. 31](https://vku-gen-eds.vercel.app/?slide=3-31), [C3 tr. 49](https://vku-gen-eds.vercel.app/?slide=3-49) · 300% tương ứng hệ số 3. |
 
 ## Cần người dạy xác nhận
 

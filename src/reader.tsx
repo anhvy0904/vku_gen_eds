@@ -62,12 +62,12 @@ export function Dialog({
   title,
   close,
   children,
-  side = false,
+  slidePopup = false,
 }: {
   title: string;
   close: () => void;
   children: ReactNode;
-  side?: boolean;
+  slidePopup?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
@@ -78,7 +78,7 @@ export function Dialog({
   return (
     <dialog
       aria-label={title}
-      className={side ? "side" : ""}
+      className={slidePopup ? "slide-popup" : ""}
       ref={ref}
       onCancel={close}
       onClick={(e) => {
@@ -187,7 +187,7 @@ export function Reader({
     : msg.startsWith("Không");
   const busy = sharedSlides ? image.src !== src : !!msg && !failed;
   return (
-    <Dialog title={"Chương " + c + " · Trang " + p} close={close} side>
+    <Dialog title={"Chương " + c + " · Trang " + p} close={close} slidePopup>
       <small>{title}</small>
       <div ref={scroller} className="slide-frame" aria-busy={busy}>
         {sharedSlides ? (
@@ -282,12 +282,7 @@ export function Reader({
           Thử lại
         </button>
       )}
-      {p === source.page && (
-        <div className="callout">
-          <b>Ghi nhớ</b>
-          <p>{source.summary}</p>
-        </div>
-      )}
+
       {!sharedSlides && (
         <>
           <small>{name}</small>
@@ -301,9 +296,17 @@ export function Reader({
           />
         </>
       )}
-      <button className="primary" onClick={close}>
-        Quay lại
-      </button>
+      <div className="slide-footer">
+        {p === source.page && (
+          <details className="slide-note">
+            <summary>Ghi nhớ</summary>
+            <p>{source.summary}</p>
+          </details>
+        )}
+        <button className="primary" onClick={close}>
+          Quay lại
+        </button>
+      </div>
     </Dialog>
   );
 }

@@ -379,6 +379,13 @@ export const wordBank = (data: Original[]) =>
         ]
       : [];
   });
+const correctionPages: Record<number, number[]> = {
+  66: [29, 28],
+  97: [29, 28],
+  98: [52, 50],
+  106: [4, 3],
+  147: [51, 46],
+};
 const revised: Q[] = [];
 function adapt(
   n: number,
@@ -388,11 +395,12 @@ function adapt(
   reasons: string[],
   context?: string,
 ) {
-  const r = reviews.find((r) => r.number === n)!;
+  const { reason: originalReason, ...r } = reviews.find((r) => r.number === n)!;
   const map = (a: string[]) =>
     Object.fromEntries(a.map((v, i) => [letters[i], v]));
   revised.push({
     ...r,
+    pages: correctionPages[n] ?? r.pages,
     status: "checked",
     id: "r" + n,
     stem,
@@ -643,6 +651,303 @@ adapt(
     "Đây là toàn bộ tư bản.",
   ],
 );
+adapt(
+  6,
+  "Theo định nghĩa kinh tế chính trị, sản phẩm nào là hàng hóa?",
+  [
+    "Mọi vật có ích sẵn có trong tự nhiên",
+    "Mọi sản phẩm được làm ra để người sản xuất tự dùng",
+    "Sản phẩm của lao động thỏa mãn nhu cầu của con người thông qua trao đổi, mua bán",
+    "Mọi vật hữu hình có thể cất giữ",
+  ],
+  "C",
+  [
+    "Có ích chưa đủ, ví dụ không khí tự nhiên.",
+    "Sản phẩm tự dùng không đi qua trao đổi.",
+    "C2 trang 6 nêu ba yếu tố gồm sản phẩm của lao động, có khả năng đáp ứng nhu cầu và đến với người dùng qua trao đổi.",
+    "Hàng hóa có thể tồn tại dưới dạng dịch vụ.",
+  ],
+);
+adapt(
+  27,
+  "Trong cùng một ngành, khi so sánh hai xưởng làm cùng loại sản phẩm, chỉ tiêu nào đo trực tiếp năng suất lao động?",
+  [
+    "Số sản phẩm đạt chuẩn trên một giờ công",
+    "Tổng số giờ làm thêm trong tháng",
+    "Giá bán bình quân mỗi sản phẩm",
+    "Doanh thu của xưởng trong tháng",
+  ],
+  "A",
+  [
+    "C2 trang 20 đo năng suất bằng sản lượng trong một đơn vị thời gian hoặc thời gian lao động cho một đơn vị sản phẩm.",
+    "Làm thêm kéo dài thời gian, chưa cho biết sản lượng mỗi giờ.",
+    "Giá bán thay đổi theo thị trường.",
+    "Doanh thu còn phụ thuộc giá bán và quy mô xưởng.",
+  ],
+);
+adapt(
+  42,
+  "Trong lưu thông hàng hóa giản đơn, người thợ bán giày lấy tiền rồi mua gạo để ăn. Công thức nào mô tả hai giao dịch này?",
+  ["T – H – T′", "H – T – H", "T – H – T", "H – H"],
+  "B",
+  [
+    "Vòng này bắt đầu bằng tiền và kết thúc bằng số tiền lớn hơn.",
+    "C3 trang 3 mô tả bán để mua. Giày đổi lấy tiền rồi tiền đổi lấy gạo.",
+    "Thợ bắt đầu bằng hàng và kết thúc bằng hàng.",
+    "Đổi trực tiếp bỏ qua khâu sử dụng tiền.",
+  ],
+);
+adapt(
+  66,
+  "Xét cách chuyển giá trị vào sản phẩm, tư bản lưu động có đặc điểm nào?",
+  [
+    "Chuyển từng phần theo hao mòn qua nhiều chu kỳ",
+    "Chỉ chuyển giá trị khi bán được sản phẩm",
+    "Giữ nguyên toàn bộ giá trị trong tư liệu lao động sau mỗi chu kỳ",
+    "Chuyển toàn bộ giá trị một lần khi kết thúc từng quá trình sản xuất",
+  ],
+  "D",
+  [
+    "Đây là đặc điểm của tư bản cố định.",
+    "Bán hàng thuộc lưu thông, đề hỏi quá trình sản xuất.",
+    "Phần lưu động phải được bù lại sau mỗi chu kỳ.",
+    "C3 trang 29 xác định cả mức chuyển và số lần chuyển. Chỉ nói chuyển nhanh là chưa đủ.",
+  ],
+);
+adapt(
+  70,
+  "Theo quy luật giá trị, khi cung và cầu thay đổi, đại lượng nào dao động quanh giá trị hàng hóa?",
+  [
+    "Giá cả thị trường của hàng hóa",
+    "Giá trị sử dụng của hàng hóa",
+    "Thời gian lao động cá biệt",
+    "Số lượng sản phẩm tiêu thụ",
+  ],
+  "A",
+  [
+    "C2 trang 42 cho thấy giá cả có thể cao hơn, thấp hơn hoặc bằng giá trị tùy quan hệ cung cầu.",
+    "Giá trị sử dụng biểu hiện công dụng của vật.",
+    "Đây là thời gian sản xuất của một chủ thể cụ thể.",
+    "Số lượng tiêu thụ không phải đại lượng tiền tệ được so với giá trị.",
+  ],
+);
+adapt(
+  77,
+  "Hai thửa ruộng được đầu tư như nhau. Một thửa có đất màu mỡ hơn từ tự nhiên. Khoản địa tô tăng thêm do lợi thế này thuộc loại nào?",
+  [
+    "Địa tô tuyệt đối",
+    "Địa tô chênh lệch II",
+    "Địa tô chênh lệch I",
+    "Lợi tức cho vay",
+  ],
+  "C",
+  [
+    "Địa tô tuyệt đối phát sinh cả trên đất không có lợi thế tự nhiên.",
+    "Loại II gắn với đầu tư thâm canh.",
+    "C3 trang 66 gắn địa tô chênh lệch I với ưu thế tự nhiên sẵn có của đất.",
+    "Lợi tức là thu nhập từ việc cho vay tư bản.",
+  ],
+);
+adapt(
+  78,
+  "Chủ một khoản tiền nhường quyền sử dụng khoản tiền ấy cho người khác trong một thời hạn để nhận lợi tức. Đây là loại tư bản nào?",
+  [
+    "Tư bản cố định",
+    "Tư bản cho vay",
+    "Tư bản khả biến",
+    "Tư bản thương nghiệp",
+  ],
+  "B",
+  [
+    "Tư bản cố định được nhận biết qua cách chuyển giá trị của tư liệu lao động.",
+    "Theo C3 trang 62–63, người cho vay giữ quyền sở hữu và tạm chuyển quyền sử dụng để nhận lợi tức.",
+    "Tư bản khả biến được ứng ra để mua sức lao động.",
+    "Tư bản thương nghiệp chuyên thực hiện việc mua bán hàng hóa.",
+  ],
+);
+adapt(
+  85,
+  "Trong phân tích tích lũy tư bản, khi nào cấu tạo giá trị c/v được gọi là cấu tạo hữu cơ của tư bản?",
+  [
+    "Khi c bằng v",
+    "Khi tỷ lệ này do cấu tạo kỹ thuật quyết định và phản ánh sự thay đổi của cấu tạo kỹ thuật",
+    "Khi tỷ lệ này bằng tỷ suất giá trị thặng dư",
+    "Khi toàn bộ tư bản bất biến là tư bản cố định",
+  ],
+  "B",
+  [
+    "Cấu tạo hữu cơ có thể có nhiều trị số khác nhau.",
+    "C3 trang 46 nêu xu hướng tăng cấu tạo hữu cơ. Giáo trình mục 4.4.2.1 làm rõ mối liên hệ giữa tỷ lệ c/v và cấu tạo kỹ thuật.",
+    "Tỷ suất giá trị thặng dư được tính từ m và v.",
+    "Tư bản bất biến còn có thể bao gồm nguyên liệu. Cách chu chuyển không định nghĩa cấu tạo hữu cơ.",
+  ],
+);
+adapt(
+  86,
+  "Gọi c là giá trị tư liệu sản xuất đã tiêu dùng, v là tư bản khả biến và m là giá trị thặng dư. Chi phí sản xuất tư bản chủ nghĩa k được tính thế nào?",
+  ["k = c + m", "k = c + v + m", "k = v + m", "k = c + v"],
+  "D",
+  [
+    "Biểu thức này bỏ sót v và cộng cả giá trị thặng dư.",
+    "Đây là toàn bộ giá trị hàng hóa W.",
+    "Đây là giá trị mới do lao động sống tạo ra.",
+    "Theo C3 trang 50, chi phí k bù lại c và v. Phần m nằm ngoài chi phí.",
+  ],
+);
+adapt(
+  87,
+  "Một chủ đất cho thuê thửa ruộng đã được cải tạo bằng đầu tư thâm canh. Phần địa tô tăng thêm do chính khoản đầu tư đó thuộc loại nào?",
+  [
+    "Địa tô chênh lệch II",
+    "Địa tô chênh lệch I",
+    "Địa tô tuyệt đối",
+    "Lợi nhuận bình quân",
+  ],
+  "A",
+  [
+    "C3 trang 66 gắn phần chênh lệch do đầu tư thâm canh làm đất tốt hơn với địa tô chênh lệch II.",
+    "Loại I gắn với điều kiện tự nhiên thuận lợi sẵn có.",
+    "Địa tô tuyệt đối gắn với độc quyền tư hữu ruộng đất, kể cả khi chưa cải tạo đất.",
+    "Lợi nhuận bình quân thuộc về nhà tư bản kinh doanh, đề hỏi khoản địa tô tăng thêm của chủ đất.",
+  ],
+);
+adapt(
+  88,
+  "Theo quy luật giá trị, giá cả thị trường của hàng hóa dao động quanh đại lượng nào?",
+  [
+    "Giá trị sử dụng của hàng hóa",
+    "Chi phí cá biệt của người bán",
+    "Giá trị của hàng hóa",
+    "Mức giá niêm yết đầu kỳ",
+  ],
+  "C",
+  [
+    "Công dụng không phải trục vận động của giá cả.",
+    "Mỗi người sản xuất có thể có một mức chi phí khác nhau.",
+    "C2 trang 42 xác định giá trị hàng hóa là cơ sở để giá cả thị trường dao động quanh nó.",
+    "Giá niêm yết là quyết định tại một thời điểm của người bán.",
+  ],
+);
+adapt(
+  97,
+  "Một xưởng may dùng hết vải trong một đợt sản xuất, còn máy may được dùng qua nhiều đợt. Vì sao phần vốn mua vải là tư bản lưu động?",
+  [
+    "Vì vải được mua rẻ hơn máy may",
+    "Vì vải có thể lưu kho trước khi đưa vào sản xuất",
+    "Vì giá trị của vải chuyển dần theo hao mòn của máy",
+    "Vì toàn bộ giá trị vải đã dùng chuyển vào lô sản phẩm trong đợt đó",
+  ],
+  "D",
+  [
+    "Giá mua không quyết định cách chu chuyển.",
+    "Thời gian lưu kho không quyết định cách chuyển giá trị.",
+    "Máy may chuyển giá trị theo hao mòn, vải được tiêu dùng hết trong một đợt.",
+    "C3 trang 28–29 phân biệt hai bộ phận theo cách chuyển giá trị. Vải thuộc phần lưu động dù là tư bản bất biến.",
+  ],
+);
+adapt(
+  98,
+  "Theo khái niệm chi phí sản xuất tư bản chủ nghĩa, hai khoản nào được bù đắp trong k?",
+  [
+    "Giá cả tư liệu sản xuất đã tiêu dùng và giá cả sức lao động đã sử dụng",
+    "Giá cả toàn bộ máy móc còn lại trong kho và lợi nhuận dự kiến",
+    "Giá cả sức lao động và giá trị thặng dư",
+    "Giá trị nguyên liệu đã dùng và giá trị thặng dư",
+  ],
+  "A",
+  [
+    "C3 trang 52 xác định hai khoản được bù đắp. Với máy móc dùng nhiều kỳ, chỉ tính phần giá trị đã chuyển trong kỳ.",
+    "Tài sản chưa dùng và lợi nhuận dự kiến không phải hai khoản cấu thành k.",
+    "Thiếu phần tư liệu sản xuất đã tiêu dùng và lại tính cả m.",
+    "Thiếu chi phí sức lao động, còn m nằm ngoài k.",
+  ],
+);
+adapt(
+  106,
+  "Nhà tư bản ứng một số tiền để mua hàng rồi bán hàng, thu về số tiền lớn hơn ban đầu. Công thức chung của tư bản là gì?",
+  ["H – T – H", "T – H – T", "T – H – T′, với T′ lớn hơn T", "H – H"],
+  "C",
+  [
+    "Lưu thông giản đơn bắt đầu và kết thúc bằng hàng.",
+    "Số tiền cuối bằng số tiền đầu, chưa có phần tăng thêm.",
+    "C3 trang 4 biểu diễn tiền ứng trước vận động qua hàng hóa và trở về với lượng lớn hơn.",
+    "Đổi hàng trực tiếp không thể hiện sự tăng lên của tiền ứng trước.",
+  ],
+);
+adapt(
+  117,
+  "Theo cách phân loại trong sơ đồ xuất khẩu tư bản ở chương 4, hai hình thức xuất khẩu tư bản là gì?",
+  [
+    "Xuất khẩu hàng hóa và nhập khẩu hàng hóa",
+    "Xuất khẩu tư bản trực tiếp và xuất khẩu tư bản gián tiếp",
+    "Xuất khẩu hàng tiêu dùng và xuất khẩu máy móc",
+    "Xuất khẩu tư bản vì mục tiêu kinh tế và vì mục tiêu chính trị",
+  ],
+  "B",
+  [
+    "Đây là hai chiều của thương mại hàng hóa.",
+    "C4 trang 19 chia thành trực tiếp và gián tiếp. Không thể dùng ODA thay cho toàn bộ hình thức gián tiếp.",
+    "Đây là cách chia theo loại hàng hóa.",
+    "Kinh tế và chính trị là các mục tiêu trong sơ đồ trang 20.",
+  ],
+);
+adapt(
+  142,
+  "Theo chương 5, vì sao phát triển kinh tế thị trường định hướng xã hội chủ nghĩa là một lựa chọn phù hợp với Việt Nam?",
+  [
+    "Vì mô hình này loại bỏ mọi rủi ro khủng hoảng",
+    "Vì mô hình này cho phép tách nền kinh tế khỏi thị trường thế giới",
+    "Vì mô hình này thay thế các quy luật thị trường bằng mệnh lệnh hành chính",
+    "Vì mô hình này phù hợp với xu hướng phát triển khách quan và có ưu thế thúc đẩy phát triển ở Việt Nam",
+  ],
+  "D",
+  [
+    "Lựa chọn mô hình không bảo đảm loại bỏ mọi rủi ro.",
+    "C5 trang 5 đặt lựa chọn của Việt Nam trong bối cảnh thế giới.",
+    "Nền kinh tế vẫn vận hành theo quy luật thị trường.",
+    "C5 trang 5–6 nêu sự phù hợp với xu hướng khách quan và ưu thế thúc đẩy phát triển. Đề không khẳng định một mô hình luôn hiệu quả trong mọi hoàn cảnh.",
+  ],
+);
+adapt(
+  147,
+  "Trong quá trình hội nhập kinh tế quốc tế của Việt Nam, lực lượng nào được Nghị quyết 11-NQ/TW năm 2017 xác định cần phát huy vai trò nòng cốt, đi đầu?",
+  [
+    "Các cơ quan hành chính và đơn vị sự nghiệp",
+    "Doanh nghiệp và đội ngũ doanh nhân Việt Nam",
+    "Các công ty đa quốc gia và các tổ chức quốc tế",
+    "Các hiệp hội người tiêu dùng và cơ quan ngoại giao",
+  ],
+  "B",
+  [
+    "C6 trang 46 nêu Nhà nước là một chủ thể quan trọng nhưng không phải chủ thể duy nhất.",
+    "C6 trang 51 nêu việc hỗ trợ doanh nghiệp. Nghị quyết 11-NQ/TW trang 6 xác định rõ cả doanh nghiệp và đội ngũ doanh nhân Việt Nam.",
+    "Đây là các chủ thể có thể tham gia hợp tác, không phải cặp chủ thể nêu trong nghị quyết.",
+    "Hai nhóm này không phải lực lượng được nêu ở nội dung đang xét.",
+  ],
+);
+adapt(
+  151,
+  "Trong các cam kết thương mại khu vực, AFTA là tên viết tắt của khu vực nào?",
+  [
+    "Khu vực thương mại tự do châu Á – Thái Bình Dương",
+    "Khu vực thương mại tự do ASEAN",
+    "Khu vực thương mại tự do Bắc Mỹ",
+    "Khu vực thương mại tự do châu Âu",
+  ],
+  "B",
+  [
+    "Phạm vi châu Á – Thái Bình Dương rộng hơn ASEAN.",
+    "Hiệp định CEPT dùng AFTA cho ASEAN Free Trade Area. C6 trang 48–49 nêu bối cảnh cam kết ASEAN và các hiệp định thương mại tự do.",
+    "Khu vực Bắc Mỹ không thuộc ASEAN.",
+    "Đây là một khu vực địa lý khác.",
+  ],
+);
+
+export const corrections = [...revised].sort((a, b) => a.number! - b.number!);
+export const issueCorrections = corrections.filter((q) =>
+  issues.some((r) => r.number === q.number),
+);
+
 const equivalent: Record<string, number> = {
   "s5.04-0": 131,
   "s5.04-1": 132,

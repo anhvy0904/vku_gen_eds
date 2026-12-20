@@ -3,6 +3,7 @@ import { topics, gaps, skills, chapters } from "../src/course";
 import {
   reviews,
   issues,
+  issueCorrections,
   base,
   duplicates,
   references,
@@ -130,6 +131,47 @@ const lines = [
   "",
   duplicates.map((g) => g.join("/")).join(", ") +
     ". Các khóa được xét riêng cho từng số.",
+  "",
+  "## 21 câu hiệu chỉnh",
+  "",
+  "Bản gốc vẫn tách khỏi chấm điểm. Các đáp án dưới đây chỉ áp dụng cho đề đã sửa, theo thứ tự trước khi đảo. Các câu 152, 155 và 156 đã có bản sửa, được kiểm tra lại và dùng một lần. Đường dẫn mở trang slide liên quan.",
+  "",
+  "| Số Word | Câu đã sửa | Đáp án | Slide và căn cứ |",
+  "|---|---|---|---|",
+  ...issueCorrections.map((q) => {
+    const ref = references[q.number!];
+    const pages = q.pages
+      .map(
+        (n) =>
+          "[C" +
+          q.skill[0] +
+          " tr. " +
+          n +
+          "](https://vku-gen-eds.vercel.app/?slide=" +
+          q.skill[0] +
+          "-" +
+          n +
+          ")",
+      )
+      .join(", ");
+    return (
+      "| " +
+      q.number +
+      " | " +
+      (q.context ? q.context + " " : "") +
+      q.stem +
+      " | " +
+      q.answer +
+      ". " +
+      q.choices[q.answer] +
+      " | " +
+      pages +
+      " · " +
+      q.why[q.answer] +
+      (ref ? " [Nguồn bổ sung](" + ref[1] + ")" : "") +
+      " |"
+    );
+  }),
   "",
   "## Cần người dạy xác nhận",
   "",

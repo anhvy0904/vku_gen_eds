@@ -751,14 +751,6 @@ dialog::backdrop {
 body:has(dialog[open]) {
   overflow: hidden;
 }
-.side {
-  width: min(720px, 100vw);
-  margin: 0 0 0 auto;
-  height: 100dvh;
-  max-height: 100dvh;
-  max-width: 100vw;
-  border-radius: 0;
-}
 @media (max-width: 1040px) {
   .top,
   main {
@@ -1131,14 +1123,55 @@ body:has(dialog[open]) {
 .more-pages > div {
   margin-top: 9px;
 }
-dialog.side {
-  width: min(950px, 100vw);
+dialog.slide-popup {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(1080px, calc(100vw - 24px), max(470px, calc(172dvh - 365px)));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 28px);
+  box-shadow: 0 18px 80px #081e3340;
 }
-.side .stack {
-  gap: 14px;
+.slide-popup::backdrop {
+  background: #0a1d2ca8;
+  backdrop-filter: blur(4px);
 }
-.side h2 {
-  font-size: 22px;
+.slide-popup > .stack {
+  gap: 10px;
+  padding: 16px 20px;
+}
+.slide-popup > .stack > small {
+  margin-top: -8px;
+}
+.slide-popup h2 {
+  font-size: 21px;
+}
+.slide-footer {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-top: var(--line);
+  padding-top: 10px;
+}
+.slide-footer button.primary {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 10px 19px;
+}
+.slide-note {
+  padding: 0;
+  border: 0;
+  color: var(--teal);
+  font-size: 14px;
+}
+.slide-note summary {
+  font-weight: 600;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.slide-note p {
+  line-height: 1.6;
 }
 .slide-frame {
   position: relative;
@@ -1146,7 +1179,9 @@ dialog.side {
   background: #f4f7f5;
   border: var(--line);
   border-radius: 12px;
-  max-height: 66dvh;
+  width: 100%;
+  aspect-ratio: 16/9;
+  flex-shrink: 0;
   max-width: 100%;
   scrollbar-width: thin;
   overscroll-behavior: contain;
@@ -1189,13 +1224,17 @@ dialog.side {
   padding: 5px;
   max-width: 59px;
 }
-.side .stack > .primary {
-  align-self: flex-end;
-}
 @media (max-width: 550px) {
-  .side > .stack {
-    padding: 15px 12px;
-    gap: 11px;
+  .slide-popup > .stack {
+    padding: 12px 10px;
+    gap: 10px;
+  }
+  .slide-popup h2 {
+    font-size: 18px;
+  }
+  .slide-controls {
+    gap: 6px;
+    justify-content: space-between;
   }
   .slide-controls .row {
     gap: 5px;
@@ -1214,14 +1253,27 @@ dialog.side {
   .slide-controls {
     font-size: 13px;
   }
-  .side .callout {
-    font-size: 14px;
-    padding: 14px;
-  }
-  .side .stack > .primary {
-    width: 100%;
-  }
+
   .page-links .link {
     padding: 6px 8px;
+  }
+}
+
+@media (max-height: 520px) {
+  .slide-popup > .stack {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .slide-popup > .stack > small {
+    display: none;
+  }
+  .slide-popup h2 {
+    font-size: 16px;
+  }
+  dialog.slide-popup {
+    width: min(calc(100vw - 24px), max(330px, calc(175dvh - 276px)));
+  }
+  .slide-popup .slide-footer {
+    padding-top: 4px;
   }
 }

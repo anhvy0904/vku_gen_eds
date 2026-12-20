@@ -104,3 +104,45 @@ test("Tra cứu Câu 8 và mở trang 10 trực tiếp khi không có PDF", asyn
   await p.getByRole("button", { name: "Quay lại" }).click();
   await expect(p.locator(".wrong")).toBeVisible();
 });
+
+test("Luyện riêng 21 câu hiệu chỉnh, cả bộ 36 câu và từng câu", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 360, height: 820 });
+  await p.goto("/");
+  const click = (name: string) =>
+    p.getByRole("button", { name, exact: true }).click();
+  await click("Luyện tập");
+  await expect(p.getByText("Câu hiệu chỉnh", { exact: true })).toBeVisible();
+  await p.screenshot({ path: "test-results/corrections.jpg" });
+  await click("Luyện 21 câu đã sửa");
+  const state = () =>
+    p.evaluate(
+      () => JSON.parse(localStorage.getItem("vku:ktct:Sinh viên")!).run.ids,
+    );
+  const expected = reviews
+    .filter((q) => q.status === "needs_review")
+    .map((q) => "r" + q.number);
+  await expect.poll(state).toEqual(expected);
+  await p.locator(".options button").first().click();
+  await p.getByText("Vì sao cần sửa câu gốc 6?").click();
+  await expect(p.getByText(/Phương án B lỗi chữ/)).toBeVisible();
+  await click("C2 trang 6");
+  await expect(p.getByRole("img", { name: "Slide C2 trang 6" })).toBeVisible();
+  await click("Quay lại");
+  await click("Câu tiếp theo");
+  await p.reload();
+  await expect(p.getByText(/Câu 2\/21/)).toBeVisible();
+  expect(await state()).toEqual(expected);
+  await click("Kết thúc sớm");
+  await click("Luyện tập");
+  await click("Luyện cả 36 câu hiệu chỉnh");
+  await expect.poll(state).toHaveLength(36);
+  await click("Kết thúc sớm");
+  await click("Theo chương");
+  await click("Cần xác nhận");
+  await click("Làm câu 155 đã sửa");
+  await expect.poll(state).toEqual(["r155"]);
+  await p.locator(".options button").nth(2).click();
+  await expect(p.locator(".right")).toContainText("28 USD");
+});

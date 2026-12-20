@@ -1,7 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { skills, topics, chapters } from "../src/course";
-import { issues, base, reviews, duplicates, wordBank } from "../src/review";
+import {
+  issues,
+  base,
+  reviews,
+  duplicates,
+  wordBank,
+  corrections,
+  issueCorrections,
+} from "../src/review";
 import {
   status,
   choose,
@@ -107,7 +115,7 @@ test("Hết giờ nộp đúng một lần, không nhận câu sau hạn", () =>
 test("Mọi lựa chọn đều chấm theo ID, kể cả khi đổi thứ tự", () => {
   assert.equal(issues.length, 21);
   assert.equal(wordBank(originals).length, 135);
-  assert.equal(base.length, 133);
+  assert.equal(base.length, 151);
   const keys = {
     4: "B",
     22: "B",
@@ -146,6 +154,51 @@ test("Mọi lựa chọn đều chấm theo ID, kể cả khi đổi thứ tự"
       assert.ok(item.why[k].trim());
     }
   }
+});
+test("Mỗi câu gốc còn nghi vấn có đúng một bản sửa được chấm riêng", () => {
+  assert.equal(corrections.length, 36);
+  assert.deepEqual(
+    issueCorrections.map((q) => q.number),
+    issues.map((q) => q.number),
+  );
+  assert.equal(new Set(corrections.map((q) => q.number)).size, 36);
+  const keys: Record<number, string> = {
+    "6": "C",
+    "27": "A",
+    "42": "B",
+    "66": "D",
+    "70": "A",
+    "77": "C",
+    "78": "B",
+    "85": "B",
+    "86": "D",
+    "87": "A",
+    "88": "C",
+    "97": "D",
+    "98": "A",
+    "106": "C",
+    "117": "B",
+    "142": "D",
+    "147": "B",
+    "151": "B",
+    "152": "B",
+    "155": "C",
+    "156": "B",
+  };
+  for (const q of issueCorrections) {
+    assert.equal(q.id, "r" + q.number);
+    assert.equal(q.answer, keys[q.number!]);
+    assert.equal(q.origin, "Bản hiệu chỉnh");
+    assert.equal(q.why[q.answer].includes("Thiếu phương án"), false);
+    assert.ok(!wordBank(originals).some((o) => o.number === q.number));
+    assert.deepEqual(Object.keys(q.choices), ["A", "B", "C", "D"]);
+  }
+  const run = { ...start(issueCorrections, "Luyện tập"), fixedSet: true };
+  const wrong = choose({ ...blank(), run }, issueCorrections[0], "?", all);
+  assert.deepEqual(
+    wrong.run!.ids,
+    issueCorrections.map((q) => q.id),
+  );
 });
 test("Đối chiếu kết quả bài tính bằng phép tính độc lập", () => {
   const V = 100 * 250,

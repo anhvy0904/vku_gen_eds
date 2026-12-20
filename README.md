@@ -6,8 +6,9 @@
 
 Chọn kế hoạch ở **Hôm nay** hoặc bắt đầu với mặc định học từ đầu. Chọn **Theo chương** để tìm theo từ khóa, số câu Word hoặc mở công thức. Khi luyện, chọn đáp án để chấm ngay. Khi thi, bạn có thể đổi đáp án tới khi nộp hoặc hết giờ. Đề thi do bạn cấu hình, không đại diện cho cấu trúc thi của trường.
 
-- Web có 115 câu tình huống bổ sung và 18 bản hiệu chỉnh, gồm các bài tính. Câu và phương án dùng ID ổn định độc lập với thứ tự hiển thị. Đề loại các biến thể cùng nhóm.
-- Trên [VKU Study](https://vku-gen-eds.vercel.app/), mở **Theo chương** rồi bấm số trang, chẳng hạn [C2 trang 2](https://vku-gen-eds.vercel.app/?slide=2-2). Slide mở ngay trong trang. Có thể phóng to, chuyển trang bằng phím mũi tên hoặc nhập số trang. Bấm **Quay lại** để tiếp tục học.
+- Web có 115 câu tình huống bổ sung và 36 bản hiệu chỉnh, gồm các bài tính. Câu và phương án dùng ID ổn định độc lập với thứ tự hiển thị. Đề loại các biến thể cùng nhóm.
+- Tại **Luyện tập → Câu hiệu chỉnh**, chọn **Luyện 21 câu đã sửa** để làm riêng các bản thay cho 21 đề gốc còn nghi vấn. Nút **Luyện cả 36 câu hiệu chỉnh** mở toàn bộ phần này. Trong **Theo chương → Cần xác nhận**, bạn có thể xem lý do và làm từng câu đã sửa. Các phiên này giữ nguyên danh sách câu hỏi khi trả lời sai.
+- Trên [VKU Study](https://vku-gen-eds.vercel.app/), mở **Theo chương** rồi bấm số trang, chẳng hạn [C2 trang 2](https://vku-gen-eds.vercel.app/?slide=2-2). Slide mở trong cửa sổ nổi giữa màn hình. Có thể phóng to, chuyển trang bằng phím mũi tên hoặc nhập số trang. Bấm **Quay lại** để tiếp tục học.
 - Chọn **Luyện đủ 135 câu gốc** ở **Hôm nay** hoặc **Luyện tập**. Website tự tải bộ câu hỏi đã kiểm tra và lưu vào IndexedDB để dùng lại. Nếu kết nối gián đoạn, bấm **Thử tải lại**.
 - Đề cương tháng 11/2024 có 46 mục. 156 câu Word gồm 135 câu có lời giải tham khảo đủ điều kiện và 21 câu cần xác nhận. Xem [báo cáo chi tiết](COVERAGE.md) và **Theo chương → Cần xác nhận**. Đáp án được xác định trước khi chạy. Không có dịch vụ AI chấm bài.
 - Thử tìm số 8, chọn C, xem trang 8 và 10 của chương 2 rồi quay lại. Câu trả lời và trạng thái trợ giúp giữ nguyên. Kết quả đoán đúng, dùng gợi ý hoặc tự báo chưa chắc được hẹn lại. Chỉ ghi nhận đã nắm sau hai biến thể độc lập vào hai ngày khác nhau kể từ lỗi gần nhất.

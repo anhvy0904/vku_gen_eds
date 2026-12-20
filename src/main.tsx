@@ -54,6 +54,8 @@ import {
   crossRefs,
   references,
   wordBank,
+  corrections,
+  issueCorrections,
   base,
   issues,
   reviews,
@@ -253,6 +255,7 @@ function App({ initial }: { initial: Original[] }) {
         ...start(qs, mode, mins, mix || !!mins, wordOnly),
         lesson,
         calculationOnly,
+        fixedSet: qs.every((q) => q.origin === "Bản hiệu chỉnh"),
       },
       reading: undefined,
     });
@@ -347,6 +350,11 @@ function App({ initial }: { initial: Original[] }) {
     );
   };
   const practiceAll = () => launch(originals, "Luyện tập", 0, true);
+  const practiceCorrections = (
+    <button className="outline" onClick={() => launch(issueCorrections)}>
+      Luyện {issueCorrections.length} câu đã sửa <ArrowRight />
+    </button>
+  );
   const plan = (
     <div className="stack">
       <div className="choices">
@@ -781,7 +789,9 @@ function App({ initial }: { initial: Original[] }) {
             {num > 0 &&
               !sharedQuestions &&
               !raw.length &&
-              reviews.some((x) => x.number === num) && (
+              reviews.some(
+                (x) => x.number === num && x.status === "checked",
+              ) && (
                 <button
                   className="outline"
                   onClick={() => open("Tài liệu gốc")}
@@ -973,6 +983,28 @@ function App({ initial }: { initial: Original[] }) {
             </button>
           </div>
         )}
+        {!test && (
+          <section className="callout row between wrap">
+            <div>
+              <b>Câu hiệu chỉnh</b>
+              <p>
+                {
+                  issueCorrections.filter((q) =>
+                    p.log.some((a) => a.id === q.id),
+                  ).length
+                }
+                /{issueCorrections.length} câu đã trả lời từ nhóm đề gốc cần xác
+                nhận
+              </p>
+            </div>
+            <div className="row wrap">
+              {practiceCorrections}
+              <button className="link" onClick={() => launch(corrections)}>
+                Luyện cả {corrections.length} câu hiệu chỉnh <ArrowRight />
+              </button>
+            </div>
+          </section>
+        )}
         <section className="panel stack">
           <p>
             {test
@@ -1099,6 +1131,9 @@ function App({ initial }: { initial: Original[] }) {
       correct = q.answer === ans.choice;
     const showLetter = (k: string) => letters[order.indexOf(k)];
     const why = ans.choice && q.why[ans.choice];
+    const issue =
+      q.origin === "Bản hiệu chỉnh" &&
+      issues.find((o) => o.number === q.number);
     return (
       <section className="panel stack feedback" aria-live="polite">
         <h2 className={correct ? "yes" : "no"}>
@@ -1177,6 +1212,12 @@ function App({ initial }: { initial: Original[] }) {
               </p>
             ))}
         </details>
+        {issue && (
+          <details>
+            <summary>Vì sao cần sửa câu gốc {issue.number}?</summary>
+            <p>{issue.reason}</p>
+          </details>
+        )}
         {evidence(q)}
         <small>
           Đã đối chiếu tài liệu · {course.version} · So sánh từng lựa chọn với
@@ -1911,12 +1952,16 @@ function App({ initial }: { initial: Original[] }) {
       {modal === "Cần xác nhận" && (
         <Dialog title={modal} close={close}>
           <p>
-            {issues.length} câu gốc tách khỏi chấm điểm và lịch ôn. Không có số
-            107–110 trong Word.
+            {issues.length} câu gốc được tách khỏi chấm điểm và lịch ôn. Mỗi câu
+            đã có một bản hiệu chỉnh để luyện tập.
           </p>
+          {practiceCorrections}
           {[...remaining, ...issues.filter((x) => !remaining.includes(x))].map(
             (o) => {
               const orig = raw.find((x) => x.number === o.number);
+              const corrected = issueCorrections.find(
+                (q) => q.number === o.number,
+              );
               return (
                 <div key={o.number} className="item">
                   <b>Câu {o.number}</b>
@@ -1943,6 +1988,14 @@ function App({ initial }: { initial: Original[] }) {
                     </a>
                   )}
                   {pdf(o.skill, o.pages, o.reason)}
+                  {corrected && (
+                    <button
+                      className="outline"
+                      onClick={() => launch([corrected])}
+                    >
+                      Làm câu {o.number} đã sửa <ArrowRight />
+                    </button>
+                  )}
                 </div>
               );
             },

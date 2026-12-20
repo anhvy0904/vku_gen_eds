@@ -33,6 +33,7 @@ export type Run = {
   wordOnly?: boolean;
   lesson?: string;
   calculationOnly?: boolean;
+  fixedSet?: boolean;
 };
 export type Profile = {
   plan: number;
@@ -181,6 +182,7 @@ export function choose(
     log = [...p.log, a];
   if (
     !a.ok &&
+    !r.fixedSet &&
     r.mode !== "Khảo sát" &&
     r.index + 3 <= r.ids.length &&
     r.ids.length < 50

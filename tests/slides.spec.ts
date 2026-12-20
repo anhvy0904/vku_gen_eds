@@ -24,6 +24,19 @@ for (const width of [360, 1366])
     );
     await expect(dialog.getByText(/Chọn tệp|Chọn PDF/)).toHaveCount(0);
     await p.evaluate(() => document.fonts.ready);
+    const box = (await dialog.boundingBox())!;
+    expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThan(2);
+    expect(Math.abs(box.y + box.height / 2 - 855 / 2)).toBeLessThan(2);
+    const frame = dialog.locator(".slide-frame");
+    expect(
+      await frame.evaluate((el) => el.scrollHeight - el.clientHeight),
+    ).toBeLessThanOrEqual(2);
+    expect(
+      await dialog.evaluate((el) => el.scrollHeight - el.clientHeight),
+    ).toBeLessThanOrEqual(2);
+    expect(box.y).toBeGreaterThan(0);
+    expect(box.x).toBeGreaterThan(0);
+    await expect(dialog.getByText("Ghi nhớ")).toBeVisible();
     await p.screenshot({ path: "test-results/page" + width + ".jpg" });
     expect(pages).toEqual(["/materials/ktct-v2/2/2.webp"]);
     await dialog.getByLabel("Phóng to").click();
