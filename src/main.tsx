@@ -333,6 +333,16 @@ function App({ initial }: { initial: Original[] }) {
       <div>
         {pdf(q.skill, q.pages, summary)}
         {extra && pdf(extra[0] + ".01", [...extra[1]], summary)}
+        {q.number && references[q.number] && (
+          <a
+            className="link"
+            href={references[q.number][1]}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {references[q.number][0]}
+          </a>
+        )}
       </div>
     );
   };

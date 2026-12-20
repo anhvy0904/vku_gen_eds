@@ -18,7 +18,10 @@ for (const width of [360, 1366])
     await expect(
       dialog.getByRole("img", { name: "Slide C2 trang 2" }),
     ).toBeVisible();
-    await expect(dialog.locator("canvas")).toHaveAttribute("width", "2048");
+    await expect(dialog.locator(".slide-frame img")).toHaveAttribute(
+      "width",
+      "2048",
+    );
     await expect(dialog.getByText(/Chọn tệp|Chọn PDF/)).toHaveCount(0);
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: "test-results/page" + width + ".jpg" });
@@ -42,7 +45,12 @@ test("Liên kết thẳng, thử tải lại và chuyển trang đúng chương"
   page: p,
 }) => {
   await p.route("**/2/2.webp", (r) => r.abort(), { times: 1 });
+  await p.addInitScript(() =>
+    Object.defineProperty(AbortSignal, "any", { value: undefined }),
+  );
   await p.goto("/?slide=2-2");
+  await expect(p.getByRole("alert")).toContainText("Chưa tải được ảnh");
+  await expect(p.locator('input[accept=".pdf"]')).toHaveCount(0);
   await p.getByRole("button", { name: "Thử lại" }).click();
   await expect(p.getByRole("img", { name: "Slide C2 trang 2" })).toBeVisible();
   await p.keyboard.press("Escape");

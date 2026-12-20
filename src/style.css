@@ -1151,8 +1151,15 @@ dialog.side {
   scrollbar-width: thin;
   overscroll-behavior: contain;
 }
+.slide-frame img:not([hidden]),
 .slide-frame canvas:not([hidden]) {
   display: block;
+}
+.slide-frame [hidden] {
+  display: none;
+}
+.slide-frame [role="alert"] {
+  padding: 1rem;
 }
 .slide-frame[aria-busy="true"] {
   aspect-ratio: 16/9;

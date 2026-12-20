@@ -47,7 +47,7 @@ audit = (Path(__file__).resolve().parents[1] / "src/review.ts").read_text("utf-8
 rows = audit.split("const audit = `")[1].split("`")[0].splitlines()
 keys = {int(row.split()[0]):row.split()[3] for row in rows}
 assert len(rows)==len(keys)==len(qs)
-assert [q["number"] for q in qs if q.get("answer") and keys[q["number"]]!=q["answer"]] == [112]
+assert [q["number"] for q in qs if q.get("answer") and keys[q["number"]]!=q["answer"]] == []
 assert all(keys[q["number"]]=="?" for q in qs if q["status"]=="needs_review")
 for q in qs:
     if q["number"]>=152:

@@ -2,19 +2,19 @@ import { test, expect } from "@playwright/test";
 import { reviews } from "../src/review";
 import { chapters } from "../src/course";
 test.skip(!process.env.PACKAGED_TEST, "Bản thử có học liệu");
-test("Tự tải 117 câu, thử lại khi dữ liệu lỗi và dùng bản đã lưu", async ({
+test("Tự tải 135 câu, thử lại khi dữ liệu lỗi và dùng bản đã lưu", async ({
   page: p,
 }) => {
   let requests = 0;
   let fileChoosers = 0;
   p.on("filechooser", () => fileChoosers++);
-  await p.route("**/materials/ktct-v2/questions.json", (route) => {
+  await p.route("**/materials/ktct-v2/questions.json*", (route) => {
     requests++;
     return requests === 1 ? route.fulfill({ json: [] }) : route.continue();
   });
   await p.goto("/");
   await p.getByRole("button", { name: "Thử tải lại" }).click();
-  const all = p.getByRole("button", { name: "Luyện đủ 117 câu gốc" });
+  const all = p.getByRole("button", { name: "Luyện đủ 135 câu gốc" });
   await expect(all).toBeVisible();
   await p.reload();
   await expect(all).toBeVisible();
@@ -22,21 +22,21 @@ test("Tự tải 117 câu, thử lại khi dữ liệu lỗi và dùng bản đ�
   await p.getByRole("button", { name: "Theo chương" }).click();
   await p.getByRole("button", { name: "Tài liệu gốc" }).click();
   const dialog = p.getByRole("dialog");
-  await expect(dialog.getByText(/39 câu cần xác nhận/)).toBeVisible();
+  await expect(dialog.getByText(/21 câu cần xác nhận/)).toBeVisible();
   await expect(dialog.locator('input[type="file"]')).toHaveCount(0);
-  await dialog.getByRole("button", { name: "Luyện đủ 117 câu gốc" }).click();
-  await expect(p.getByText(/Câu 1\/117/)).toBeVisible();
+  await dialog.getByRole("button", { name: "Luyện đủ 135 câu gốc" }).click();
+  await expect(p.getByText(/Câu 1\/135/)).toBeVisible();
   expect(fileChoosers).toBe(0);
 });
 test("Luyện đủ kho Word và xem slide không chọn tệp", async ({ page: p }) => {
   await p.setViewportSize({ width: 360, height: 820 });
   await p.goto("/");
-  const all = p.getByRole("button", { name: "Luyện đủ 117 câu gốc" });
+  const all = p.getByRole("button", { name: "Luyện đủ 135 câu gốc" });
   await expect(all).toBeVisible();
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: "test-results/instant.jpg" });
   await all.click();
-  await expect(p.getByText(/Câu 1\/117/)).toBeVisible();
+  await expect(p.getByText(/Câu 1\/135/)).toBeVisible();
   const session = await p.evaluate(
     () => JSON.parse(localStorage.getItem("vku:ktct:Sinh viên")!).run,
   );
@@ -46,8 +46,8 @@ test("Luyện đủ kho Word và xem slide không chọn tệp", async ({ page: 
       .map((x) => "ktct-w" + String(x.number).padStart(3, "0")),
   );
   await p.getByRole("button", { name: "Xem slide" }).click();
-  await expect(p.locator("canvas")).toBeVisible();
-  await expect(p.locator("canvas")).toHaveAttribute("width", "2048");
+  await expect(p.locator(".slide-frame img")).toBeVisible();
+  await expect(p.locator(".slide-frame img")).toHaveAttribute("width", "2048");
   await p.getByRole("button", { name: "Quay lại" }).click();
   await p.locator(".options button").nth(1).click();
   await expect(p.locator(".right")).toBeVisible();
@@ -56,7 +56,7 @@ test("Luyện đủ kho Word và xem slide không chọn tệp", async ({ page: 
   await p.getByRole("button", { name: "Kết thúc sớm" }).click();
   await p.getByRole("button", { name: "Luyện tập", exact: true }).click();
   await p.getByText("Chỉ câu gốc Word").click();
-  await expect(p.getByText(/117 câu khả dụng theo số gốc/)).toBeVisible();
+  await expect(p.getByText(/135 câu khả dụng theo số gốc/)).toBeVisible();
   await p.getByRole("button", { name: "Thi thử", exact: true }).click();
   const groups = new Set(
     reviews.filter((x) => x.status === "checked").map((x) => x.group),
@@ -98,7 +98,7 @@ test("Tra cứu Câu 8 và mở trang 10 trực tiếp khi không có PDF", asyn
   await p.locator(".options button").nth(2).click();
   await expect(p.getByText(/Bạn chọn C. Đáp án tham khảo là B/)).toBeVisible();
   await p.getByRole("button", { name: "C2 trang 10" }).click();
-  await expect(p.locator("canvas")).toBeVisible();
+  await expect(p.locator(".slide-frame img")).toBeVisible();
   await p.getByRole("button", { name: "Phóng to" }).click();
   await expect(p.getByText("150%")).toBeVisible();
   await p.getByRole("button", { name: "Quay lại" }).click();

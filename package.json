@@ -22,12 +22,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "npm run build:study",
     "test": "tsx --test tests/logic.test.ts",
     "e2e": "playwright test",
     "report": "tsx scripts/report.ts",
     "predev": "node scripts/assets.mjs",
-    "prebuild": "node scripts/assets.mjs",
     "bundle:all": "node scripts/assets.mjs && node scripts/bundle.mjs all",
     "bundle:questions": "node scripts/assets.mjs && node scripts/bundle.mjs questions",
     "build:study": "tsc && node scripts/assets.mjs && node scripts/study-build.mjs"

@@ -47,15 +47,46 @@ const lines = [
       .size +
     " nhóm Word để tránh trùng. Báo cáo không đính kèm đề hay slide gốc.",
   "",
+  "## Rà lại 39 câu từng chờ xác nhận",
+  "",
+  "18 câu dưới đây được đưa vào bộ luyện. Giữ nguyên đề và thứ tự phương án trong Word. 21 câu còn lại và lý do được liệt kê ở mục Cần người dạy xác nhận. Các chữ cái trong bảng theo thứ tự gốc trước khi đảo phương án.",
+  "",
+  "| Câu | Đáp án | Trang liên quan | Căn cứ và giới hạn |",
+  "|---|---|---|---|",
+  ...reviews
+    .filter((q) =>
+      [
+        4, 22, 28, 44, 60, 62, 64, 76, 81, 94, 105, 112, 119, 123, 127, 146,
+        148, 149,
+      ].includes(q.number),
+    )
+    .map(
+      (q) =>
+        "| " +
+        q.number +
+        " | " +
+        q.answer +
+        " | C" +
+        q.skill[0] +
+        " tr. " +
+        list(q.pages) +
+        " | " +
+        q.reason +
+        (references[q.number]
+          ? " [Nguồn bổ sung](" + references[q.number][1] + ")"
+          : "") +
+        " |",
+    ),
+  "",
   "## Ghi chú khi đối chiếu",
   "",
-  "Các quy ước dưới đây được hiển thị tách khỏi nguyên văn. Cột trang ghi thêm các dẫn chứng liên chương nếu có. Câu 112 có đề xuất B trong JSON nhưng mâu thuẫn với Word nên chỉ chấm bản hiệu chỉnh theo slide. 15 đề xuất còn lại khớp khóa tham khảo.",
+  "Các quy ước dưới đây được hiển thị tách khỏi nguyên văn. Cột trang ghi thêm các dẫn chứng liên chương nếu có. Cả 16 đề xuất trong JSON khớp khóa tham khảo sau khi đối chiếu lại câu 112 với C4 trang 12–13.",
   "",
   ...Object.entries(contextNotes).map(
     ([n, note]) => "- Câu " + n + " — " + note,
   ),
   "",
-  "Đã kiểm tra thêm tên gọi ở các nguồn dưới đây. Phần giải nghĩa bên ngoài không thay thế việc xác nhận câu gốc theo tài liệu học phần.",
+  "Các tài liệu bổ sung dưới đây giúp kiểm tra thuật ngữ và nội dung mà slide chỉ nêu vắn tắt.",
   "",
   ...Object.entries(references).map(
     ([n, [title, url]]) => "- Câu " + n + " · [" + title + "](" + url + ")",

@@ -46,8 +46,8 @@ const [manifest, questions] = await Promise.all([
   read("questions.json", questionsHash),
 ]);
 const bank = JSON.parse(questions);
-if (bank.length !== 117 || new Set(bank.map((q) => q.number)).size !== 117)
-  throw Error("Expected exactly 117 checked questions");
+if (bank.length !== 135 || new Set(bank.map((q) => q.number)).size !== 135)
+  throw Error("Expected exactly 135 checked questions");
 const pages = Object.entries(JSON.parse(manifest));
 if (
   pages.length !== 260 ||

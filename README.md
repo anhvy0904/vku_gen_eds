@@ -8,8 +8,8 @@ Chọn kế hoạch ở **Hôm nay** hoặc bắt đầu với mặc định h�
 
 - Web có 115 câu tình huống bổ sung và 18 bản hiệu chỉnh, gồm các bài tính. Câu và phương án dùng ID ổn định độc lập với thứ tự hiển thị. Đề loại các biến thể cùng nhóm.
 - Trên [VKU Study](https://vku-gen-eds.vercel.app/), mở **Theo chương** rồi bấm số trang, chẳng hạn [C2 trang 2](https://vku-gen-eds.vercel.app/?slide=2-2). Slide mở ngay trong trang. Có thể phóng to, chuyển trang bằng phím mũi tên hoặc nhập số trang. Bấm **Quay lại** để tiếp tục học.
-- Chọn **Luyện đủ 117 câu gốc** ở **Hôm nay** hoặc **Luyện tập**. Website tự tải bộ câu hỏi đã kiểm tra và lưu vào IndexedDB để dùng lại. Nếu kết nối gián đoạn, bấm **Thử tải lại**.
-- Đề cương tháng 11/2024 có 46 mục. 156 câu Word gồm 117 câu có lời giải tham khảo đủ điều kiện và 39 câu cần xác nhận. Xem [báo cáo chi tiết](COVERAGE.md) và **Theo chương → Cần xác nhận**. Đáp án được xác định trước khi chạy. Không có dịch vụ AI chấm bài.
+- Chọn **Luyện đủ 135 câu gốc** ở **Hôm nay** hoặc **Luyện tập**. Website tự tải bộ câu hỏi đã kiểm tra và lưu vào IndexedDB để dùng lại. Nếu kết nối gián đoạn, bấm **Thử tải lại**.
+- Đề cương tháng 11/2024 có 46 mục. 156 câu Word gồm 135 câu có lời giải tham khảo đủ điều kiện và 21 câu cần xác nhận. Xem [báo cáo chi tiết](COVERAGE.md) và **Theo chương → Cần xác nhận**. Đáp án được xác định trước khi chạy. Không có dịch vụ AI chấm bài.
 - Thử tìm số 8, chọn C, xem trang 8 và 10 của chương 2 rồi quay lại. Câu trả lời và trạng thái trợ giúp giữ nguyên. Kết quả đoán đúng, dùng gợi ý hoặc tự báo chưa chắc được hẹn lại. Chỉ ghi nhận đã nắm sau hai biến thể độc lập vào hai ngày khác nhau kể từ lỗi gần nhất.
 - Chọn biểu tượng hồ sơ ở góc phải để chuyển người học, xuất, nhập và xóa tiến độ. Hồ sơ là phân vùng cục bộ, không phải tài khoản bảo mật. Không xóa dữ liệu trang web trước khi sao lưu. Khi chuyển trình duyệt hoặc tên miền, chờ tải xong bộ câu gốc trước khi nhập tiến độ. Báo lỗi lưu cục bộ và có thể xuất ở Sổ ôn.
 - Dữ liệu người học nằm trong localStorage theo hồ sơ và môn. Tệp PDF và JSON dùng chung giữa hồ sơ trong cùng trình duyệt và tên miền. Bản sao lưu không chứa PDF hoặc đề gốc. Xóa dữ liệu trang trong trình duyệt sẽ xóa cả học liệu và tiến độ.
@@ -28,7 +28,7 @@ npx playwright install chromium
 npm run e2e
 ```
 
-Mở địa chỉ localhost mà Vite in ra. Khi triển khai tĩnh, dùng HTTPS để đọc tệp và tạo ID phiên. Bản build nằm ở `dist`. Hai script predev và prebuild chép bộ giải mã PDF.js và giấy phép đi kèm từ thư viện đã cài. Không dùng CDN.
+Mở địa chỉ localhost mà Vite in ra. Khi triển khai tĩnh, dùng HTTPS để đọc tệp và tạo ID phiên. Bản build nằm ở `dist`. Script predev và bản dựng chép bộ giải mã PDF.js và giấy phép đi kèm từ thư viện đã cài. Không dùng CDN.
 
 Hai bài kiểm thử tích hợp tệp sẽ bỏ qua nếu thiếu biến môi trường `STUDY_FILES`. Có thể chỉ định Chromium bằng `CHROMIUM`. Ví dụ trên PowerShell với các tệp gốc nằm trong Downloads.
 
@@ -53,7 +53,7 @@ Bộ kiểm thử bao gồm tính toàn vẹn bộ câu, loại câu lỗi và c
 
 ## Câu hỏi và slide trên Vercel
 
-Vercel chạy `npm run build:study`. Bản này kèm `questions.json` rút gọn gồm 117 câu, 260 ảnh WebP của chương 2–6 và danh sách mã kiểm tra. Người truy cập có thể lưu câu hỏi và ảnh. Tệp Word, PDF và JSON nguồn không có trong bản triển khai.
+Vercel chạy `npm run build:study`. Bản này kèm `questions.json` rút gọn gồm 135 câu, 260 ảnh WebP của chương 2–6 và danh sách mã kiểm tra. Người truy cập có thể lưu câu hỏi và ảnh. Tệp Word, PDF và JSON nguồn không có trong bản triển khai.
 
 Khi đóng gói, chương trình ưu tiên thư mục `study-seed/` hoặc `private/materials/ktct-v2/`. Với mỗi tệp còn thiếu, chương trình tải lại tệp đó từ bản đang chạy tại vku-gen-eds.vercel.app. Nếu trang web ngừng hoạt động, tạo lại bộ học liệu tại máy bằng lệnh prepare_materials.py bên dưới trước khi triển khai. Bản dựng sẽ dừng nếu mã SHA-256 của bộ câu hỏi, danh sách trang hoặc bất kỳ ảnh nào không khớp.
 
@@ -67,9 +67,9 @@ Remove-Item Env:SLIDES_TEST, Env:PACKAGED_TEST
 
 ## Bản cục bộ kèm câu hỏi
 
-Khi có bộ học liệu, chọn **Luyện đủ 117 câu gốc** ở Hôm nay hoặc Luyện tập để làm theo thứ tự Word. Mỗi số được tính riêng khi luyện. Thi thử chọn tối đa 94 nhóm câu Word, chọn ngẫu nhiên một biến thể trong mỗi nhóm. Khi trang có sẵn slide, bấm liên kết trang để xem. Người học vẫn có thể dùng PDF cá nhân.
+Khi có bộ học liệu, chọn **Luyện đủ 135 câu gốc** ở Hôm nay hoặc Luyện tập để làm theo thứ tự Word. Mỗi số được tính riêng khi luyện. Thi thử chọn tối đa 109 nhóm câu Word, chọn ngẫu nhiên một biến thể trong mỗi nhóm. Khi trang có sẵn slide, bấm liên kết trang để xem. Ảnh mở trực tiếp từ trang đã chọn. Nếu tải lỗi, chọn **Thử lại**.
 
-Lệnh `npm run build` cho bản cục bộ không kèm học liệu. Có thể tạo riêng bản chứa đúng 117 câu đủ điều kiện và ảnh của từng trang trong 5 bộ slide. Chỉ phân phối bản có học liệu khi được phép chia sẻ. Người có quyền truy cập bản này có thể lưu lại câu và ảnh. Không có biện pháp chống sao chép phía trình duyệt.
+Lệnh `npm run build` đóng gói cùng bộ học liệu như Vercel. Khi chạy `npm run dev`, máy chủ dùng các tệp đã chuẩn bị nếu có và lấy tệp còn thiếu từ bản Vercel. Chế độ thử thủ công `npm run dev -- --mode manual` dành riêng cho kiểm thử nạp tệp. Có thể tạo riêng bản chứa đúng 135 câu đủ điều kiện và ảnh của từng trang trong 5 bộ slide. Chỉ phân phối bản có học liệu khi được phép chia sẻ. Người có quyền truy cập bản này có thể lưu lại câu và ảnh. Không có biện pháp chống sao chép phía trình duyệt.
 
 ```powershell
 python scripts/verify_sources.py "$HOME/Downloads"

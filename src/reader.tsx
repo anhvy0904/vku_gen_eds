@@ -134,29 +134,13 @@ export function Reader({
   useEffect(() => {
     let stopped = false,
       dispose = () => {};
-    const controller = new AbortController();
+
     scroller.current?.scrollTo(0, 0);
+    if (sharedSlides) return;
     info("Đang mở trang…");
     async function render() {
       const data = await get<ArrayBuffer>(hash).catch(() => undefined);
       if (stopped) return;
-      if (!data && sharedSlides) {
-        const url = await slideUrl(c, p, controller.signal);
-        try {
-          const image = new Image();
-          image.src = url;
-          await image.decode();
-          if (stopped) return;
-          const el = canvas.current!;
-          el.width = image.naturalWidth;
-          el.height = image.naturalHeight;
-          el.getContext("2d")!.drawImage(image, 0, 0);
-          info("");
-        } finally {
-          URL.revokeObjectURL(url);
-        }
-        return;
-      }
       if (!data) {
         if (!stopped)
           info(
@@ -192,22 +176,51 @@ export function Reader({
     });
     return () => {
       stopped = true;
-      controller.abort();
+
       dispose();
     };
   }, [hash, p, ver, c]);
+  const src = slideUrl(c, p, ver);
+  const [image, setImage] = useState({ src: "", failed: false });
+  const failed = sharedSlides
+    ? image.src === src && image.failed
+    : msg.startsWith("Không");
+  const busy = sharedSlides ? image.src !== src : !!msg && !failed;
   return (
     <Dialog title={"Chương " + c + " · Trang " + p} close={close} side>
       <small>{title}</small>
-      <div ref={scroller} className="slide-frame" aria-busy={!!msg}>
-        {msg && <p role="status">{msg}</p>}
-        <canvas
-          role="img"
-          aria-label={"Slide C" + c + " trang " + p}
-          hidden={!!msg}
-          ref={canvas}
-          style={{ width: z * 100 + "%" }}
-        />
+      <div ref={scroller} className="slide-frame" aria-busy={busy}>
+        {sharedSlides ? (
+          <>
+            {busy && <p role="status">Đang mở trang…</p>}
+            {failed && (
+              <p role="alert">
+                Chưa tải được ảnh slide. Hãy kiểm tra kết nối và thử lại.
+              </p>
+            )}
+            <img
+              key={src}
+              src={src}
+              alt={"Slide C" + c + " trang " + p}
+              hidden={busy || failed}
+              width={2048}
+              style={{ width: z * 100 + "%", height: "auto", maxWidth: "none" }}
+              onLoad={() => setImage({ src, failed: false })}
+              onError={() => setImage({ src, failed: true })}
+            />
+          </>
+        ) : (
+          <>
+            {msg && <p role="status">{msg}</p>}
+            <canvas
+              role="img"
+              aria-label={"Slide C" + c + " trang " + p}
+              hidden={!!msg}
+              ref={canvas}
+              style={{ width: z * 100 + "%" }}
+            />
+          </>
+        )}
       </div>
       <div className="slide-controls">
         <div className="row">
@@ -264,7 +277,7 @@ export function Reader({
           </button>
         </div>
       </div>
-      {msg.startsWith("Không") && (
+      {failed && (
         <button className="outline" onClick={() => reload(ver + 1)}>
           Thử lại
         </button>
@@ -275,12 +288,12 @@ export function Reader({
           <p>{source.summary}</p>
         </div>
       )}
-      {(!sharedSlides || msg.startsWith("Không")) && (
+      {!sharedSlides && (
         <>
           <small>{name}</small>
           <Upload
             hash={hash}
-            label={sharedSlides ? "Dùng bản PDF trên máy" : "Chọn tệp PDF"}
+            label="Chọn tệp PDF"
             onLoad={async (data) => {
               await set(hash, data);
               reload(ver + 1);

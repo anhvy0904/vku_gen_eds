@@ -43,7 +43,7 @@ test("Đối chiếu phạm vi và toàn vẹn dữ liệu", () => {
     assert.ok(q.choices[q.answer]);
     assert.ok(Object.keys(q.choices).every((k) => q.why[k]));
   }
-  for (const n of [42, 106, 112, 152, 155, 156]) {
+  for (const n of [42, 106, 117, 147, 152, 155, 156]) {
     assert.ok(issues.find((x) => x.number === n));
     assert.ok(!wordBank(originals).some((q) => q.number === n));
   }
@@ -105,9 +105,33 @@ test("Hết giờ nộp đúng một lần, không nhận câu sau hạn", () =>
   assert.equal(finish(ended, base).log.length, 1);
 });
 test("Mọi lựa chọn đều chấm theo ID, kể cả khi đổi thứ tự", () => {
-  assert.equal(issues.length, 39);
-  assert.equal(wordBank(originals).length, 117);
+  assert.equal(issues.length, 21);
+  assert.equal(wordBank(originals).length, 135);
   assert.equal(base.length, 133);
+  const keys = {
+    4: "B",
+    22: "B",
+    28: "B",
+    44: "A",
+    60: "B",
+    62: "A",
+    64: "B",
+    76: "B",
+    81: "C",
+    94: "A",
+    105: "A",
+    112: "B",
+    119: "B",
+    123: "C",
+    127: "B",
+    146: "B",
+    148: "C",
+    149: "D",
+  };
+  const checked = wordBank(originals);
+  for (const [n, key] of Object.entries(keys))
+    assert.equal(checked.find((q) => q.number === +n)?.answer, key);
+  assert.equal(unique(checked).length, 109);
   for (const item of all) {
     const keys = Object.keys(item.choices);
     assert.equal(keys.length, new Set(Object.values(item.choices)).size);
