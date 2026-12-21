@@ -1076,12 +1076,50 @@ body:has(dialog[open]) {
     background-size: 222px auto;
   }
 }
+.word-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.word-actions .shuffle-link {
+  padding: 6px 10px;
+  gap: 6px;
+  background: #ffffffec;
+  border: 1px solid #bdded2;
+  border-radius: 10px;
+}
+.word-actions .shuffle-link:hover {
+  background: white;
+  border-color: var(--teal);
+}
+.word-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 8px;
+}
+.word-options label {
+  cursor: pointer;
+  padding: 12px;
+  background: white;
+  border: var(--line);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  flex-wrap: nowrap;
+}
+.word-options label:has(:checked) {
+  background: #ddf4e9;
+  border-color: #6fb99f;
+  color: var(--teal);
+}
 .word-link {
   display: flex;
   color: var(--teal);
   font-size: 13px;
   font-weight: 600;
-  padding: 8px 0 0;
+  padding: 7px 0;
   gap: 2px;
 }
 .word-link svg {
@@ -1095,7 +1133,9 @@ body:has(dialog[open]) {
     font-size: 12px;
     justify-content: flex-start;
     padding-right: 5px;
-    max-width: 60%;
+  }
+  .word-actions {
+    gap: 6px;
   }
 }
 .page-links {

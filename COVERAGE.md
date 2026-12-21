@@ -8,7 +8,7 @@
 - 156 câu Word từ 1 đến 106 và 111 đến 160. Không thêm 107–110. Đầu vào có 133 unreviewed, 16 suggested và 7 needs_review.
 - Sau rà soát có 135 checked, 21 needs_review, 0 suggested và 0 unreviewed. So sánh đáp án dự kiến với từng lựa chọn, đối chiếu slide và phần tóm tắt Word. Các lý do cụ thể nằm trong src/review.ts. Trang dẫn là trang liên quan, một số định nghĩa được bổ sung từ đoạn Word ghi trong lời giải.
 - Phần biên soạn có 36 bản hiệu chỉnh và 115 câu bổ sung. Tổng 151 bản ghi đã đối chiếu, 142 nhóm dùng trong cùng một đề. Các tình huống bổ sung lấy căn cứ từ những trang của kỹ năng. Đề thi loại biến thể cùng nhóm, kể cả câu Word tương ứng.
-- Bộ 156 câu theo thứ tự Word dùng 135 câu gốc và 21 bản hiệu chỉnh thay đúng vị trí của đề có lỗi. Thứ tự chuyển từ câu 106 sang 111 như trong Word. Câu thứ 156 mang số 160. Mỗi số xuất hiện đúng một lần.
+- Bộ 156 câu dùng 135 câu gốc và 21 bản hiệu chỉnh thay đúng vị trí của đề có lỗi. Mặc định, thứ tự chuyển từ câu 106 sang 111 như trong Word và kết thúc ở số 160. Có thể đảo câu hỏi và đáp án độc lập. Mỗi số xuất hiện đúng một lần.
 - Có thể luyện riêng cả 135 câu gốc theo thứ tự Word. Đề thi chỉ lấy tối đa 109 nhóm Word để tránh trùng. Báo cáo không đính kèm đề hay slide gốc.
 
 ## Rà lại 39 câu từng chờ xác nhận
@@ -20,7 +20,7 @@
 | 4 | B | C2 tr. 4 | C2 trang 4 nêu phân công lao động xã hội và tư hữu tư liệu sản xuất. Word đoạn 121–122 nêu điều kiện khái quát hơn là sự tách biệt kinh tế giữa các chủ thể. |
 | 22 | B | C2 tr. 11 | C2 trang 11 và Word đoạn 135 gọi giá trị hàng hóa là phạm trù lịch sử vì nó gắn với sản xuất hàng hóa. |
 | 28 | B | C2 tr. 43, 40, 47, 54 | Theo Word đoạn 143–144, đề hỏi quy luật kinh tế cơ bản. C2 trang 40 và 43 gắn quy luật giá trị với việc điều tiết sản xuất và lưu thông. |
-| 44 | A | C3 tr. 11 | A mô tả trường hợp ở Word đoạn 185–186. Mất hết tư liệu sản xuất thỏa điều kiện không có đủ tư liệu ở C3 trang 11. Không nhất thiết phải mất hết trong mọi trường hợp. |
+| 44 | A | C3 tr. 11 | Phương án này mô tả trường hợp ở Word đoạn 185–186. Mất hết tư liệu sản xuất thỏa điều kiện không có đủ tư liệu ở C3 trang 11. Không nhất thiết phải mất hết trong mọi trường hợp. |
 | 60 | B | C3 tr. 46, 58 | Word đoạn 89 dùng c/v. Đây là tỷ lệ vốn bất biến trên vốn khả biến khi cấu tạo giá trị do cấu tạo kỹ thuật quyết định và phản ánh sự thay đổi của nó. C3 chỉ nêu tên khái niệm. [Nguồn bổ sung](https://iuv.edu.vn/cms/plugin_upload/preview/news/1468/1111/gt-kinh-te-chinh-tri-m-l-bo-gddt.pdf#page=62) |
 | 62 | A | C3 tr. 46 | Tập trung hợp nhất các tư bản có sẵn. Giáo trình mục 4.4.2.2 bổ sung định nghĩa cho C3 trang 46, nơi slide chỉ giải thích trực tiếp tích tụ. [Nguồn bổ sung](https://iuv.edu.vn/cms/plugin_upload/preview/news/1468/1111/gt-kinh-te-chinh-tri-m-l-bo-gddt.pdf#page=62) |
 | 64 | B | C3 tr. 46, 44 | Tích tụ bổ sung tư bản mới từ giá trị thặng dư nên cả vốn cá biệt và tổng vốn xã hội tăng. Xem C3 trang 44, 46 và giáo trình mục 4.4.2.2. [Nguồn bổ sung](https://iuv.edu.vn/cms/plugin_upload/preview/news/1468/1111/gt-kinh-te-chinh-tri-m-l-bo-gddt.pdf#page=62) |
@@ -235,7 +235,7 @@ Trang 30 chương 3 in ngược tỷ số thời gian so với định nghĩa v�
 | 41 | 3.01 | C3 tr. 3, 4, 7 | checked | Tư bản xuất phát từ tiền và kết thúc với T′ lớn hơn T. |
 | 42 | 3.01 | C3 tr. 3, 4 | needs_review | Đề ghép vận động tư bản với lưu thông giản đơn. H – T – H và T – H – T′ có mục đích khác nhau. |
 | 43 | 3.02 | C3 tr. 13, 18, 23 | checked | Sử dụng sức lao động làm thuê tạo giá trị mới dôi ra. |
-| 44 | 3.04 | C3 tr. 11 | checked | A mô tả trường hợp ở Word đoạn 185–186. Mất hết tư liệu sản xuất thỏa điều kiện không có đủ tư liệu ở C3 trang 11. Không nhất thiết phải mất hết trong mọi trường hợp. |
+| 44 | 3.04 | C3 tr. 11 | checked | Phương án này mô tả trường hợp ở Word đoạn 185–186. Mất hết tư liệu sản xuất thỏa điều kiện không có đủ tư liệu ở C3 trang 11. Không nhất thiết phải mất hết trong mọi trường hợp. |
 | 45 | 3.05 | C3 tr. 12, 13 | checked | Sức lao động có giá trị tái sản xuất và công dụng tạo giá trị mới. |
 | 46 | 2.04.measure | C2 tr. 19 | checked | Mức trung bình xã hội là chuẩn đo thời gian cần thiết. |
 | 47 | 3.05 | C3 tr. 13 | checked | Giá trị sử dụng đặc biệt của sức lao động là khả năng tạo ra lượng giá trị lớn hơn giá trị của bản thân nó. |

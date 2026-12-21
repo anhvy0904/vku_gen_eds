@@ -24,7 +24,9 @@ export type Attempt = Answer & {
   run: string;
   group: string;
 };
+export type WordShuffle = { questions: boolean; answers: boolean };
 export type Run = {
+  wordShuffle?: WordShuffle;
   id: string;
   mode: Mode;
   ids: string[];
@@ -41,6 +43,7 @@ export type Run = {
   fixedSet?: boolean;
 };
 export type Profile = {
+  wordShuffle?: WordShuffle;
   plan: number;
   minutes: number;
   date: string;
@@ -125,24 +128,26 @@ export function start(
   minutes = 0,
   mix = false,
   wordOnly = false,
-  fixedSet = false,
+  options: { fixedSet?: boolean; wordShuffle?: WordShuffle } = {},
 ): Run {
   const t = Date.now();
-  const ordered = mode === "Luyện theo Word";
+  const full = mode === "Luyện theo Word";
+  const wordShuffle = full ? options.wordShuffle : undefined;
+  const mixAnswers = full ? wordShuffle?.answers : mix;
+  const ids = qs.map((q) => q.id);
   return {
     id: crypto.randomUUID(),
-    fixedSet: ordered || fixedSet,
+    fixedSet: full || !!options.fixedSet,
+    wordShuffle,
     mode,
     start: t,
     index: 0,
     answers: {},
-    ids: qs.map((q) => q.id),
+    ids: wordShuffle?.questions ? shuffle(ids) : ids,
     orders: Object.fromEntries(
       qs.map((q) => [
         q.id,
-        mix && !ordered
-          ? shuffle(Object.keys(q.choices))
-          : Object.keys(q.choices),
+        mixAnswers ? shuffle(Object.keys(q.choices)) : Object.keys(q.choices),
       ]),
     ),
     deadline: minutes ? t + minutes * 60000 : undefined,

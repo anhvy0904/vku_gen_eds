@@ -198,3 +198,93 @@ test("Bộ 156 câu theo Word giữ thứ tự, đáp án và vị trí khi quay
   await click("Luyện riêng 135 câu gốc");
   await expect(p.getByText(/Câu 1\/135/)).toBeVisible();
 });
+
+test("Đảo đề trên trang chủ, giữ thứ tự khi tiếp tục và tạo lượt mới", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 360, height: 820 });
+  const click = (name: string) =>
+    p.getByRole("button", { name, exact: true }).click();
+  const state = () =>
+    p.evaluate(
+      () => JSON.parse(localStorage.getItem("vku:ktct:Sinh viên")!).run,
+    );
+  const ids = reviews.map((x) =>
+    x.status === "checked"
+      ? "ktct-w" + String(x.number).padStart(3, "0")
+      : "r" + x.number,
+  );
+  await p.goto("/");
+  await click("Đảo đề");
+  const questions = p.getByLabel("Đảo thứ tự câu hỏi", { exact: true });
+  const answers = p.getByLabel("Đảo thứ tự đáp án", { exact: true });
+  await expect(questions).not.toBeChecked();
+  await expect(answers).not.toBeChecked();
+  await questions.check();
+  await answers.check();
+  await p.screenshot({ path: "test-results/shuffle.jpg" });
+  await click("Bắt đầu lượt mới");
+  await expect(p.getByText(/Câu 1\/156/)).toBeVisible();
+  const first = await state();
+  expect(first.ids).not.toEqual(ids);
+  expect([...first.ids].sort()).toEqual([...ids].sort());
+  const idx = first.ids.findIndex(
+    (id: string) =>
+      first.orders[id].indexOf(reviews[ids.indexOf(id)].answer) !==
+      "ABCD".indexOf(reviews[ids.indexOf(id)].answer),
+  );
+  expect(idx).toBeGreaterThanOrEqual(0);
+  await click("Danh sách câu");
+  await click(String(idx + 1));
+  const id = first.ids[idx],
+    q = reviews[ids.indexOf(id)];
+  await expect(p.getByText("Câu " + q.number + " trong Word")).toBeVisible();
+  const pos = first.orders[id].indexOf(q.answer);
+  const chosen = p.locator(".options button").nth(pos);
+  await chosen.click();
+  await expect(chosen).toHaveClass(/right/);
+  await expect(p.locator(".feedback strong").first()).toContainText(
+    "Đáp án tham khảo là " + "ABCD"[pos],
+  );
+  await click("Tạm nghỉ");
+  await click("Luyện tập");
+  await click("Tiếp tục bộ 156 câu");
+  await p.reload();
+  await expect(chosen).toHaveClass(/right/);
+  expect(await state()).toMatchObject({
+    ids: first.ids,
+    orders: first.orders,
+    index: idx,
+  });
+  await click("Kết thúc sớm");
+  await click("Luyện lại 156 câu");
+  await expect(questions).toBeChecked();
+  await expect(answers).toBeChecked();
+  await click("Bắt đầu lượt mới");
+  await expect(p.getByText(/Câu 1\/156/)).toBeVisible();
+  const next = await state();
+  expect(next.ids).not.toEqual(first.ids);
+  expect(next.orders).not.toEqual(first.orders);
+  await click("Kết thúc sớm");
+  await click("Luyện tập");
+  await questions.uncheck();
+  await p.screenshot({ path: "test-results/shuffle-setup.jpg" });
+  await click("Luyện đủ 156 câu");
+  await expect(p.getByText(/Câu 1\/156/)).toBeVisible();
+  const answersOnly = await state();
+  expect(answersOnly.ids).toEqual(ids);
+  expect(
+    ids.some((id) => answersOnly.orders[id].join("") !== "ABCD"),
+  ).toBeTruthy();
+  await click("Kết thúc sớm");
+  await click("Luyện tập");
+  await questions.check();
+  await answers.uncheck();
+  await click("Luyện đủ 156 câu");
+  await expect(p.getByText(/Câu 1\/156/)).toBeVisible();
+  const questionsOnly = await state();
+  expect(questionsOnly.ids).not.toEqual(ids);
+  expect(
+    ids.every((id) => questionsOnly.orders[id].join("") === "ABCD"),
+  ).toBeTruthy();
+});

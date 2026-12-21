@@ -254,14 +254,10 @@ function App({ initial }: { initial: Original[] }) {
     tick(Date.now());
     patch({
       run: {
-        ...start(
-          qs,
-          mode,
-          mins,
-          mix || !!mins,
-          wordOnly,
-          qs.every((q) => q.origin === "Bản hiệu chỉnh"),
-        ),
+        ...start(qs, mode, mins, mix || !!mins, wordOnly, {
+          fixedSet: qs.every((q) => q.origin === "Bản hiệu chỉnh"),
+          wordShuffle: p.wordShuffle,
+        }),
         lesson,
         calculationOnly,
       },
@@ -362,6 +358,38 @@ function App({ initial }: { initial: Original[] }) {
     (continuingWord ? "Tiếp tục bộ " : "Luyện đủ ") + fullSet.length + " câu";
   const practiceAll = () =>
     continuingWord ? go("quiz") : launch(fullSet, "Luyện theo Word");
+  const shuffleWord = p.wordShuffle ?? { questions: false, answers: false };
+  const newWordRun = () => launch(fullSet, "Luyện theo Word");
+  const shuffleTitle = "Tùy chọn bộ " + fullSet.length + " câu";
+  const configureWord = () => open(shuffleTitle);
+  const wordOptions = (
+    <div className="word-options" role="group" aria-label={shuffleTitle}>
+      <label>
+        <input
+          type="checkbox"
+          checked={shuffleWord.questions}
+          onChange={(e) =>
+            patch({
+              wordShuffle: { ...shuffleWord, questions: e.target.checked },
+            })
+          }
+        />
+        Đảo thứ tự câu hỏi
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={shuffleWord.answers}
+          onChange={(e) =>
+            patch({
+              wordShuffle: { ...shuffleWord, answers: e.target.checked },
+            })
+          }
+        />
+        Đảo thứ tự đáp án
+      </label>
+    </div>
+  );
   const practiceOriginals = () => launch(originals, "Luyện tập", 0, true);
   const practiceCorrections = (
     <button className="outline" onClick={() => launch(issueCorrections)}>
@@ -480,10 +508,20 @@ function App({ initial }: { initial: Original[] }) {
               {studied ? "Tiếp tục học" : diag ? "Làm thử ngay" : "Bắt đầu học"}
               <ArrowRight />
             </button>
-            {!!fullSet.length && !pending && (
-              <button className="word-link" onClick={practiceAll}>
-                {fullLabel} <ChevronRight />
-              </button>
+            {!!fullSet.length && (!pending || continuingWord) && (
+              <div className="word-actions">
+                {!continuingWord && (
+                  <button className="word-link" onClick={practiceAll}>
+                    {fullLabel} <ChevronRight />
+                  </button>
+                )}
+                <button
+                  className="word-link shuffle-link"
+                  onClick={configureWord}
+                >
+                  <Shuffle /> Đảo đề
+                </button>
+              </div>
             )}
           </section>
           <section className="panel plan">
@@ -613,7 +651,7 @@ function App({ initial }: { initial: Original[] }) {
         {originals.length
           ? "Bộ " +
             fullSet.length +
-            " câu theo thứ tự Word gồm " +
+            " câu theo tài liệu Word gồm " +
             originals.length +
             " câu gốc và " +
             issueCorrections.length +
@@ -625,9 +663,14 @@ function App({ initial }: { initial: Original[] }) {
         {!sharedQuestions && " Tệp bạn tự chọn chỉ lưu trên trình duyệt này."}
       </p>
       {!!fullSet.length && (
-        <button className="primary" onClick={practiceAll}>
-          {fullLabel} <ArrowRight />
-        </button>
+        <div className="row wrap">
+          <button className="primary" onClick={practiceAll}>
+            {fullLabel} <ArrowRight />
+          </button>
+          <button className="link" onClick={configureWord}>
+            <Shuffle /> Đảo đề
+          </button>
+        </div>
       )}
       {!sharedQuestions && (
         <Upload
@@ -988,10 +1031,10 @@ function App({ initial }: { initial: Original[] }) {
         {!test && !!fullSet.length && (
           <section className="callout stack">
             <div>
-              <b>Trọn bộ {fullSet.length} câu theo thứ tự Word</b>
+              <b>Trọn bộ {fullSet.length} câu theo tài liệu Word</b>
               <p>
                 {originals.length} câu gốc và {issueCorrections.length} câu hiệu
-                chỉnh, giữ nguyên thứ tự câu và phương án.
+                chỉnh.
               </p>
               <small>
                 {continuingWord
@@ -1002,10 +1045,17 @@ function App({ initial }: { initial: Original[] }) {
                 {continuingWord ? "trong lượt này" : "qua các lượt luyện"}
               </small>
             </div>
+            {!continuingWord && wordOptions}
             <div className="row wrap">
               <button className="primary" onClick={practiceAll}>
                 {fullLabel} <ArrowRight />
               </button>
+              {continuingWord && (
+                <button className="link" onClick={configureWord}>
+                  <Shuffle />
+                  Đảo đề cho lượt mới
+                </button>
+              )}
               <button className="link" onClick={practiceOriginals}>
                 Luyện riêng {originals.length} câu gốc <ArrowRight />
               </button>
@@ -1300,6 +1350,7 @@ function App({ initial }: { initial: Original[] }) {
         p.log.some((x) => x.skill === a.skill && !x.ok && x.when < a.when),
     );
     const ordered = run.mode === "Luyện theo Word";
+    const mixedQuestions = !!run.wordShuffle?.questions;
     const grid = (
       <div className="row wrap">
         {ids.map((id, i) => (
@@ -1309,7 +1360,7 @@ function App({ initial }: { initial: Original[] }) {
             aria-pressed={index === i}
             onClick={() => jump(i)}
           >
-            {ordered ? lookup(id).number : i + 1}
+            {ordered && !mixedQuestions ? lookup(id).number : i + 1}
             {answers[id]?.mark && " ⚑"}
             {done &&
               answers[id]?.choice &&
@@ -1364,6 +1415,11 @@ function App({ initial }: { initial: Original[] }) {
             >
               Xem lại bài và lời giải
             </button>
+            {ordered && (
+              <button className="outline" onClick={configureWord}>
+                <Shuffle /> Luyện lại {ids.length} câu
+              </button>
+            )}
             <button onClick={() => go(nav[0])}>Về Hôm nay</button>
           </section>
         </div>
@@ -1372,7 +1428,12 @@ function App({ initial }: { initial: Original[] }) {
       <div className="narrow stack">
         <div className="row between wrap">
           <b>
-            {run.mode} · Câu {index + 1}/{ids.length}
+            {mixedQuestions
+              ? "Đề đã đảo"
+              : run.wordShuffle?.answers
+                ? "Đảo đáp án"
+                : run.mode}{" "}
+            · Câu {index + 1}/{ids.length}
           </b>
           {locked ? (
             <>
@@ -1408,8 +1469,9 @@ function App({ initial }: { initial: Original[] }) {
         {ordered && modal === "Danh sách câu" && (
           <Dialog title={modal} close={close}>
             <p>
-              Chọn số câu trong Word để chuyển đến câu đó. Tài liệu chuyển từ
-              câu 106 sang 111, không có câu 107–110.
+              {mixedQuestions
+                ? "Chọn vị trí trong lượt đã đảo. Số câu gốc trong Word hiển thị trên từng câu."
+                : "Chọn số câu trong Word để chuyển đến câu đó. Tài liệu chuyển từ câu 106 sang 111, không có câu 107–110."}
             </p>
             {grid}
           </Dialog>
@@ -1932,6 +1994,22 @@ function App({ initial }: { initial: Original[] }) {
         <br />
         Tiến độ chỉ lưu trên trình duyệt này.
       </footer>
+      {modal === shuffleTitle && (
+        <Dialog title={modal} close={close}>
+          <p>
+            Chọn cách luyện cho lượt mới. Bỏ chọn cả hai để giữ thứ tự trong
+            Word.
+          </p>
+          {wordOptions}
+          <small>
+            Tùy chọn được lưu theo hồ sơ. Mỗi lượt mới sẽ đảo lại các phần bạn
+            đã chọn.
+          </small>
+          <button className="primary" onClick={newWordRun}>
+            Bắt đầu lượt mới <ArrowRight />
+          </button>
+        </Dialog>
+      )}
       {modal === "Kế hoạch học" && (
         <Dialog title={modal} close={close}>
           {plan}

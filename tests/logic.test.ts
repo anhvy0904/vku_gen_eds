@@ -273,3 +273,42 @@ test("Bài có hai câu gần nghĩa giữ lượt đầu riêng, không tính l
   assert.ok(!a.log[1].retry && !status(a.log, q1.skill).mastered);
   assert.equal(unique([q1, q2]).length, 1);
 });
+
+test("Bốn cách luyện 156 câu giữ nguyên định danh, nội dung và khóa chấm", () => {
+  const full = fullWordSet(wordBank(originals));
+  const ids = full.map((q) => q.id);
+  const letters = ["A", "B", "C", "D"];
+  for (const questions of [false, true])
+    for (const answers of [false, true]) {
+      const run = start(full, "Luyện theo Word", 0, !answers, false, {
+        wordShuffle: { questions, answers },
+      });
+      assert.equal(run.fixedSet, true);
+      assert.deepEqual([...run.ids].sort(), [...ids].sort());
+      assert.equal(
+        run.ids.some((id, i) => id !== ids[i]),
+        questions,
+      );
+      assert.equal(
+        Object.values(run.orders).some((order) => order.join("") !== "ABCD"),
+        answers,
+      );
+      let p: Profile = { ...blank(), run };
+      for (const [i, id] of run.ids.entries()) {
+        const q = full.find((q) => q.id === id)!;
+        const order = run.orders[id];
+        assert.deepEqual([...order].sort(), letters);
+        p.run!.index = i;
+        const selected = order[i % 4];
+        p = choose(p, q, selected, all);
+        assert.equal(p.log.at(-1)?.ok, selected === q.answer);
+      }
+      assert.deepEqual(p.run!.ids, run.ids);
+      assert.deepEqual(p.run!.orders, run.orders);
+      assert.equal(finish(p, all).log.length, 156);
+    }
+  assert.deepEqual(
+    full.map((q) => q.id),
+    ids,
+  );
+});

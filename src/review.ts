@@ -162,7 +162,7 @@ const audit = `1 2.01 2 B Hai kiểu là tự cấp tự túc và sản xuất h
 41 3.01 3,4,7 A Tư bản xuất phát từ tiền và kết thúc với T′ lớn hơn T.|Đây là lưu thông giản đơn|Thiếu phần tăng thêm|Xuất phát từ hàng
 42 3.01 3,4 ? Đề ghép vận động tư bản với lưu thông giản đơn. H – T – H và T – H – T′ có mục đích khác nhau.
 43 3.02 13,18,23 B Sử dụng sức lao động làm thuê tạo giá trị mới dôi ra.|Tiền lương là giá cả sức lao động|Tư liệu chỉ chuyển giá trị|Địa tô là hình thức phân chia
-44 3.04 11 A A mô tả trường hợp ở Word đoạn 185–186. Mất hết tư liệu sản xuất thỏa điều kiện không có đủ tư liệu ở C3 trang 11. Không nhất thiết phải mất hết trong mọi trường hợp.|Có đủ tư liệu thì không thỏa điều kiện thứ hai|Quy mô tư bản không thay cho hai điều kiện của người lao động|Tư liệu tiêu dùng không phải tư liệu sản xuất
+44 3.04 11 A Phương án này mô tả trường hợp ở Word đoạn 185–186. Mất hết tư liệu sản xuất thỏa điều kiện không có đủ tư liệu ở C3 trang 11. Không nhất thiết phải mất hết trong mọi trường hợp.|Có đủ tư liệu thì không thỏa điều kiện thứ hai|Quy mô tư bản không thay cho hai điều kiện của người lao động|Tư liệu tiêu dùng không phải tư liệu sản xuất
 45 3.05 12,13 B Sức lao động có giá trị tái sản xuất và công dụng tạo giá trị mới.|Đều nói về trao đổi|Thiếu công dụng|Chi phí không thay cho công dụng
 46 2.04.measure 19 B Mức trung bình xã hội là chuẩn đo thời gian cần thiết.|Không phải mọi điều kiện|Hiện đại nhất khác trung bình|Cá nhân có thể lệch chuẩn
 47 3.05 13 A Giá trị sử dụng đặc biệt của sức lao động là khả năng tạo ra lượng giá trị lớn hơn giá trị của bản thân nó.|Vẫn có thể trao đổi|Không mô tả công dụng|Đây là thời điểm sử dụng, chưa nói lên khả năng tạo giá trị mới
